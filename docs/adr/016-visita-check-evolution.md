@@ -55,7 +55,7 @@ Revisar contratos, backfill y EWOs antes de Slice 1. No ampliar ownership Andon/
 
 ## Related Artifacts
 
-[SPEC](../specs/SPEC-CHK-001.md), [contrato](../contracts/CHK-001-contract.md), [ADR-015](015-borrador-unico-creacion-atomica-visita.md), [ADR-001](001-visita-cerrada-outbox.md), [ADR-002](002-schema-per-module.md), EWO-015–022.
+[SPEC](../archive/specs/SPEC-CHK-001.md), [contrato](../archive/contracts/CHK-001-contract.md), [ADR-015](015-borrador-unico-creacion-atomica-visita.md), [ADR-001](001-visita-cerrada-outbox.md), [ADR-002](002-schema-per-module.md), EWO-015–022.
 
 ## Ownership
 

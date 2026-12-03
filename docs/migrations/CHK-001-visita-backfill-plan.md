@@ -2,7 +2,7 @@
 
 ## Estado y autoridad
 
-Approved — plan Slice0 aprobado por owner 2026-10-01; ninguna migration creada como código ni ejecutada. Decisiones aprobadas: [ADR-016](../adr/016-visita-check-evolution.md), [ADR-020](../adr/020-check-storage-migrations-scheduler.md). [Contrato](../contracts/CHK-001-contract.md) define writers/compatibilidad. No asumir base de producción ni conexión real desde este informe.
+Approved — plan Slice0 aprobado por owner 2026-10-01; ninguna migration creada como código ni ejecutada. Decisiones aprobadas: [ADR-016](../adr/016-visita-check-evolution.md), [ADR-020](../adr/020-check-storage-migrations-scheduler.md). [Contrato](../archive/contracts/CHK-001-contract.md) define writers/compatibilidad. No asumir base de producción ni conexión real desde este informe.
 
 ## Objetivo / compatibilidad final
 
@@ -108,7 +108,7 @@ En DB descartable con target URL demostrado (setup E2E usa DROP_SCHEMA):
 8. Dos versiones app/bootstrap: probar incompatibility gate, old index no reaparece.
 9. Outbox/event comparison VisitaCerrada unchanged; CHECK no reset/stock/cadence.
 
-Backups/restore, volumen/lock duration, migration credentials y registro migrations son inputs de despliegue; no PASS en Slice0. Final approvals de execution release/EWO antes de tocar DB. Evidencia actual documental sólo en [Slice0 evidence](../evidence/CHK-001-slice-0.md).
+Backups/restore, volumen/lock duration, migration credentials y registro migrations son inputs de despliegue; no PASS en Slice0. Final approvals de execution release/EWO antes de tocar DB. Evidencia actual documental sólo en [Slice0 evidence](../archive/evidence/CHK-001-slice-0.md).
 
 
 ## R01–R05 adoptadas / partición por slice

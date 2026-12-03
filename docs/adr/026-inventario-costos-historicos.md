@@ -20,7 +20,7 @@ Stock sin costo conocido no se presume gratis: estado incompleto, apertura/regul
 
 Escrituras financieras/idempotentes requieren actor confiable, clave de operación, versión y atomicidad de stock/valor/snapshot. Se conserva la autorización vigente de operación física; la capacidad financiera se evalúa separadamente. Adjuntar documentos después de RECIBIDA es capacidad auditada sin efectos de stock o importes.
 
-Diseño detallado y decisiones técnicas propuestas: [contrato INV-001](../contracts/INV-001-costos.md). Ningún nombre de endpoint/tablas de ese contrato se afirma existente.
+Diseño detallado y decisiones técnicas propuestas: [contrato INV-001](../archive/contracts/INV-001-costos.md). Ningún nombre de endpoint/tablas de ese contrato se afirma existente.
 
 ## Alternatives Considered
 
@@ -56,7 +56,7 @@ Revisar contrato; aceptar ADR antes de implementar cambios de schema/ownership; 
 
 ## Related Artifacts
 
-[SPEC-INV-001](../specs/SPEC-INV-001.md), [SPEC-MTTO-UX-002](../specs/SPEC-MTTO-UX-002.md), [PRD-INV-001](../prds/PRD-INV-001.md), [ADR-002](002-schema-per-module.md), [ADR-001](001-visita-cerrada-outbox.md). UI A: EWO-038/039 separados y sin implementación financiera.
+[SPEC-INV-001](../archive/specs/SPEC-INV-001.md), [SPEC-MTTO-UX-002](../archive/specs/SPEC-MTTO-UX-002.md), [PRD-INV-001](../archive/prds/PRD-INV-001.md), [ADR-002](002-schema-per-module.md), [ADR-001](001-visita-cerrada-outbox.md). UI A: EWO-038/039 separados y sin implementación financiera.
 
 ## Ownership
 

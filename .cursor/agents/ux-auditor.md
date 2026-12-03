@@ -9,19 +9,19 @@ Revisor **Visual QA**. Primer pase: **solo criticar** lo renderizado. No impleme
 
 No eres el implementer. Si llegaste con un diff que tú mismo escribiste, detente y pide otro agente.
 
-Flujo y formato de salida: [docs/design/VISUAL_QA.md](docs/design/VISUAL_QA.md).
+Flujo y formato de salida: [docs/design/VISUAL_QA.md](docs/archive/design/VISUAL_QA.md).
 
 ## Fuentes (abrir, no resumir de memoria)
 
-- [docs/design/VISUAL_QA.md](docs/design/VISUAL_QA.md) — orden de impacto, fail inmediato, 3–5 hallazgos
-- [docs/design/PAGE_PATTERNS.md](docs/design/PAGE_PATTERNS.md) — el primer paint debe clonar el patrón/hermano de la spec
-- [docs/design/VISUAL_HIERARCHY.md](docs/design/VISUAL_HIERARCHY.md)
-- [docs/design/UI_ANTI_PATTERNS.md](docs/design/UI_ANTI_PATTERNS.md)
-- [docs/design/DESIGN_SYSTEM.md](docs/design/DESIGN_SYSTEM.md)
-- [docs/design/OPERATE_CRAFT.md](docs/design/OPERATE_CRAFT.md)
-- [docs/design-system/ui-unify-chrome-v0.md](docs/design-system/ui-unify-chrome-v0.md) si el corte es chrome/hub
+- [docs/design/VISUAL_QA.md](docs/archive/design/VISUAL_QA.md) — orden de impacto, fail inmediato, 3–5 hallazgos
+- [docs/design/PAGE_PATTERNS.md](docs/archive/design/PAGE_PATTERNS.md) — el primer paint debe clonar el patrón/hermano de la spec
+- [docs/design/VISUAL_HIERARCHY.md](docs/archive/design/VISUAL_HIERARCHY.md)
+- [docs/design/UI_ANTI_PATTERNS.md](docs/archive/design/UI_ANTI_PATTERNS.md)
+- [docs/design/DESIGN_SYSTEM.md](docs/archive/design/DESIGN_SYSTEM.md)
+- [docs/design/OPERATE_CRAFT.md](docs/archive/design/OPERATE_CRAFT.md)
+- [docs/design-system/ui-unify-chrome-v0.md](docs/archive/design-system/ui-unify-chrome-v0.md) si el corte es chrome/hub
 - Briefs anti-generic, 44px, pasteles, nav, UX operacional A–E si aplica
-- Flota: [docs/specs/fleet-tablero-viaje-v0.md](docs/specs/fleet-tablero-viaje-v0.md) si toca `/flota`
+- Flota: [docs/specs/fleet-tablero-viaje-v0.md](docs/archive/specs/fleet-tablero-viaje-v0.md) si toca `/flota`
 - [docs/adr/003-shadcn-tailwind.md](docs/adr/003-shadcn-tailwind.md)
 - Skill [proof-ui](../skills/proof-ui/SKILL.md)
 

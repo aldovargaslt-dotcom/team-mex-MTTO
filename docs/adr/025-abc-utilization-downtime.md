@@ -114,18 +114,18 @@ and real PostgreSQL concurrency verification. No runtime permission is granted.
 
 ## Follow-up
 
-Validate the [safety matrix](../specs/ABC-UTIL-safety-matrix.md), approve the
-[technical contract](../contracts/ABC-UTIL-001-contract.md), reconcile existing
+Validate the [safety matrix](../archive/specs/ABC-UTIL-safety-matrix.md), approve the
+[technical contract](../archive/contracts/ABC-UTIL-001-contract.md), reconcile existing
 records, and authorize bounded EWOs before implementation. No EWO is approved by
 this documentation update.
 
 ## Related Artifacts
 
-- [Product intent](../prds/abc-utilization-v1.md)
-- [ABC specification](../specs/ABC-daily-release-spec-and-gap-analysis.md)
-- [Downtime specification](../specs/SPEC-UTIL-INPUTS-001.md)
-- [UX](../design-system/ux-utilization-inputs-v1.md)
-- [Delivery/review plan](../../workspace/shaping/abc-utilization-implementation-plan.md)
+- [Product intent](../archive/prds/abc-utilization-v1.md)
+- [ABC specification](../archive/specs/ABC-daily-release-spec-and-gap-analysis.md)
+- [Downtime specification](../archive/specs/SPEC-UTIL-INPUTS-001.md)
+- [UX](../archive/design-system/ux-utilization-inputs-v1.md)
+- [Delivery/review plan](../archive/workspace/shaping/abc-utilization-implementation-plan.md)
 
 ## Ownership
 

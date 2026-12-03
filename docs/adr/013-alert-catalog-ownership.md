@@ -6,7 +6,7 @@ Accepted — 2026-09-21
 
 ## Context
 
-[SPEC-ALERT-CATALOG-v0](../specs/alert-catalog-v0.md) (Approved) asks for one product surface **Configuración → Alertas** (types, family, active, role swimlane) while **emitters stay in their modules**. It forbids merging `andon` ∪ `alertas` ∪ `notifications` (and `salud` / `inventario`). WhatsApp / Andon dual-stack notify is out of scope.
+[SPEC-ALERT-CATALOG-v0](../archive/specs/alert-catalog-v0.md) (Approved) asks for one product surface **Configuración → Alertas** (types, family, active, role swimlane) while **emitters stay in their modules**. It forbids merging `andon` ∪ `alertas` ∪ `notifications` (and `salud` / `inventario`). WhatsApp / Andon dual-stack notify is out of scope.
 
 Spike of current persistence (as of this ADR):
 
@@ -94,7 +94,7 @@ Minimum persistence that is **not** a merge. Threshold scalars stay where ADR-00
 
 ## Related Artifacts
 
-SPEC: [alert-catalog-v0](../specs/alert-catalog-v0.md)  
-UX spec: [ux-alert-catalog-v0](../design/ux-alert-catalog-v0.md)  
+SPEC: [alert-catalog-v0](../archive/specs/alert-catalog-v0.md)  
+UX spec: [ux-alert-catalog-v0](../archive/design/ux-alert-catalog-v0.md)  
 Engineering Work Orders: `EWO-001`, `EWO-002`, `EWO-003`  
 Previous ADR: [002](002-schema-per-module.md), [005](005-andon-no-stock-alerts.md), [006](006-notifications-schema.md), [007](007-inventario-stock-bajo.md), [010](010-salud-unidad.md), [012](012-flota-sin-regreso-alertas.md)

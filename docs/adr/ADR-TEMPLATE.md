@@ -52,4 +52,4 @@ Date (YYYY-MM-DD):
 Owner:
 Approval / decision reference:
 
-Follow the [workflow](../WORKFLOW.md); record new decisions here, not in a competing decision log.
+Follow the [workflow](../archive/WORKFLOW.md); record new decisions here, not in a competing decision log.

@@ -2,7 +2,7 @@
 
 Estado: aceptado (v0)
 
-Extiende [ADR-000](000-thin-kernel.md) (tercer rol, `motivoInactivacion` en Unidad) y [ADR-002](002-schema-per-module.md) (schema propio). Spec de producto: [fleet-manager-v0](../specs/fleet-manager-v0.md).
+Extiende [ADR-000](000-thin-kernel.md) (tercer rol, `motivoInactivacion` en Unidad) y [ADR-002](002-schema-per-module.md) (schema propio). Spec de producto: [fleet-manager-v0](../archive/specs/fleet-manager-v0.md).
 
 ## Decisión
 

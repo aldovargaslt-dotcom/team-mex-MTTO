@@ -42,7 +42,7 @@ ownership de tablas. Hace falta una frontera trazable para contratos ejecutables
    de consulta de vida limitada. Validar derechos al crear y leer snapshot. Ningún
    snapshot se usa para readiness/seguridad. Sin JOIN/FK entre schemas.
 5. Contratos v1 detallados en
-   [AN-MTTO-001-technical](../contracts/AN-MTTO-001-technical.md). Límites técnicos
+   [AN-MTTO-001-technical](../archive/contracts/AN-MTTO-001-technical.md). Límites técnicos
    son decisiones de diseño revisables, no garantías de rendimiento observado.
 
 ## Alternatives Considered
@@ -74,8 +74,8 @@ ratificar arquitectura y pruebas de diseño, el paquete no es Ready de ejecució
 
 ## Related Artifacts / ownership
 
-- [SPEC](../specs/SPEC-AN-MTTO-001.md),
-  [contrato funcional](../contracts/AN-MTTO-001-contract.md).
+- [SPEC](../archive/specs/SPEC-AN-MTTO-001.md),
+  [contrato funcional](../archive/contracts/AN-MTTO-001-contract.md).
 - Precedentes: [ADR002](002-schema-per-module.md),
   [ADR025](025-abc-utilization-downtime.md),
   [ADR026](026-inventario-costos-historicos.md),

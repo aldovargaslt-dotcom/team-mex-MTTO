@@ -53,7 +53,7 @@ Definir conexión S3/MinIO, key management, runner schedule y credenciales por e
 
 ## Related Artifacts
 
-[Contrato](../contracts/CHK-001-contract.md), [SPEC](../specs/SPEC-CHK-001.md), [plan](../migrations/CHK-001-visita-backfill-plan.md).
+[Contrato](../archive/contracts/CHK-001-contract.md), [SPEC](../archive/specs/SPEC-CHK-001.md), [plan](../migrations/CHK-001-visita-backfill-plan.md).
 
 ## Ownership
 

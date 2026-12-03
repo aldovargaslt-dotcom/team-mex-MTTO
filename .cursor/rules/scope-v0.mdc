@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Scope v0
 
-Antes de editar, abre [AGENTS.md](AGENTS.md) y el ADR del BC. No copies esos docs aquí.
+Antes de editar, abre [AGENTS.md](docs/archive/AGENTS-2026-11.md) y el ADR del BC. No copies esos docs aquí.
 
 - **Fuera de v0** (README): multi-almacén, lotes, costeo, OC formal, kardex pesado, ítem↔placa, reserva de stock en borrador.
 - **WO** = wizard de visita (UI Supervisor). No redefinir. Cortes/briefs históricos: PR (`.github/pull_request_template.md`) + spec UX (`docs/design/`). No crear `work-orders/`.

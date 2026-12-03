@@ -4,7 +4,7 @@ Team Mex — Mantenimiento + Inventario + Andon + Salud de unidad v0.
 
 Cubre el kernel delgado (unidades, tipos, choferes, roles), visitas de mantenimiento, Inventario (schema `inventario`) con el paso **Piezas**, **Andon** (schema `andon`: avisos de mantenimiento vencido), **Notifications** (schema `notifications`: campanita + inbox), **Flota** (schema `flota`: bitácora de patio) y **Salud** (schema `salud`: Health Score). Quedan fuera: multi-almacén, lotes, costeo, OC formal, kardex pesado, ítem↔placa, reserva de stock en borrador, GPS/rutas.
 
-Arquitectura: [ADR-000](docs/adr/000-thin-kernel.md), [ADR-001](docs/adr/001-visita-cerrada-outbox.md), [ADR-002](docs/adr/002-schema-per-module.md), [ADR-003](docs/adr/003-shadcn-tailwind.md), [ADR-004](docs/adr/ADR-004-tdd-test-bar-andon-v0.md), [ADR-005](docs/adr/005-andon-no-stock-alerts.md), [ADR-006](docs/adr/006-notifications-schema.md), [ADR-007](docs/adr/007-inventario-stock-bajo.md), [ADR-008](docs/adr/008-flota-schema.md), [ADR-009](docs/adr/009-icono-tipo-vehiculo.md), [ADR-010](docs/adr/010-salud-unidad.md). Spec Flota: [docs/specs/fleet-manager-v0.md](docs/specs/fleet-manager-v0.md). Spec Salud: [docs/specs/unit-health-v0.md](docs/specs/unit-health-v0.md).
+Arquitectura: [ADR-000](docs/adr/000-thin-kernel.md), [ADR-001](docs/adr/001-visita-cerrada-outbox.md), [ADR-002](docs/adr/002-schema-per-module.md), [ADR-003](docs/adr/003-shadcn-tailwind.md), [ADR-004](docs/adr/ADR-004-tdd-test-bar-andon-v0.md), [ADR-005](docs/adr/005-andon-no-stock-alerts.md), [ADR-006](docs/adr/006-notifications-schema.md), [ADR-007](docs/adr/007-inventario-stock-bajo.md), [ADR-008](docs/adr/008-flota-schema.md), [ADR-009](docs/adr/009-icono-tipo-vehiculo.md), [ADR-010](docs/adr/010-salud-unidad.md). Spec Flota: [docs/specs/fleet-manager-v0.md](docs/archive/specs/fleet-manager-v0.md). Spec Salud: [docs/specs/unit-health-v0.md](docs/archive/specs/unit-health-v0.md).
 
 ## Stack
 
@@ -19,7 +19,7 @@ Arquitectura: [ADR-000](docs/adr/000-thin-kernel.md), [ADR-001](docs/adr/001-vis
 
 ## Cómo correrlo
 
-Atajo (desarrollo local, mismos pasos de abajo): con Postgres arriba, `bash script/dev-local.sh` levanta la API y la UI juntas con una identidad de prueba por rol, para que Órdenes, preparación de unidad y revisiones funcionen sin 401. También `api` o `web` por separado. Solo desarrollo: fija `NODE_ENV=development`; la API rechaza ese modo en producción. El seed de desarrollo crea las 10 sucursales y liga las unidades de demostración a `monterrey` ([EWO-069](docs/engineering-work-orders/EWO-069.md)).
+Atajo (desarrollo local, mismos pasos de abajo): con Postgres arriba, `bash script/dev-local.sh` levanta la API y la UI juntas con una identidad de prueba por rol, para que Órdenes, preparación de unidad y revisiones funcionen sin 401. También `api` o `web` por separado. Solo desarrollo: fija `NODE_ENV=development`; la API rechaza ese modo en producción. El seed de desarrollo crea las 10 sucursales y liga las unidades de demostración a `monterrey` ([EWO-069](docs/archive/engineering-work-orders/EWO-069.md)).
 
 Desarrollo con Node en el host (solo Postgres en Docker):
 
@@ -72,7 +72,7 @@ Pare el stack con `docker compose --profile app down`. Si también desarrolla co
 
 El acceso de prueba por rol se conserva en desarrollo local. CHECK exige una
 identidad confiable incluso en desarrollo. Para login real se implementó
-[OpenID Connect](docs/design/auth-web-staging.md): roles y patios asignados por
+[OpenID Connect](docs/archive/design/auth-web-staging.md): roles y patios asignados por
 el servidor, sin identidad aleatoria del navegador ni fallback de headers en producción.
 
 ## Deploy (Vercel + Railway)
@@ -114,7 +114,7 @@ Segundo servicio del mismo repo, **Root Directory = `web`**, builder Dockerfile 
 No fije `PORT` ni el target port del dominio a 3000: Next escucha el `PORT` que inyecta Railway (suele ser 8080). Generate Domain **sin** target port, o apunte al puerto del proceso.
 
 `API_URL` se lee en el proxy del servidor `/backend`. Configurar también las
-variables OIDC de la [guía de staging](docs/design/auth-web-staging.md).
+variables OIDC de la [guía de staging](docs/archive/design/auth-web-staging.md).
 
 ### 3. Vercel — UI
 
@@ -127,7 +127,7 @@ Si el log repite `Using TypeScript 5.9.3 (local user-provided)` cada ~2 s, Verce
    |----------|--------|
    | `API_URL` | `https://<api>.up.railway.app` (sin `/` final) |
 
-   Configurar las variables OIDC de la [guía de staging](docs/design/auth-web-staging.md).
+   Configurar las variables OIDC de la [guía de staging](docs/archive/design/auth-web-staging.md).
    `API_URL` se lee en el servidor; redesplegar al cambiar variables del entorno.
 3. Deploy. La UI queda en `https://<app>.vercel.app`.
 4. Vuelva a Railway y ponga `CORS_ORIGIN=https://<app>.vercel.app` (opcional; el browser usa el proxy `/backend`).
@@ -203,7 +203,7 @@ Administración de usuarios: `/configuracion/usuarios`, sólo `ADMIN_DIRECTIVO`
 autenticado. Con `AUTH_ACTOR_STORE=DATABASE`, el panel agrega/vincula cuentas OIDC,
 edita nombre/roles/patios y activa/desactiva accesos con auditoría. La cuenta inicial
 se configura explícitamente y se importa sólo en directorio vacío. Migración y
-bootstrap: [guía de usuarios](docs/design/usuarios-admin-staging.md). Las cuentas e
+bootstrap: [guía de usuarios](docs/archive/design/usuarios-admin-staging.md). Las cuentas e
 invitaciones externas necesitan un proveedor; no se generan contraseñas locales.
 
 | Recurso | Supervisor | Admin directivo | Logística |
@@ -257,7 +257,7 @@ npm run test:e2e
 
 CTA `#EA7515`, shell `#24284D`, superficies `#F3F3F3` / blanco, tipografía Roboto.
 
-UI nueva o cambio visual: [docs/design/README.md](docs/design/README.md). Briefs Must/Don’t de corte: [docs/design-system/](docs/design-system/).
+UI nueva o cambio visual: [docs/design/README.md](docs/archive/design/README.md). Briefs Must/Don’t de corte: [docs/design-system/](docs/archive/design-system).
 
 ### Chequeo diario de unidades — ADR029
 
@@ -270,5 +270,5 @@ Los tests no arrancan el worker automáticamente. Crear CHECK no abre mantenimie
 ni termina viajes. Firmas/configuración históricas se conservan, pero operación
 requiere revisión de la jornada; no hay vigencia semanal/mensual activa.
 Ver [ADR029](docs/adr/029-daily-only-unit-checks.md) y
-[EWO-060](docs/engineering-work-orders/EWO-060.md). No se ejecuta un deploy desde
+[EWO-060](docs/archive/engineering-work-orders/EWO-060.md). No se ejecuta un deploy desde
 esta entrega; la API debe usar el proceso de migración existente antes de arrancar.

@@ -71,8 +71,8 @@ Excede este corte y pretendería decidir la política general de producción. Es
 
 ## Related Artifacts
 
-SPEC: [SPEC-ORDENES-FICHA-UNIDAD-001](../specs/ordenes-ficha-unidad-v0.md)  
-Engineering Work Orders: [EWO-011](../engineering-work-orders/EWO-011.md), [EWO-012](../engineering-work-orders/EWO-012.md), [EWO-013](../engineering-work-orders/EWO-013.md)  
+SPEC: [SPEC-ORDENES-FICHA-UNIDAD-001](../archive/specs/ordenes-ficha-unidad-v0.md)  
+Engineering Work Orders: [EWO-011](../archive/engineering-work-orders/EWO-011.md), [EWO-012](../archive/engineering-work-orders/EWO-012.md), [EWO-013](../archive/engineering-work-orders/EWO-013.md)  
 Previous ADR: [ADR-000](000-thin-kernel.md), [ADR-001](001-visita-cerrada-outbox.md), [ADR-002](002-schema-per-module.md)
 
 ## Ownership

@@ -2,7 +2,7 @@
 
 Estado: aceptado (v0). Índice repo: [docs/adr/011-logistica-flota-ops-estado.md](../docs/adr/011-logistica-flota-ops-estado.md). No sustituye [docs/adr/009-icono-tipo-vehiculo.md](../docs/adr/009-icono-tipo-vehiculo.md).
 
-Extiende [ADR-000](../docs/adr/000-thin-kernel.md) y [ADR-008](../docs/adr/008-flota-schema.md). Brief: [brief-logistica-flota-visual-v0](../docs/design-system/brief-logistica-flota-visual-v0.md).
+Extiende [ADR-000](../docs/adr/000-thin-kernel.md) y [ADR-008](../docs/adr/008-flota-schema.md). Brief: [brief-logistica-flota-visual-v0](../docs/archive/design-system/brief-logistica-flota-visual-v0.md).
 
 ## Decisión
 

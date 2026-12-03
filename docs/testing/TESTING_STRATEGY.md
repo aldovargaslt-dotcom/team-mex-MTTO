@@ -1,12 +1,12 @@
 # Testing strategy
 
-[ADR-004](../adr/ADR-004-tdd-test-bar-andon-v0.md) owns the domain test bar and stable test IDs. This guide explains execution and reporting; it does not replace that catalog. See [workflow](../WORKFLOW.md).
+[ADR-004](../adr/ADR-004-tdd-test-bar-andon-v0.md) owns the domain test bar and stable test IDs. This guide explains execution and reporting; it does not replace that catalog. See [workflow](../archive/WORKFLOW.md).
 
 ## Existing strategy
 
 API unit tests use Jest/ts-jest, pure rules/engines and in-memory fakes, plus service/adapter tests under `api/src`. API E2E uses Jest/Supertest against Nest and real PostgreSQL under `api/test`, with serial workers. Configuration: [API package](../../api/package.json), [E2E config](../../api/test/jest-e2e.json), [setup](../../api/test/setup-e2e.ts).
 
-The frontend currently has lint/build and interactive click-through/screenshot verification, not an automated component/browser test suite. Preserve [screenshot workflow](../design/SCREENSHOT_WORKFLOW.md), [Visual QA](../design/VISUAL_QA.md), and the separate visual review required by AGENTS. Lint/build does not prove user interactions work. Do not introduce Playwright or another framework in this documentation change.
+The frontend currently has lint/build and interactive click-through/screenshot verification, not an automated component/browser test suite. Preserve [screenshot workflow](../archive/design/SCREENSHOT_WORKFLOW.md), [Visual QA](../archive/design/VISUAL_QA.md), and the separate visual review required by AGENTS. Lint/build does not prove user interactions work. Do not introduce Playwright or another framework in this documentation change.
 
 ## Choosing checks
 
@@ -36,7 +36,7 @@ E2E setup sets `DB_NAME=team_mex_mtto_test`, `DB_SYNCHRONIZE=true` and `DB_DROP_
 
 ## Traceability and reporting
 
-Map SPEC AC IDs (or explicitly owned tiny-task criteria) to test IDs/files or named manual checks. Record actual commands, results and AC evidence in the [evidence record](../evidence/EVIDENCE-TEMPLATE.md); link it from EWO and PR. Never equate a planned test with an executed test.
+Map SPEC AC IDs (or explicitly owned tiny-task criteria) to test IDs/files or named manual checks. Record actual commands, results and AC evidence in the [evidence record](../archive/evidence/EVIDENCE-TEMPLATE.md); link it from EWO and PR. Never equate a planned test with an executed test.
 
 Use `PASS`, `FAIL`, or `SKIPPED` for every check. For not run / not applicable checks use `SKIPPED` plus reason, impact and required follow-up. Documentation-only changes may skip runtime checks explicitly; inspect links and diff instead.
 

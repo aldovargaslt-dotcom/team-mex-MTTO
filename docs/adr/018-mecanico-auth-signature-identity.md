@@ -23,7 +23,7 @@ AuthGuard actual acepta X-Role y X-User-Id opcional; frontend genera identidad l
 
 ## Auth/permission contract
 
-Contrato exacto y matriz de operaciones en [CHK-001-contract](../contracts/CHK-001-contract.md). La política de claim/invalidation debe configurarse antes de habilitar comandos; ausencia de regla = denegación, no permiso amplio implícito.
+Contrato exacto y matriz de operaciones en [CHK-001-contract](../archive/contracts/CHK-001-contract.md). La política de claim/invalidation debe configurarse antes de habilitar comandos; ausencia de regla = denegación, no permiso amplio implícito.
 
 ## Alternatives Considered
 
@@ -39,7 +39,7 @@ Seleccionar/configurar provider y mapping de roles como inputs de despliegue; R0
 
 ## Related Artifacts
 
-[SPEC](../specs/SPEC-CHK-001.md), [contrato](../contracts/CHK-001-contract.md), [ADR-016](016-visita-check-evolution.md).
+[SPEC](../archive/specs/SPEC-CHK-001.md), [contrato](../archive/contracts/CHK-001-contract.md), [ADR-016](016-visita-check-evolution.md).
 
 ## Ownership
 

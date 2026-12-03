@@ -1,12 +1,14 @@
 # ADRs
 
+**2026-12-03 product reset:** [ADR031 — Relational core schema](031-relational-core-schema.md) supersedes ADR-002 for the core features. ADRs for frozen modules (Andon, Salud, Flota/Logística, alert catalog, CHECK, ABC/utilization: 005, 008, 010–013, 016–020, 025, 027–029) stay as history of how that code works; see [PRODUCT](../PRODUCT.md).
+
 [ADR028 — Vigencia ABC configurable](028-configurable-abc-validity.md): principio
 de producto aceptado 2026-10-17; sustituye vigencia diaria universal, sin aprobar
 calendario detallado, scheduler, migraciones ni ejecución.
 
 Fuente de arquitectura de Team Mex (**único SoT de decisiones**; no hay `docs/decisions/`). Estado: **aceptado (v0)** salvo que un ADR posterior lo sustituya.
 
-Baseline as-is para agentes: [context/ARCHITECTURE.md](../../context/ARCHITECTURE.md). Enrutado: [ICM.md](../../ICM.md). Plantilla para un ADR **nuevo**: [ADR-TEMPLATE.md](ADR-TEMPLATE.md).
+Baseline as-is para agentes: [context/ARCHITECTURE.md](../../context/ARCHITECTURE.md). Enrutado: [ICM.md](../archive/ICM.md). Plantilla para un ADR **nuevo**: [ADR-TEMPLATE.md](ADR-TEMPLATE.md).
 
 El archivo 004 se llama `ADR-004-…` (histórico). No renombrar en un overlay de proceso.
 
@@ -37,9 +39,9 @@ El archivo 004 se llama `ADR-004-…` (histórico). No renombrar en un overlay d
 | 021 | [021-user-access-directory.md](021-user-access-directory.md) | Directorio Auth persistente, bootstrap y administración de accesos OIDC. |
 | 022 | [022-alert-attention-priority.md](022-alert-attention-priority.md) | Inicio por condiciones activas, prioridad configurable por dueño y guardados auditados. |
 
-ADR-016–020 registran decisiones de owner aprobadas el 2026-10-01; contratos técnicos detallados del [paquete Slice 0](../engineering-work-orders/CHK-001-slice-0-review.md) fueron aprobados por owner junto a R01–R05; addenda explícitos preservan cuerpos anteriores. No son evidencia de implementación. ADR-015 permanece como histórico con supersession parcial enlazada.
+ADR-016–020 registran decisiones de owner aprobadas el 2026-10-01; contratos técnicos detallados del [paquete Slice 0](../archive/engineering-work-orders/CHK-001-slice-0-review.md) fueron aprobados por owner junto a R01–R05; addenda explícitos preservan cuerpos anteriores. No son evidencia de implementación. ADR-015 permanece como histórico con supersession parcial enlazada.
 
-Mapa de bounded contexts → directorios: [context-map.md](context-map.md). Briefs visuales de corte: [docs/design-system/](../design-system/). Sistema de ingeniería UI (spec UX, Visual QA): [docs/design/](../design/).
+Mapa de bounded contexts → directorios: [context-map.md](context-map.md). Briefs visuales de corte: [docs/design-system/](../archive/design-system). Sistema de ingeniería UI (spec UX, Visual QA): [docs/design/](../archive/design).
 
 ## Cuándo escribir un ADR
 
@@ -49,7 +51,7 @@ Nuevo ADR (o el existente pasa a *superseded*) cuando cambie:
 - un **envelope** de evento (`VisitaCerrada`, `StockBajo`, …)
 - el **ownership** de un bounded context (quién escribe qué tablas / puertos)
 
-No hace falta ADR para copy, tokens CSS, CI, o plantillas de PR. Cortes **visual only**: brief en `docs/design-system/*` (Must/Don’t) + spec UX en [docs/design/](../design/) si cambia jerarquía; “ninguno — visual only” en el PR.
+No hace falta ADR para copy, tokens CSS, CI, o plantillas de PR. Cortes **visual only**: brief en `docs/design-system/*` (Must/Don’t) + spec UX en [docs/design/](../archive/design) si cambia jerarquía; “ninguno — visual only” en el PR.
 
 No reescribir en silencio un ADR aceptado. Ver regla en `.cursor/rules/docs-adr.mdc`.
 
@@ -77,3 +79,5 @@ usuario2026-10-18. Daily/Stock e intervalos ya no gobiernan operación.
 Captura externa, horarios y snapshots implementados; evidencia y cobertura temporal
 pendiente de fuentes ABC/UTIL en EWO-063. Activación/migración externa y despliegue
 no ejecutados. Contrato técnico AN-MTTO-001 enlazado.
+
+[ADR031 — Relational core schema for the unit record](031-relational-core-schema.md): accepted 2026-12-03; one `mtto` schema with real FKs, typed columns, Spanish comments, documented report views; supersedes ADR-002 for the core.

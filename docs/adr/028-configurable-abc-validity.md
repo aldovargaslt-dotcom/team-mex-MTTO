@@ -4,7 +4,7 @@
 
 **Accepted para la decisión de producto acotada**, 2026-10-17. Calendario exacto,
 contratos, modelo/migración y scheduler siguen Proposed en
-[SPEC-UNIDADES-READINESS-001](../specs/SPEC-UNIDADES-READINESS-001.md).
+[SPEC-UNIDADES-READINESS-001](../archive/specs/SPEC-UNIDADES-READINESS-001.md).
 No autoriza implementación ni modifica downtime, permisos o evidencia histórica.
 
 ## Context
@@ -57,7 +57,7 @@ históricas. Un error de calendario puede prolongar aptitud indebidamente.
 ## Follow-up / Related Artifacts
 
 Resolver G2–G6 del SPEC, contratos/safety matrix y AC afectados; autorizar EWOs
-separados antes de build. [UX](../design-system/unidades-readiness-v1.md),
+separados antes de build. [UX](../archive/design-system/unidades-readiness-v1.md),
 [GrillMe](../../domain/mantenimiento/unidades-readiness-grillme-2026-10-17.md).
 
 ## Ownership
@@ -70,8 +70,8 @@ consumen vigencia por contratos, sin ownership nuevo.
 
 ## Implementación autorizada posterior — 2026-10-17
 
-Usuario: “Go ahead and build it”. [EWO-056](../engineering-work-orders/EWO-056.md)
-y [contrato](../contracts/UNIDADES-READINESS-001-contract.md) concretan calendario,
+Usuario: “Go ahead and build it”. [EWO-056](../archive/engineering-work-orders/EWO-056.md)
+y [contrato](../archive/contracts/UNIDADES-READINESS-001-contract.md) concretan calendario,
 versionado al review/firma, herencia, scope de configuración y ledger de generación
 por período. Histórico firmado mantiene deadline; no hay backfill de aptitud.
 Ledger/reportes de downtime y despliegue conservan autorización separada.

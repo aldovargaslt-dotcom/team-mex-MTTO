@@ -25,11 +25,11 @@ Referencia de producto relacionada: [GrillMe Unidades 2026-10-17](../mantenimien
 (Daily/Stock, vigencia durante viaje y trazabilidad futura de chofer). Las
 diferencias con ADR025 se conservan pendientes; no cambia reglas de Flota.
 
-- [docs/specs/fleet-manager-v0.md](../../docs/specs/fleet-manager-v0.md)
-- [docs/specs/fleet-tablero-viaje-v0.md](../../docs/specs/fleet-tablero-viaje-v0.md) (status **propuesto**)
+- [docs/specs/fleet-manager-v0.md](../../docs/archive/specs/fleet-manager-v0.md)
+- [docs/specs/fleet-tablero-viaje-v0.md](../../docs/archive/specs/fleet-tablero-viaje-v0.md) (status **propuesto**)
 - [ADR-008](../../docs/adr/008-flota-schema.md)
 - [ADR-004](../../docs/adr/ADR-004-tdd-test-bar-andon-v0.md) F1–F11
-- Visual: [brief-logistica-flota-visual-v0.md](../../docs/design-system/brief-logistica-flota-visual-v0.md)
+- Visual: [brief-logistica-flota-visual-v0.md](../../docs/archive/design-system/brief-logistica-flota-visual-v0.md)
 
 ## Language (subset)
 
@@ -46,7 +46,7 @@ Opaque IDs to kernel unidades/choferes. `AndonAbiertoPort` read-only. **Must not
 
 ## Approved CHECK movement seam — target
 
-[ADR017](../../docs/adr/017-check-movement-seam.md) preserves patio SALIDA/ENTRADA and CHOFER+AVAL. New departures validate valid signed operable CHECK and insurance via server ports coordinated with writers; invalid insurance must not prevent return. Opaque CHECK snapshot reference, no cross-schema FK/JOIN. No implicit sync of Logistics journey. EN_TALLER needs explicit authorized physical transition/source (R04 adoptada), never Corrective existence. Current code unchanged; [contract](../../docs/contracts/CHK-001-contract.md) for future implementation. /flota movement surface, /logistica dashboard/Tower.
+[ADR017](../../docs/adr/017-check-movement-seam.md) preserves patio SALIDA/ENTRADA and CHOFER+AVAL. New departures validate valid signed operable CHECK and insurance via server ports coordinated with writers; invalid insurance must not prevent return. Opaque CHECK snapshot reference, no cross-schema FK/JOIN. No implicit sync of Logistics journey. EN_TALLER needs explicit authorized physical transition/source (R04 adoptada), never Corrective existence. Current code unchanged; [contract](../../docs/archive/contracts/CHK-001-contract.md) for future implementation. /flota movement surface, /logistica dashboard/Tower.
 
 
-Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../../docs/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.
+Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../../docs/archive/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.

@@ -1,6 +1,6 @@
 # ADR-002 — Schema per module, sin JOINs ni FKs cruzadas
 
-Estado: aceptado (v0)
+Estado: aceptado (v0). **Superseded for the core features** (Unidades, Órdenes, Atribución de costos, Expediente, Reportes, Inventario) by [ADR-031](031-relational-core-schema.md), 2026-12-03. Still applies to frozen modules until they are retired.
 
 Cada módulo persiste en su propio esquema (o frontera equivalente):
 

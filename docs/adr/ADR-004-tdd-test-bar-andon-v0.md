@@ -58,7 +58,7 @@ TDD en `api/src/inventario/stock-alerta-rules.spec.ts` (puro + fake `StockAlertP
 
 ## Flota patio (F1–F11)
 
-TDD en `api/src/flota/flota-engine.spec.ts` (fakes en memoria; sin Postgres). Spec: [fleet-manager-v0](../specs/fleet-manager-v0.md).
+TDD en `api/src/flota/flota-engine.spec.ts` (fakes en memoria; sin Postgres). Spec: [fleet-manager-v0](../archive/specs/fleet-manager-v0.md).
 
 - **F1** — una sola `SALIDA` abierta por `unidadId`; segunda salida → error.
 - **F2** — `ENTRADA` exige salida abierta de esa unidad; la cierra.
@@ -74,7 +74,7 @@ TDD en `api/src/flota/flota-engine.spec.ts` (fakes en memoria; sin Postgres). Sp
 
 ## Salud de unidad (H1–H15)
 
-TDD en `api/src/salud/*.spec.ts` (dominio puro e in-memory fakes; sin Postgres). Spec: [unit-health-v0](../specs/unit-health-v0.md). ADR-010.
+TDD en `api/src/salud/*.spec.ts` (dominio puro e in-memory fakes; sin Postgres). Spec: [unit-health-v0](../archive/specs/unit-health-v0.md). ADR-010.
 
 - **H1** — 72/80/100 × 45/40/15 → raw 79.4 → display 79 `GOOD`.
 - **H2** — pesos 0–100, suma exactamente 100; 50+50+10 inválido; 0+100+0 válido; negativos y &gt;100 inválidos.
@@ -121,7 +121,7 @@ TDD umbral + emit/clear. [ADR-012](012-flota-sin-regreso-alertas.md) / [architec
 
 ## Alert Catalog (K1–K6)
 
-TDD en `api/src/alert-catalog/*.spec.ts` + e2e. SPEC [alert-catalog-v0](../specs/alert-catalog-v0.md). [ADR-013](013-alert-catalog-ownership.md).
+TDD en `api/src/alert-catalog/*.spec.ts` + e2e. SPEC [alert-catalog-v0](../archive/specs/alert-catalog-v0.md). [ADR-013](013-alert-catalog-ownership.md).
 
 - **K1** — `GET /configuracion/alertas`: Supervisor ve solo familia MTTO; Logística solo FLOTA; Admin todos los seed (`MTTO_VENCIDO`, `STOCK_BAJO`, `SALUD_UMBRAL`, `FLOTA_SIN_REGRESO`).
 - **K2** — Supervisor `POST` tipo o `PATCH` `active` → 403. Logística igual. Sin `X-Role` → 401.

@@ -1,7 +1,7 @@
 # Unidades — referencia de producto del GrillMe
 
-Seguimiento 2026-10-17: [SPEC](../../docs/specs/SPEC-UNIDADES-READINESS-001.md),
-[UX](../../docs/design-system/unidades-readiness-v1.md) y
+Seguimiento 2026-10-17: [SPEC](../../docs/archive/specs/SPEC-UNIDADES-READINESS-001.md),
+[UX](../../docs/archive/design-system/unidades-readiness-v1.md) y
 [ADR028](../../docs/adr/028-configurable-abc-validity.md). Durante especificación
 el usuario confirmó reemplazar vigencia diaria universal por intervalo configurable.
 Ese principio ya está resuelto; otros detalles/conflictos anotados abajo conservan
@@ -131,9 +131,9 @@ no equivale a resolver silenciosamente estas diferencias:
 | Tema | Referencia existente | Diferencia / trabajo pendiente |
 |---|---|---|
 | Apertura y downtime | [ADR025](../../docs/adr/025-abc-utilization-downtime.md), decisiones 1–3 | La apertura explícita de Preventivo/Correctivo retira la unidad e inicia/se suma a downtime; borrador y CHECK están excluidos. Esta sesión no distinguió completamente crear, existir y abrir. Conciliar antes de cambiar efectos. |
-| Vigencia del ABC | ADR025, decisiones 8–10; [SPEC ABC](../../docs/specs/ABC-daily-release-spec-and-gap-analysis.md) | El target existente exige día operativo base, sin extensión por recheck. Los intervalos configurables acordados aquí necesitan enmienda explícita de las reglas canónicas. |
+| Vigencia del ABC | ADR025, decisiones 8–10; [SPEC ABC](../../docs/archive/specs/ABC-daily-release-spec-and-gap-analysis.md) | El target existente exige día operativo base, sin extensión por recheck. Los intervalos configurables acordados aquí necesitan enmienda explícita de las reglas canónicas. |
 | Inspección y orden | [ADR016](../../docs/adr/016-visita-check-evolution.md), ADR025 | Revisión/CHECK tiene dictamen y evidencia propios; no tratarla como mantenimiento realizado ni alterar eventos por compartir una superficie de órdenes. |
-| Ficha e historial | [SPEC-MTTO-UX-002](../../docs/specs/SPEC-MTTO-UX-002.md), [UX ficha](../../docs/design-system/ficha-unidad-v1.md) | Conciliar jerarquía y nuevos datos de readiness con los incrementos ya documentados. No añadir timeline global entre módulos ni nuevas autorizaciones por inferencia. |
+| Ficha e historial | [SPEC-MTTO-UX-002](../../docs/archive/specs/SPEC-MTTO-UX-002.md), [UX ficha](../../docs/archive/design-system/ficha-unidad-v1.md) | Conciliar jerarquía y nuevos datos de readiness con los incrementos ya documentados. No añadir timeline global entre módulos ni nuevas autorizaciones por inferencia. |
 
 Detalles todavía abiertos: categorías superpuestas y su precedencia; definición
 exacta del intervalo personalizado, zona horaria y hora de vencimiento (no quedó
