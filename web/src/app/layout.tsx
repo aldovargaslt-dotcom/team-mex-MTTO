@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import { Providers } from "@/components/Providers";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
-
-const roboto = localFont({
-  src: [
-    { path: "./fonts/Roboto-400.ttf", weight: "400" },
-    { path: "./fonts/Roboto-500.ttf", weight: "500" },
-    { path: "./fonts/Roboto-700.ttf", weight: "700" },
-  ],
-  variable: "--font-roboto",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Team Mex — Mantenimiento",
@@ -24,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={roboto.variable}>
+    <html lang="es">
       <body className="font-sans antialiased">
         <Providers>{children}</Providers>
       </body>

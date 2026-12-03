@@ -2,7 +2,7 @@
 .app-workspace {
   --primary: var(--navy);
   --primary-foreground: var(--white);
-  --cta-hover: #363b67;
+  --cta-hover: var(--navy-hover);
 }
 .app-sidebar { display: none; }
 .app-topbar-context { display: none; }

@@ -1,0 +1,95 @@
+/*
+ * Transitional layer (slice 0, 2026-12-03). Maps the variable names that existing
+ * feature CSS still uses onto the generated design tokens in ./tokens.css.
+ * Rules: no literal colors here, only var() and color-mix() over tokens.
+ * Delete an alias once no feature CSS uses it; new code uses tokens directly.
+ */
+:root {
+  /* Workspace (EWO-047 era) */
+  --workspace-canvas: var(--background);
+  --workspace-panel: var(--card);
+  --workspace-ink: var(--primary);
+  --workspace-muted: var(--muted-foreground);
+  --workspace-border: var(--border);
+  --workspace-selected: var(--info);
+  --workspace-accent: var(--primary);
+  --workspace-location-ink: var(--warning);
+  --workspace-motion: 200ms;
+  --workspace-ease: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Maintenance type */
+  --maintenance-preventive: var(--preventivo);
+  --maintenance-corrective: var(--correctivo);
+  --maintenance-unknown: var(--muted-foreground);
+
+  /* Shell and surfaces. Actions are navy: the brand orange is never a button. */
+  --navy: var(--primary);
+  --navy-hover: color-mix(in srgb, var(--primary) 82%, white);
+  --cta: var(--primary);
+  --cta-hover: var(--navy-hover);
+  --shell: var(--primary);
+  --shell-ink: var(--primary-foreground);
+  --surface: var(--background);
+  --surface-subtle: color-mix(in srgb, var(--background) 50%, var(--card));
+  --white: var(--card);
+  --text: var(--foreground);
+  --muted: var(--muted-foreground); /* legacy: text color; the muted background is --muted-bg */
+  --line: var(--border);
+  --danger: var(--destructive);
+  --radius: var(--radius-token-lg);
+  --shadow: none;
+  --tap: 40px;
+  --tap-mobile: 44px;
+
+  /* Unit active / inactive */
+  --activa-bg: color-mix(in srgb, var(--success) 10%, var(--card));
+  --activa-fg: var(--success);
+  --inactiva-bg: var(--muted-bg);
+  --inactiva-fg: var(--muted-foreground);
+
+  /* Status */
+  --status-success-bg: color-mix(in srgb, var(--success) 10%, var(--card));
+  --status-success-fg: var(--success);
+  --status-success-border: color-mix(in srgb, var(--success) 30%, var(--card));
+  --status-muted-bg: var(--muted-bg);
+  --status-muted-fg: var(--muted-foreground);
+  --status-warning-bg: color-mix(in srgb, var(--warning) 10%, var(--card));
+  --status-warning-fg: var(--warning);
+  --status-warning-border: color-mix(in srgb, var(--warning) 45%, var(--card));
+  --status-warning-border-soft: color-mix(in srgb, var(--warning) 25%, var(--card));
+  --status-danger-bg: color-mix(in srgb, var(--destructive) 10%, var(--card));
+  --status-danger-fg: var(--destructive);
+  --status-danger-border: color-mix(in srgb, var(--destructive) 30%, var(--card));
+  --status-info-bg: var(--info);
+  --status-info-fg: var(--info-foreground);
+  --warning-bg: var(--status-warning-bg);
+  --warning-fg: var(--warning);
+  --disabled: color-mix(in srgb, var(--foreground) 15%, var(--card));
+  --disabled-fg: var(--muted-foreground);
+
+  /* Button variants */
+  --btn-entrada: var(--status-warning-bg);
+  --btn-entrada-fg: var(--warning);
+  --btn-entrada-border: var(--status-warning-border);
+  --btn-entrada-hover: color-mix(in srgb, var(--warning) 16%, var(--card));
+  --btn-quiet: var(--muted-bg);
+  --btn-quiet-fg: var(--accent-foreground);
+  --btn-quiet-border: var(--input);
+  --btn-quiet-hover: color-mix(in srgb, var(--foreground) 8%, var(--card));
+  --btn-danger-soft: var(--status-danger-bg);
+  --btn-danger-soft-fg: var(--destructive);
+  --btn-danger-soft-border: var(--status-danger-border);
+  --btn-danger-soft-hover: color-mix(in srgb, var(--destructive) 16%, var(--card));
+
+  /* Salud (frozen module) */
+  --health-excellent: var(--success);
+  --health-excellent-bg: var(--status-success-bg);
+  --health-good: var(--success);
+  --health-good-bg: var(--status-success-bg);
+  --health-attention: var(--warning);
+  --health-attention-bg: var(--status-warning-bg);
+  --health-poor: var(--warning);
+  --health-poor-bg: var(--status-warning-bg);
+  --health-critical: var(--destructive);
+  --health-critical-bg: var(--status-danger-bg);
+}

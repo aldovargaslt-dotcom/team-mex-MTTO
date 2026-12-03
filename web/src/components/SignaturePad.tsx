@@ -66,7 +66,7 @@ export function SignaturePad({
     const p = pos(event);
     ctx.lineWidth = 3;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#24284D';
+    ctx.strokeStyle = '#100F2F';
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
   }
