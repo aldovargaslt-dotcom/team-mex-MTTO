@@ -41,14 +41,16 @@ Names are semantic, never literal colors. The generator must emit at least:
 
 ### Brand layer v1 — values (owner, 2026-12-03)
 
-Navy and orange come from the Team Mex website; **verify both against the logo file**
-before locking them in Figma. Text-on-color pairs meet WCAG AA (4.5:1); input borders
+Navy and orange come from the Team Mex website. The orange is checked against the
+logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`); confirm
+with an SVG of the logo if one turns up. Text-on-color pairs meet WCAG AA (4.5:1); input borders
 meet 3:1.
 
 | Token | Value | Use |
 |---|---|---|
-| `primary` / `primary-foreground` | `#0F2544` / `#FFFFFF` | Primary buttons, headings, shell (15.4:1) |
-| `brand-accent` | `#EA580C` | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
+| `primary` / `primary-foreground` | `#0F2544` / `#FFFFFF` | Primary buttons, headings, shell (15.4:1). Pending owner choice vs logo navy `#100F2F` |
+| `brand-ink` | `#100F2F` (logo) | Logo wordmark navy |
+| `brand-accent` | `#E46825` (logo) | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
 | `brand-accent-strong` | `#C2410C` | Orange when text sits on it (5.2:1), only if ever needed |
 | `background` / `surface` | `#F8F9FA` / `#FFFFFF` | Page / cards |
 | `border` | `#E2E8F0` | Card and divider edges (decorative) |
