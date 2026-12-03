@@ -39,6 +39,34 @@ Names are semantic, never literal colors. The generator must emit at least:
 | Maintenance type | `preventivo` = `#2F5BB8`, `correctivo` = `#C45D23` (kept from the previous system) |
 | Scale | `space-*`, `radius-*`, `text-*` (size + line height), `font-sans`, `font-mono` |
 
+### Brand layer v1 — values (owner, 2026-12-03)
+
+Navy and orange come from the Team Mex website. The orange is checked against the
+logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`); confirm
+with an SVG of the logo if one turns up. Text-on-color pairs meet WCAG AA (4.5:1); input borders
+meet 3:1.
+
+| Token | Value | Use |
+|---|---|---|
+| `primary` / `primary-foreground` | `#100F2F` (logo navy) / `#FFFFFF` | Primary buttons, headings, shell, logo wordmark (18.6:1). Hover and tints derive from this hue |
+| `brand-accent` | `#E46825` (logo) | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
+| `brand-accent-strong` | `#C2410C` | Orange when text sits on it (5.2:1), only if ever needed |
+| `background` / `surface` | `#F8F9FA` / `#FFFFFF` | Page / cards |
+| `border` | `#E2E8F0` | Card and divider edges (decorative) |
+| `border-input` | `#94A3B8` | Inputs, selects, checkboxes (≥3:1) |
+| `success` | `#047857` | Text, badges and fills with white text (5.5:1) |
+| `warning` | `#B45309` | Pending / attention |
+| `danger` | `#B91C1C` | Errors, destructive actions |
+| `info` | navy tint of `primary` (e.g. `#ECECF3` fill, `#100F2F` text) | Neutral information; never Preventivo blue |
+| `preventivo` / `correctivo` | `#2F5BB8` / `#C45D23` | Maintenance type only; orange accent never sits next to them as an action |
+
+Typography: **Plus Jakarta Sans** for headings, **Inter** for body and UI, both
+self-hosted with `next/font` (they replace Roboto). Every number (MXN, hours, km,
+quantities, dates in tables) uses `font-variant-numeric: tabular-nums`.
+
+Shape: radius 8px on buttons and inputs, 12px on cards; cards use a 1px `border`
+edge instead of heavy shadows.
+
 The existing literal-color guard (`script/check-token-usage.sh`) stays: components use
 tokens only.
 
