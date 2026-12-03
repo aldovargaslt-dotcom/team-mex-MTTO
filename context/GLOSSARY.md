@@ -1,5 +1,30 @@
 # Ubiquitous Language / Glossary
 
+## Registro de unidad — términos acordados 2026-12-03
+
+Acordados con el propietario en la revisión de estado (grill-with-docs). Son
+términos, no autorización de implementación.
+
+**Unidad**:
+Vehículo de la flota, el único tipo de bien que se registra. Su expediente concentra órdenes, costos y tiempos.
+_Avoid_: Activo, asset, truck, camión (como término genérico)
+
+**Costo de mantenimiento**:
+Refacciones consumidas más servicios externos atribuidos a una unidad. No incluye mano de obra interna ni costos de operación (combustible, seguros, permisos).
+_Avoid_: gasto operativo, costo total de la unidad
+
+**Atribución de costo**:
+Vínculo de una refacción consumida o un servicio externo con la unidad (y la orden) que lo originó. Hoy la registra el Supervisor; el modelo debe permitir otorgarla después a un Mecánico.
+_Avoid_: asignación de costo, cargo
+
+**Duración de orden**:
+Tiempo entre la apertura y el cierre de una orden de mantenimiento. Es la base de cualquier reporte de horas.
+_Avoid_: horas hombre, mano de obra, tiempo de mecánico
+
+**Tiempo fuera de servicio**:
+Tiempo en que la unidad no estuvo disponible por mantenimiento.
+_Avoid_: downtime (en copy de UI), tiempo muerto
+
 ## Análisis de mantenimiento — alcance confirmado 2026-10-18
 
 Definiciones de producto acordadas durante discovery con GrillMe; no afirman
