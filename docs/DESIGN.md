@@ -21,13 +21,19 @@ Screens (Expediente, Orden, …)          ──►  pages built from the frame
 1. **Kit.** Start from a shadcn/ui Figma kit, so every Figma component has a code twin
    (the app already uses shadcn + Radix + Tailwind v4, [ADR-003](adr/003-shadcn-tailwind.md)).
    Personalize it for Team Mex: color, type, radius, logo.
-2. **Tokens, one way.** Figma Variables are exported as JSON (Figma variables export or
-   the Tokens Studio plugin) to `design/tokens.json` in the repo. A script generates
-   `tokens.css`. Nobody hand-edits token values in code. The generated file replaces
+2. **Tokens, one way.** Figma Variables are exported to `design/tokens.json` in the repo.
+   `script/build-tokens.mjs` generates `web/src/styles/tokens.css`. Nobody hand-edits token values in code. The generated file replaces
    the custom properties that piled up in `web/src/app/globals.css`.
 3. **Screens.** Design the screen in Figma and hand over the frame link. With the Figma
    Dev Mode MCP server (paid seat) Claude reads layout, variables and components
    directly; on the free plan, use screenshots plus exported tokens.
+   **Updating tokens:** change the Variable in Figma → ask Claude (with the Figma connector)
+   to re-export `design/tokens.json`, or edit it to match → run
+   `node script/build-tokens.mjs`. CI fails if `tokens.css` is stale.
+   Transitional: `web/src/styles/legacy-aliases.css` maps the older variable names that
+   feature CSS still uses onto the tokens (var()/color-mix only); shrink it as screens are
+   rebuilt. Figma's `muted` is emitted as `--muted-bg` because `--muted` is still a text
+   color in feature CSS.
 4. **Code Connect** (later, optional) links Figma components to their code files.
 
 ## Token contract

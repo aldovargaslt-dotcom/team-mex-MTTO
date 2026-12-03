@@ -3,113 +3,11 @@
 @import './readiness.css';
 @import './workspace.css';
 @import './fleet-overview.css';
+/* Slice 0 (2026-12-03): tokens are generated from Figma; legacy names alias onto them. */
+@import '../styles/tokens.css';
+@import '../styles/legacy-aliases.css';
 
 @custom-variant dark (&:is(.dark *));
-
-/* EWO-047: semantic workspace tokens; no dark theme enabled. */
-:root {
-  --workspace-canvas: #f7f6f4;
-  --workspace-panel: #ffffff;
-  --workspace-ink: var(--navy);
-  --workspace-muted: #626576;
-  --workspace-border: #e4e3e0;
-  --workspace-selected: #f0f0f4;
-  --workspace-accent: var(--cta);
-  --workspace-location-ink: #b54a00;
-  --workspace-motion: 200ms;
-  --workspace-ease: cubic-bezier(0.2, 0, 0, 1);
-}
-
-:root {
-  --maintenance-preventive: #2f5bb8;
-  --maintenance-corrective: #c45d23;
-  --maintenance-unknown: #737589;
-  --cta: #ea7515;
-  --cta-hover: #363b67;
-  --shell: #24284d;
-  --shell-ink: #f7f7fb;
-  --surface: #f3f3f3;
-  --white: #ffffff;
-  --text: #1c1d26;
-  --muted: #5c5f73;
-  --line: #e4e5ec;
-  --activa-bg: #e8f6ee;
-  --activa-fg: #1f7a4d;
-  --inactiva-bg: #ececef;
-  --inactiva-fg: #5a5a64;
-  --danger: #b42318;
-  --shadow: none;
-  --tap: 40px;
-  --tap-mobile: 44px;
-  --warning-bg: #fff4e8;
-  --warning-fg: #8a4b12;
-
-  --background: #f3f3f3;
-  --foreground: #1c1d26;
-  --card: #ffffff;
-  --card-foreground: #1c1d26;
-  --popover: #ffffff;
-  --popover-foreground: #1c1d26;
-  --primary: #24284d;
-  --primary-foreground: #ffffff;
-  --secondary: #ffffff;
-  --secondary-foreground: #24284d;
-  --muted-bg: #ececf3;
-  --muted-foreground: #5c5f73;
-  --accent: #ececf3;
-  --accent-foreground: #24284d;
-  --destructive: #b42318;
-  --destructive-foreground: #ffffff;
-  --border: #e4e5ec;
-  --input: #e4e5ec;
-  --ring: #ea7515;
-  --navy: #24284d;
-  --radius: 6px;
-
-  --btn-entrada: #fff7ed;
-  --btn-entrada-fg: #c2410c;
-  --btn-entrada-border: #fdba74;
-  --btn-entrada-hover: #ffedd5;
-  --btn-quiet: #eef2f6;
-  --btn-quiet-fg: #334155;
-  --btn-quiet-border: #cbd5e1;
-  --btn-quiet-hover: #e2e8ef;
-  --btn-danger-soft: #fde2e1;
-  --btn-danger-soft-fg: #8b1e1e;
-  --btn-danger-soft-border: #f5b5b3;
-  --btn-danger-soft-hover: #fbd4d2;
-
-  /* Status tokens: single source for semantic status colors (see DESIGN_SYSTEM). */
-  --status-success-bg: #e8f6ee;
-  --status-success-fg: #1f7a4d;
-  --status-success-border: #bfe3cf;
-  --status-muted-bg: #ececef;
-  --status-muted-fg: #5a5a64;
-  --status-warning-bg: #fff4e8;
-  --status-warning-fg: #8a4b12;
-  --status-warning-border: #fdba74;
-  --status-warning-border-soft: #fed7aa;
-  --status-danger-bg: #fdecea;
-  --status-danger-fg: #b42318;
-  --status-danger-border: #f0c7c3;
-  --status-info-bg: #e8f1ff;
-  --status-info-fg: #2f5bb8;
-  --disabled: #d8d8de;
-  --disabled-fg: #5c5c66;
-  --surface-subtle: #fafafb;
-  --navy-hover: #1c2040;
-
-  --health-excellent: #1f7a4d;
-  --health-excellent-bg: #e8f6ee;
-  --health-good: #1f7a4d;
-  --health-good-bg: #e8f6ee;
-  --health-attention: #8a4b12;
-  --health-attention-bg: #fff4e8;
-  --health-poor: #c2410c;
-  --health-poor-bg: #fff4e8;
-  --health-critical: #b42318;
-  --health-critical-bg: #fdecea;
-}
 
 @media (max-width: 767px) {
   :root {
@@ -176,11 +74,27 @@
   --color-health-attention: var(--health-attention);
   --color-health-poor: var(--health-poor);
   --color-health-critical: var(--health-critical);
-  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 8px;
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-preventivo: var(--preventivo);
+  --color-correctivo: var(--correctivo);
+  --color-brand-accent: var(--brand-accent);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --font-sans: var(--font-family-sans);
+  --font-heading: var(--font-family-heading);
+  --font-mono: var(--font-family-mono);
+  --radius-sm: var(--radius-token-sm);
+  --radius-md: var(--radius-token-md);
+  --radius-lg: var(--radius-token-lg);
+  --radius-xl: var(--radius-token-xl);
 }
 
 @layer base {
@@ -196,6 +110,11 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased text-sm;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-family-heading);
   }
 
   a {
@@ -333,7 +252,7 @@
 
   .supervisor-bottom-nav__item.active {
     color: var(--navy);
-    box-shadow: inset 0 2px 0 var(--cta);
+    box-shadow: inset 0 2px 0 var(--brand-accent);
   }
 
   .supervisor-bottom-nav__item:focus-visible {
@@ -1975,8 +1894,8 @@
     height: 16px;
     padding: 0 4px;
     border-radius: 8px;
-    background: var(--cta);
-    color: var(--navy);
+    background: var(--destructive);
+    color: var(--destructive-foreground);
     font-size: 10px;
     font-weight: 700;
     line-height: 16px;
@@ -3511,13 +3430,13 @@
 
 .ordenes-primary {
   background: var(--cta);
-  color: var(--navy);
+  color: var(--primary-foreground);
   border-color: var(--cta);
 }
 
 .ordenes-primary:hover {
   background: var(--cta-hover);
-  color: var(--navy);
+  color: var(--primary-foreground);
 }
 
 .ordenes-tipo {
@@ -3915,7 +3834,7 @@
 .hub-side__title {display:none;}
 .hub-side__links {display:flex!important;flex-direction:row!important;overflow-x:auto;gap:4px;}
 .hub-side__link {min-height:44px;white-space:nowrap;border-left:0!important;border-radius:0!important;border-bottom:3px solid transparent;flex-shrink:0;}
-.hub-side__link.is-active {background:transparent!important;border-bottom-color:var(--cta);}
+.hub-side__link.is-active {background:transparent!important;border-bottom-color:var(--brand-accent);}
 .hub-identity .hub-unit-photo .unidad-foto--lg {max-width:88px;max-height:72px;}
 .hub-identity__health {max-width:230px;}
 .hub-identity .health-ring-wrap {display:none;}
