@@ -39,6 +39,33 @@ Names are semantic, never literal colors. The generator must emit at least:
 | Maintenance type | `preventivo` = `#2F5BB8`, `correctivo` = `#C45D23` (kept from the previous system) |
 | Scale | `space-*`, `radius-*`, `text-*` (size + line height), `font-sans`, `font-mono` |
 
+### Brand layer v1 — values (owner, 2026-12-03)
+
+Navy and orange come from the Team Mex website; **verify both against the logo file**
+before locking them in Figma. Text-on-color pairs meet WCAG AA (4.5:1); input borders
+meet 3:1.
+
+| Token | Value | Use |
+|---|---|---|
+| `primary` / `primary-foreground` | `#0F2544` / `#FFFFFF` | Primary buttons, headings, shell (15.4:1) |
+| `brand-accent` | `#EA580C` | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
+| `brand-accent-strong` | `#C2410C` | Orange when text sits on it (5.2:1), only if ever needed |
+| `background` / `surface` | `#F8F9FA` / `#FFFFFF` | Page / cards |
+| `border` | `#E2E8F0` | Card and divider edges (decorative) |
+| `border-input` | `#94A3B8` | Inputs, selects, checkboxes (≥3:1) |
+| `success` | `#047857` | Text, badges and fills with white text (5.5:1) |
+| `warning` | `#B45309` | Pending / attention |
+| `danger` | `#B91C1C` | Errors, destructive actions |
+| `info` | navy tint of `primary` (e.g. `#E7ECF3` fill, `#0F2544` text) | Neutral information; never Preventivo blue |
+| `preventivo` / `correctivo` | `#2F5BB8` / `#C45D23` | Maintenance type only; orange accent never sits next to them as an action |
+
+Typography: **Plus Jakarta Sans** for headings, **Inter** for body and UI, both
+self-hosted with `next/font` (they replace Roboto). Every number (MXN, hours, km,
+quantities, dates in tables) uses `font-variant-numeric: tabular-nums`.
+
+Shape: radius 8px on buttons and inputs, 12px on cards; cards use a 1px `border`
+edge instead of heavy shadows.
+
 The existing literal-color guard (`script/check-token-usage.sh`) stays: components use
 tokens only.
 
