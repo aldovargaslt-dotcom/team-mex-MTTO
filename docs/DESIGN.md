@@ -5,6 +5,10 @@ replaces the previous design-system documents, which are now in
 [the archive](archive/README.md). Until slice 0 lands, the current UI stays as it is:
 no new visual work on it.
 
+## Source file
+
+Figma: [Team Mex kit (shadcncraft free starter, copy)](https://www.figma.com/design/qHLgTO9pouc17FEfegv4fe/). Tokens live in the **Mode** collection (Light) and the **Style** collection (default mode *Nova*: fonts, radius). Brand layer v1 was entered and checked on 2026-12-03.
+
 ## Pipeline
 
 ```
