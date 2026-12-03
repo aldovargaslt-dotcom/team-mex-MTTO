@@ -48,8 +48,7 @@ meet 3:1.
 
 | Token | Value | Use |
 |---|---|---|
-| `primary` / `primary-foreground` | `#0F2544` / `#FFFFFF` | Primary buttons, headings, shell (15.4:1). Pending owner choice vs logo navy `#100F2F` |
-| `brand-ink` | `#100F2F` (logo) | Logo wordmark navy |
+| `primary` / `primary-foreground` | `#100F2F` (logo navy) / `#FFFFFF` | Primary buttons, headings, shell, logo wordmark (18.6:1). Hover and tints derive from this hue |
 | `brand-accent` | `#E46825` (logo) | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
 | `brand-accent-strong` | `#C2410C` | Orange when text sits on it (5.2:1), only if ever needed |
 | `background` / `surface` | `#F8F9FA` / `#FFFFFF` | Page / cards |
@@ -58,7 +57,7 @@ meet 3:1.
 | `success` | `#047857` | Text, badges and fills with white text (5.5:1) |
 | `warning` | `#B45309` | Pending / attention |
 | `danger` | `#B91C1C` | Errors, destructive actions |
-| `info` | navy tint of `primary` (e.g. `#E7ECF3` fill, `#0F2544` text) | Neutral information; never Preventivo blue |
+| `info` | navy tint of `primary` (e.g. `#ECECF3` fill, `#100F2F` text) | Neutral information; never Preventivo blue |
 | `preventivo` / `correctivo` | `#2F5BB8` / `#C45D23` | Maintenance type only; orange accent never sits next to them as an action |
 
 Typography: **Plus Jakarta Sans** for headings, **Inter** for body and UI, both
