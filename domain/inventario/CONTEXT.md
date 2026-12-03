@@ -12,7 +12,7 @@ Parts catalog and stock. Applies visit consumos. Emits stock-threshold events to
 - [ADR-005](../../docs/adr/005-andon-no-stock-alerts.md)
 - [ADR-007](../../docs/adr/007-inventario-stock-bajo.md)
 - [ADR-004](../../docs/adr/ADR-004-tdd-test-bar-andon-v0.md) I/S
-- UI: [ux-operacional-cortes-v0.md](../../docs/design-system/ux-operacional-cortes-v0.md)
+- UI: [ux-operacional-cortes-v0.md](../../docs/archive/design-system/ux-operacional-cortes-v0.md)
 
 - [ADR-022](../../docs/adr/022-alert-attention-priority.md) — configurable critical quantity within minimum; opt-in unchanged
 

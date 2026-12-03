@@ -2,7 +2,7 @@
 
 Estado: aceptado (v0)
 
-Extiende [ADR-000](000-thin-kernel.md) (kernel delgado), [ADR-002](002-schema-per-module.md) (schema propio), [ADR-005](005-andon-no-stock-alerts.md) (Andon = vencido) y los productores de inbox de [ADR-006](006-notifications-schema.md). Spec: [unit-health-v0](../specs/unit-health-v0.md). Test IDs: H1–H15 en [ADR-004](ADR-004-tdd-test-bar-andon-v0.md).
+Extiende [ADR-000](000-thin-kernel.md) (kernel delgado), [ADR-002](002-schema-per-module.md) (schema propio), [ADR-005](005-andon-no-stock-alerts.md) (Andon = vencido) y los productores de inbox de [ADR-006](006-notifications-schema.md). Spec: [unit-health-v0](../archive/specs/unit-health-v0.md). Test IDs: H1–H15 en [ADR-004](ADR-004-tdd-test-bar-andon-v0.md).
 
 ## Decisión
 

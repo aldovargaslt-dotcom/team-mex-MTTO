@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Check relative markdown links resolve. Usage: check-doc-links.py [files...]
-With no args, checks AGENTS.md, ICM.md, docs/WORKFLOW.md, docs/design/*.md and
-skill/agent files. Ignores http(s), mailto and pure #anchors; ignores anchors."""
+With no args, checks AGENTS.md, docs/PRODUCT.md, docs/DESIGN.md, feature shapes,
+ADRs and skill/agent files. Ignores http(s), mailto and pure #anchors; ignores anchors."""
 import re, sys, glob, os
-DEFAULT = ["AGENTS.md", "ICM.md", "docs/WORKFLOW.md", "docs/evidence/EVIDENCE-TEMPLATE.md",
-           *glob.glob("docs/design/*.md"), *glob.glob(".cursor/skills/*/SKILL.md"),
+DEFAULT = ["AGENTS.md", "docs/PRODUCT.md", "docs/DESIGN.md", "docs/archive/README.md",
+           *glob.glob("docs/features/**/*.md", recursive=True), *glob.glob("docs/adr/*.md"),
+           *glob.glob("docs/engineering-work-orders/*.md"), *glob.glob(".cursor/skills/*/SKILL.md"),
            *glob.glob(".cursor/agents/*.md"), *glob.glob(".agents/skills/better-ui/SKILL.md")]
 files = sys.argv[1:] or DEFAULT
 link = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")

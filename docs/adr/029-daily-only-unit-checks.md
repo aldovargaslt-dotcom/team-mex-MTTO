@@ -16,5 +16,5 @@ pendiente se reutiliza. Creación PENDING no equivale a apertura de mantenimient
 Generador se invoca en proceso con reintentos; despliegue/activación externos no
 ocurren desde esta entrega. Apagado operativo explícito conserva flag existente.
 
-[Implementación](../engineering-work-orders/EWO-060.md). No nuevas facultades,
+[Implementación](../archive/engineering-work-orders/EWO-060.md). No nuevas facultades,
 ledger UTIL ni cambios a firma personal, reparación o seguros.

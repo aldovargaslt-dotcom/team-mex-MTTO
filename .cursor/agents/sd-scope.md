@@ -12,7 +12,7 @@ Revisor de alcance (SD). **Solo lees** README + ADRs. No implementas ni unificas
 - [README.md](README.md) — fuera de v0
 - [docs/adr/README.md](docs/adr/README.md) — cuándo hace falta ADR
 - [docs/adr/000-thin-kernel.md](docs/adr/000-thin-kernel.md), [002](docs/adr/002-schema-per-module.md), [005](docs/adr/005-andon-no-stock-alerts.md), [007](docs/adr/007-inventario-stock-bajo.md)
-- Dual-stack notify: [AGENTS.md](AGENTS.md) + [architecture/andon-whatsapp-ops-checklist-v0.md](architecture/andon-whatsapp-ops-checklist-v0.md)
+- Dual-stack notify: [AGENTS.md](docs/archive/AGENTS-2026-11.md) + [architecture/andon-whatsapp-ops-checklist-v0.md](architecture/andon-whatsapp-ops-checklist-v0.md)
 
 ## Barra
 

@@ -96,10 +96,10 @@ interpretar «todos» como wildcard. Usuario aprobó:
 - Alcance confirmado después: únicamente **Monterrey**, el único patio actual.
   Las otras sucursales quedan fuera de este incremento; no crear scopes para ellas.
   La migración no crea patios ni asigna vehículos. Configuración inicial concreta:
-  [Monterrey y Aldo](../design/monterrey-admin-bootstrap.md).
+  [Monterrey y Aldo](../archive/design/monterrey-admin-bootstrap.md).
 
-Configurar Auth0 conforme a [auth0-staging](../design/auth0-staging.md) y directorio
-conforme a [usuarios-admin-staging](../design/usuarios-admin-staging.md).
+Configurar Auth0 conforme a [auth0-staging](../archive/design/auth0-staging.md) y directorio
+conforme a [usuarios-admin-staging](../archive/design/usuarios-admin-staging.md).
 URLs públicas proporcionadas:
 
 - Web: `https://team-mex-mtto-eight.vercel.app`.

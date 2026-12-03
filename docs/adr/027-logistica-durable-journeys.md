@@ -19,7 +19,7 @@ Keep Logistics as the application service on Kernel, not a new bounded context.
 Add public.logistica_journeys, public.logistica_journey_commands and
 public.logistica_journey_capture, plus two journey coordination columns on
 public.unidades. The detailed proposed fields, constraints and transitions are in
-[the slice contract](../contracts/LOG-JOURNEY-001-contract.md).
+[the slice contract](../archive/contracts/LOG-JOURNEY-001-contract.md).
 
 Journey ID identifies one Logistics operational trip from its registered departure
 to its registered return; it is not physical movement, an ABC, or a mutable
@@ -79,8 +79,8 @@ history-discarding writer would invalidate capture coverage.
 ## Follow-up and ownership
 
 Logistics/Kernel engineering owns implementation after bounded approval.
-[Canonical AC](../specs/SPEC-UTIL-INPUTS-001.md#bounded-journey-slice--ac)
-and [execution brief](../engineering-work-orders/LOG-JOURNEY-001-execution-brief.md).
+[Canonical AC](../archive/specs/SPEC-UTIL-INPUTS-001.md#bounded-journey-slice--ac)
+and [execution brief](../archive/engineering-work-orders/LOG-JOURNEY-001-execution-brief.md).
 Accept this proposal only with the contract/spec; preserve accepted ADR bodies.
 Date: 2026-10-15. Decision approver/reference: owner, this chat,
 “okay go ahead with the plan”; execution/evidence: EWO-041.

@@ -1,7 +1,7 @@
 # ADR-022 — Prioridad de alertas y lectura operacional de Inicio
 
 Estado: aceptado en el alcance autorizado por el usuario el 2026-10-11;
-ver [SPEC](../specs/alert-attention-v1.md), decisiones Q1–Q10.
+ver [SPEC](../archive/specs/alert-attention-v1.md), decisiones Q1–Q10.
 
 ## Decisión
 
@@ -52,4 +52,4 @@ ni promesa de que no cambiarán existencias entre revisar y confirmar.
 
 Fecha: 2026-10-11. Owner: usuario de esta conversación de Codex.
 Aprobación: decisiones Q1–Q10 y autorización de usar defaults para construir.
-Ejecución: [EWO-034](../engineering-work-orders/EWO-034.md).
+Ejecución: [EWO-034](../archive/engineering-work-orders/EWO-034.md).

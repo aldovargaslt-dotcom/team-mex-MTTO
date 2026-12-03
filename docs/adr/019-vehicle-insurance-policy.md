@@ -39,7 +39,7 @@ Datos de póliza reales y configuración facility/date son inputs de habilitaci�
 
 ## Related Artifacts
 
-[Contrato](../contracts/CHK-001-contract.md), [SPEC](../specs/SPEC-CHK-001.md), [ADR-017](017-check-movement-seam.md), [ADR-002](002-schema-per-module.md).
+[Contrato](../archive/contracts/CHK-001-contract.md), [SPEC](../archive/specs/SPEC-CHK-001.md), [ADR-017](017-check-movement-seam.md), [ADR-002](002-schema-per-module.md).
 
 ## Ownership
 

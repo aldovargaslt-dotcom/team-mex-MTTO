@@ -54,7 +54,7 @@ Resolver configuración y scopes R01–R05 antes de sus slices. Conservar entrad
 
 ## Related Artifacts
 
-[Contrato](../contracts/CHK-001-contract.md), [SPEC](../specs/SPEC-CHK-001.md), [ADR-008](008-flota-schema.md), [ADR-011](011-logistica-flota-ops-estado.md), [ADR-019](019-vehicle-insurance-policy.md).
+[Contrato](../archive/contracts/CHK-001-contract.md), [SPEC](../archive/specs/SPEC-CHK-001.md), [ADR-008](008-flota-schema.md), [ADR-011](011-logistica-flota-ops-estado.md), [ADR-019](019-vehicle-insurance-policy.md).
 
 ## Ownership
 

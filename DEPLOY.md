@@ -14,8 +14,8 @@ antes del nuevo arranque. La preparación local no acredita el estado de la base
 Sin backup no hay recuperación desde copia; el usuario autorizó preparar el
 release sin respaldo, no inventar garantías de restore.
 
-[Auth0](docs/design/auth0-staging.md), [directorio de usuarios](docs/design/usuarios-admin-staging.md)
-y [Monterrey/Aldo](docs/design/monterrey-admin-bootstrap.md) contienen los inputs y gates.
+[Auth0](docs/archive/design/auth0-staging.md), [directorio de usuarios](docs/archive/design/usuarios-admin-staging.md)
+y [Monterrey/Aldo](docs/archive/design/monterrey-admin-bootstrap.md) contienen los inputs y gates.
 La autenticación no otorga permisos operativos pendientes ni activa CHECK/storage/scheduler.
 
 ## Vercel

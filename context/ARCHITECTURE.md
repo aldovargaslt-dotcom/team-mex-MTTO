@@ -2,10 +2,10 @@
 
 > Current target extension: [ADR025](../docs/adr/025-abc-utilization-downtime.md)
 > records the 2026-10-15 ABC/utilization decisions and precise partial supersession.
-> [Proposed contract](../docs/contracts/ABC-UTIL-001-contract.md) is not as-is
+> [Proposed contract](../docs/archive/contracts/ABC-UTIL-001-contract.md) is not as-is
 > architecture or implementation approval. No runtime changes made by that review.
 
-Architecture **as it exists** in this repository. Not a target architecture. Authoritative decisions live in [`docs/adr/`](../docs/adr/) (index: [README](../docs/adr/README.md)). Directory map of modules: [docs/adr/context-map.md](../docs/adr/context-map.md).
+Architecture **as it exists** in this repository. Not a target architecture. Authoritative decisions live in [`docs/adr/`](../docs/adr) (index: [README](../docs/adr/README.md)). Directory map of modules: [docs/adr/context-map.md](../docs/adr/context-map.md).
 
 Legend:
 
@@ -116,7 +116,7 @@ Outbox: `VisitaCerrada` written in the same transaction as visit close (ADR-001)
 - Do not treat kernel `ops_estado` as derived from `flota` SALIDA/ENTRADA in the current accepted cut (ADR-011).
 - Mantenimiento UI `/unidades` is not the Logística desk; nav Logística → `/flota` only.
 - Assign-chofer UI parked.
-- Fuera de v0 list in [PRODUCT.md](PRODUCT.md).
+- Fuera de v0 list in [PRODUCT.md](../docs/archive/PRODUCT-v0.md).
 
 ## Known Architectural Risks / Debt
 
@@ -125,8 +125,8 @@ Outbox: `VisitaCerrada` written in the same transaction as visit close (ADR-001)
 | Andon notify dual-stack | Evidence | Two factories; checklist still says Evolution unimplemented; HTTP Evolution is wired under `andon/notify/`. Lab/ToS. Default noop. |
 | ADR number collision | Evidence | `architecture/ADR-009` = docs ADR-011; `architecture/ADR-010` = docs ADR-012; docs ADR-009 = icono; docs ADR-010 = salud. |
 | Two “en ruta” models | Evidence | Patio bitácora vs kernel ops estado. |
-| Tablero viaje spec status | Evidence | [fleet-tablero-viaje-v0.md](../docs/specs/fleet-tablero-viaje-v0.md) **propuesto**; related ADRs accepted. |
-| Identity integration | Evidence | OIDC implementado; Auth0 elegido como proveedor temporal con sesión en Next.js. Configuración real y login staging pendientes; [guía](../docs/design/auth0-staging.md). Stub no autoriza producción. |
+| Tablero viaje spec status | Evidence | [fleet-tablero-viaje-v0.md](../docs/archive/specs/fleet-tablero-viaje-v0.md) **propuesto**; related ADRs accepted. |
+| Identity integration | Evidence | OIDC implementado; Auth0 elegido como proveedor temporal con sesión en Next.js. Configuración real y login staging pendientes; [guía](../docs/archive/design/auth0-staging.md). Stub no autoriza producción. |
 | CI schema list vs `docker/init.sql` | Evidence | GitHub Actions verify snippet historically omitted `alertas` while `docker/init.sql` creates it. Not changed in this bootstrap. |
 | TypeORM synchronize | Inference | Convenient for v0; may not be a durable prod migration story. |
 
@@ -162,14 +162,14 @@ New ADRs: add the next number under `docs/adr/` using [ADR-TEMPLATE.md](../docs/
 
 The summary ADR table above ends at 012; the [canonical ADR index](../docs/adr/README.md) also includes 013 (Alert Catalog) and 014 (unit photo). Summary references may lag; consult that index and the accepted decision before implementation. This is a documentation gap, not a change to accepted decisions.
 
-See [testing strategy](../docs/testing/TESTING_STRATEGY.md) for actual gates, destructive E2E setup and skipped-check reporting. Production migration policy remains unknown; do not infer it from synchronize defaults. The proposed trip-board spec status and intentional notify dual-stack remain as documented above. Authentication now has an OIDC adapter and web session boundary, with real provider integration still pending; see [staging configuration](../docs/design/auth-web-staging.md). Business KPIs and operational assumptions remain unconfirmed in [PRODUCT](PRODUCT.md).
+See [testing strategy](../docs/testing/TESTING_STRATEGY.md) for actual gates, destructive E2E setup and skipped-check reporting. Production migration policy remains unknown; do not infer it from synchronize defaults. The proposed trip-board spec status and intentional notify dual-stack remain as documented above. Authentication now has an OIDC adapter and web session boundary, with real provider integration still pending; see [staging configuration](../docs/archive/design/auth-web-staging.md). Business KPIs and operational assumptions remain unconfirmed in [PRODUCT](../docs/archive/PRODUCT-v0.md).
 
 
 ## Approved target decisions — CHECK / Slice 0
 
 As-is sections above describe current code. [ADR-016](../docs/adr/016-visita-check-evolution.md)–[ADR-020](../docs/adr/020-check-storage-migrations-scheduler.md) record owner decisions of 2026-10-01, not deployed changes: Visita extension1:1, active CHECK partial index (partial supersession ADR015), canonical types/status with legacy adapter, new CHECK_COMPLETED without maintenance effects; TrustedActor/MECANICO; minimal vehicle_documents ownership proposal; S3 private port; versioned TypeORM migrations and idempotent daily scheduler command. New schemas/ports/runners are target only. No BC reclassification nor notify unification.
 
-[Contract](../docs/contracts/CHK-001-contract.md) and [migration/backfill plan](../docs/migrations/CHK-001-visita-backfill-plan.md) are reviewable details; old synchronize/index remain until authorized execution. Departure uses coordinated server-side ports without JOIN/FK cross-module and preserves independent loops/CHOFER+AVAL. Navigation clarification ADR017: /logistica dashboard/Tower, /flota movements; earlier summary of /flota-only is historical. [Decisiones adoptadas y review](../docs/engineering-work-orders/CHK-001-slice-0-review.md).
+[Contract](../docs/archive/contracts/CHK-001-contract.md) and [migration/backfill plan](../docs/migrations/CHK-001-visita-backfill-plan.md) are reviewable details; old synchronize/index remain until authorized execution. Departure uses coordinated server-side ports without JOIN/FK cross-module and preserves independent loops/CHOFER+AVAL. Navigation clarification ADR017: /logistica dashboard/Tower, /flota movements; earlier summary of /flota-only is historical. [Decisiones adoptadas y review](../docs/archive/engineering-work-orders/CHK-001-slice-0-review.md).
 
 
-Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../docs/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.
+Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../docs/archive/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.

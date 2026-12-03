@@ -58,4 +58,4 @@ Evidence record:
 - [ ] UI screenshots / walkthrough and separate visual QA linked when applicable
 - [ ] No unrelated refactor or runtime changes outside authorized scope
 
-Failed/skipped required checks leave verification incomplete. Follow [workflow](../docs/WORKFLOW.md) and [testing strategy](../docs/testing/TESTING_STRATEGY.md). Results live in the linked evidence record; Proof above is a summary, not a second result source.
+Failed/skipped required checks leave verification incomplete. Follow [workflow](../docs/archive/WORKFLOW.md) and [testing strategy](../docs/testing/TESTING_STRATEGY.md). Results live in the linked evidence record; Proof above is a summary, not a second result source.

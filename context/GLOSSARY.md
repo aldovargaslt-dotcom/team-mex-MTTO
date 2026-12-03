@@ -1,5 +1,30 @@
 # Ubiquitous Language / Glossary
 
+## Registro de unidad — términos acordados 2026-12-03
+
+Acordados con el propietario en la revisión de estado (grill-with-docs). Son
+términos, no autorización de implementación.
+
+**Unidad**:
+Vehículo de la flota, el único tipo de bien que se registra. Su expediente concentra órdenes, costos y tiempos.
+_Avoid_: Activo, asset, truck, camión (como término genérico)
+
+**Costo de mantenimiento**:
+Refacciones consumidas más servicios externos atribuidos a una unidad. No incluye mano de obra interna ni costos de operación (combustible, seguros, permisos).
+_Avoid_: gasto operativo, costo total de la unidad
+
+**Atribución de costo**:
+Vínculo de una refacción consumida o un servicio externo con la unidad (y la orden) que lo originó. Hoy la registra el Supervisor; el modelo debe permitir otorgarla después a un Mecánico.
+_Avoid_: asignación de costo, cargo
+
+**Duración de orden**:
+Tiempo entre la apertura y el cierre de una orden de mantenimiento. Es la base de cualquier reporte de horas.
+_Avoid_: horas hombre, mano de obra, tiempo de mecánico
+
+**Tiempo fuera de servicio**:
+Tiempo en que la unidad no estuvo disponible por mantenimiento.
+_Avoid_: downtime (en copy de UI), tiempo muerto
+
 ## Análisis de mantenimiento — alcance confirmado 2026-10-18
 
 Definiciones de producto acordadas durante discovery con GrillMe; no afirman
@@ -119,10 +144,10 @@ Terms found in code, UI, database, tests, or documentation. **Do not invent busi
 
 ## CHECK approved target vocabulary (not implemented)
 
-[Contract](../docs/contracts/CHK-001-contract.md), owner decisions 2026-10-01. MECANICO is a new explicit role, not a Supervisor rename. CHECK is a Visita subtype with four steps, not maintenance performed. PREVENTIVE canonical maps legacy PREDICTIVO (UI Preventivo); CORRECTIVE maps CORRECTIVO. COMPLETED is lifecycle, FIT/FIT_WITH_OBSERVATION/UNFIT result. Operational expiration is end of operational_date, invalidation append-only has a separate cause. REQUIRES_WORK itself selects Corrective creation at signed completion; PREPARED before close, not an OT already created. POLIZA_SEGURO is the only V1 documentary type. CHECK_COMPLETED never means VisitaCerrada. WO/EWO distinction unchanged.
+[Contract](../docs/archive/contracts/CHK-001-contract.md), owner decisions 2026-10-01. MECANICO is a new explicit role, not a Supervisor rename. CHECK is a Visita subtype with four steps, not maintenance performed. PREVENTIVE canonical maps legacy PREDICTIVO (UI Preventivo); CORRECTIVE maps CORRECTIVO. COMPLETED is lifecycle, FIT/FIT_WITH_OBSERVATION/UNFIT result. Operational expiration is end of operational_date, invalidation append-only has a separate cause. REQUIRES_WORK itself selects Corrective creation at signed completion; PREPARED before close, not an OT already created. POLIZA_SEGURO is the only V1 documentary type. CHECK_COMPLETED never means VisitaCerrada. WO/EWO distinction unchanged.
 
 
-Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../docs/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.
+Approved owner update2026-10-01: R01–R05 adoptadas en [Slice0 package](../docs/archive/engineering-work-orders/CHK-001-slice-0-review.md). Mapping facility por vehículo; MexicoCity día local; daily ACTIVA+Flota EN_PATIO/sinCHECKactivo; hard blockers aceite/refrigerante crítico/fuga severa/llanta severa-ponchadura/PSIcriticalconfig; claim/assign/invalidation en authorizedfacility; physical source Flota enum4 y divergence explícita; retorno overdue<=2hAttention/>2hCritical configurables. Sin decisiones owner pendientes ni código implementado; EWO015 Ready técnico, ejecución retenida.
 
 ## Tipos visibles de OT — aclaración2026-10-12
 
