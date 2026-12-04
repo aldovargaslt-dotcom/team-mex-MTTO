@@ -6,7 +6,7 @@ import { ANALYSIS_NAV } from '@/lib/maintenance-analysis';
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { INVENTORY_OPS, INVENTORY_CATALOG, isInventoryDestination } from '@/lib/inventory-navigation';
-import { BarChart3, ChevronDown, Boxes, ClipboardList, Home, Settings, Truck, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { BarChart3, ChevronDown, Boxes, ClipboardList, FileSpreadsheet, Home, Settings, Truck, Users, Wrench, type LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { Role } from '@/lib/types';
 
@@ -26,6 +26,7 @@ const ITEMS: NavigationItem[] = [
   { href: '/choferes', label: 'Choferes', icon: Users, roles: ['ADMIN_DIRECTIVO'], group: 'Flota' },
   { href: '/andon', label: 'Mantenimiento vencido', icon: Wrench, roles: ['SUPERVISOR', 'ADMIN_DIRECTIVO'], group: 'Flota' },
   { href: '/inventario', label: 'Inventario', icon: Boxes, roles: ['SUPERVISOR', 'ADMIN_DIRECTIVO'], group: 'Inventario y análisis' },
+  { href: '/reportes', label: 'Reportes', icon: FileSpreadsheet, roles: ['SUPERVISOR', 'ADMIN_DIRECTIVO'], group: 'Inventario y análisis' },
   { href: '/analisis-mantenimiento', label: 'Análisis', icon: BarChart3, roles: ['SUPERVISOR', 'ADMIN_DIRECTIVO'], group: 'Inventario y análisis' },
   { href: '/configuracion/alertas', label: 'Configuración', icon: Settings, roles: ['SUPERVISOR', 'ADMIN_DIRECTIVO', 'LOGISTICA'], group: 'Administración' },
   { href: '/configuracion/usuarios', label: 'Usuarios', icon: Users, roles: ['ADMIN_DIRECTIVO'], group: 'Administración' },
