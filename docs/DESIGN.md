@@ -79,7 +79,8 @@ edge instead of heavy shadows.
 
 Charts use shadcn's `ChartContainer` (`web/src/components/ui/chart.tsx`) over Recharts. Series
 colors come from tokens: `preventivo` / `correctivo` for maintenance type, `chart-1…5` (Figma
-`chart/*`) for everything else. Never pass hex values to a chart.
+`chart/*`: navy `#100F2F`, `#3A3970`, slate `#475569`, `#7C88A6`, `#A3ACBF`) for everything else; they
+avoid Preventivo blue and the brand orange. Never pass hex values to a chart.
 
 The existing literal-color guard (`script/check-token-usage.sh`) stays: components use
 tokens only.
