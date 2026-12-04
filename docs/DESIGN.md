@@ -52,9 +52,13 @@ Names are semantic, never literal colors. The generator must emit at least:
 ### Brand layer v1 — values (owner, 2026-12-03)
 
 Navy and orange come from the Team Mex website. The orange is checked against the
-logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`); confirm
-with an SVG of the logo if one turns up. Text-on-color pairs meet WCAG AA (4.5:1); input borders
-meet 3:1.
+logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`). Text-on-color
+pairs meet WCAG AA (4.5:1); input borders meet 3:1.
+
+**Vector logo** (owner, 2026-12-04): source PDF and two SVG variants (Mensajería y
+Paquetería, Carga General) in [`design/brand/`](../design/brand/). Its fills are orange
+`#FF6600` and pure blue `#0000FF`, which differ from the v1 values above. Whether tokens
+follow the vector is an **open owner decision**; until then the v1 values stay.
 
 | Token | Value | Use |
 |---|---|---|
