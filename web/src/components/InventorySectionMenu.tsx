@@ -3,18 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { BarChart3, Boxes, Check, ChevronDown, ChevronUp, FolderTree, Package, ReceiptText, Truck, type LucideIcon } from 'lucide-react';
+import { Boxes, Check, ChevronDown, ChevronUp, Package, ReceiptText, Truck, type LucideIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { INVENTORY_OPS, INVENTORY_CATALOG, currentInventorySection, isInventoryDestination } from '@/lib/inventory-navigation';
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
-  '/inventario/stock': Boxes,
-  '/inventario': Package,
-  '/inventario/analisis': BarChart3,
+  '/inventario': Boxes,
+  '/inventario/entrada': Truck,
   '/inventario/pendientes': ReceiptText,
-  '/inventario/familias': FolderTree,
-  '/inventario/proveedores': Truck,
+  '/inventario/nueva': Package,
 };
 
 export function InventorySectionMenu({ placement = 'top' }: { placement?: 'top' | 'bottom-nav' }) {

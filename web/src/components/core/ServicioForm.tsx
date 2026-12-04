@@ -53,12 +53,11 @@ export function ServicioForm({
     event.preventDefault();
     const impuesto = centavosDe(iva);
     if (esServicio && !concepto.trim()) return setError('Describa el servicio.');
-    if (netoCentavos === undefined || impuesto === undefined) return setError('Escriba los montos en pesos, por ejemplo 1250.50.');
-    if (impuesto !== null && netoCentavos === null) return setError('Capture el monto sin IVA antes del IVA.');
+    if (esServicio && (netoCentavos === undefined || impuesto === undefined)) return setError('Escriba los montos en pesos, por ejemplo 1250.50.');
+    if (esServicio && impuesto !== null && netoCentavos === null) return setError('Capture el monto sin IVA antes del IVA.');
     if (linea && !motivo.trim()) return setError('Indique por qué corrige la línea.');
     const body: Record<string, unknown> = {
-      netoCentavos,
-      impuestoCentavos: impuesto,
+      ...(esServicio ? { netoCentavos, impuestoCentavos: impuesto } : {}),
       ...(fecha ? { reconocidoEl: fecha } : {}),
     };
     if (esServicio) {
@@ -102,6 +101,8 @@ export function ServicioForm({
           {sistemas.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
         </select>
       </Field>
+      {esServicio ? (
+      <>
       <div className="grid grid-cols-2 gap-2">
         <Field label="Monto sin IVA" htmlFor={`neto-${listaId}`}>
           <Input id={`neto-${listaId}`} inputMode="decimal" value={neto} onChange={(e) => setNeto(e.target.value)} placeholder="Pendiente" autoComplete="off" />
@@ -114,7 +115,11 @@ export function ServicioForm({
         </Field>
       </div>
       <p className="-mt-1 text-[12px] text-muted-foreground">Deje vacío lo que aún no sabe: queda pendiente, nunca cuenta como $0.</p>
-      <Field label="Fecha del costo (cuando terminó el trabajo)" htmlFor={`fecha-${listaId}`}>
+      </>
+      ) : (
+        <p className="text-[12px] text-muted-foreground">El costo de una refacción viene del inventario; aquí se corrige el sistema o la fecha.</p>
+      )}
+      <Field label={esServicio ? 'Fecha del costo (cuando terminó el trabajo)' : 'Fecha del costo (día del consumo)'} htmlFor={`fecha-${listaId}`}>
         <Input id={`fecha-${listaId}`} type="date" value={fecha} onChange={(e) => setFecha(e.target.value)} />
       </Field>
       {linea ? (

@@ -12,5 +12,10 @@ export function useCapacidades() {
   const { role } = useRole();
   const caps = useReadResource(role ? `caps|${role}` : null, () => coreApi.capacidades({ role: role! }));
   const tiene = (c: Capacidad) => !!caps.data?.includes(c);
-  return { gestionaOrdenes: tiene('ordenes.gestionar'), atribuyeCostos: tiene('costos.atribuir') };
+  return {
+    gestionaOrdenes: tiene('ordenes.gestionar'),
+    atribuyeCostos: tiene('costos.atribuir'),
+    catalogoInventario: tiene('inventario.catalogo'),
+    entradasInventario: tiene('inventario.entradas'),
+  };
 }

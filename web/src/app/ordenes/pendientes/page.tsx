@@ -24,6 +24,10 @@ function Lista() {
   return (
     <section>
       <PageHeader kicker={<Link href="/ordenes">Órdenes</Link>} title="Costos pendientes" lede="Líneas sin monto o sin IVA. Cuentan en los reportes como pendientes, nunca como $0. Ábralas para completarlas." />
+      <p className="mb-3 text-[13px] text-muted-foreground">
+        Las refacciones pendientes se completan solas al capturar el costo de su entrada en{' '}
+        <Link href="/inventario/pendientes" className="underline">Entradas sin costo</Link>.
+      </p>
       <ReadStatus loading={pendientes.loading && !pendientes.data} error={pendientes.error} loadingText="Cargando costos pendientes…" errorText="No se pudieron cargar los costos pendientes." retry={pendientes.retry} />
       {pendientes.data && pendientes.data.length === 0 ? <Vacio>No hay costos pendientes.</Vacio> : null}
       {pendientes.data && pendientes.data.length > 0 ? (
@@ -38,7 +42,9 @@ function Lista() {
                   </span>
                 </span>
                 <span className="text-[13px] tabular-nums text-status-warning-fg">
-                  {p.montoPendiente ? 'Falta el monto' : `${dinero(p.netoCentavos)} · falta el IVA`}
+                  {p.tipo === 'REFACCION'
+                    ? 'Refacción de una entrada sin costo'
+                    : p.montoPendiente ? 'Falta el monto' : `${dinero(p.netoCentavos)} · falta el IVA`}
                 </span>
               </Link>
             </li>

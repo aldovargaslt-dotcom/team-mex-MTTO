@@ -170,7 +170,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             const Icon = item.icon;
             const active = navigationIsActive(pathname, item.href);
             if (active && item.href === '/inventario') return <InventorySectionMenu key={item.href} placement="bottom-nav" />;
-            return <Link key={item.href} href={item.href === '/inventario' ? '/inventario/stock' : item.href}
+            return <Link key={item.href} href={item.href}
               aria-current={active ? 'page' : undefined} className={cn('supervisor-bottom-nav__item', active && 'active')}>
               <Icon className="size-5" aria-hidden />{item.label}
             </Link>;

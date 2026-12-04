@@ -153,7 +153,7 @@ export function ApplicationNavigation({ items, pathname, mobile = false, collaps
         </div>
       </div>;
       if (!mobile) return <SidebarDestination key={item.href} item={item} active={active} collapsed={collapsed} />;
-      return <Link key={item.href} href={item.href === '/inventario' ? '/inventario/stock' : item.href}
+      return <Link key={item.href} href={item.href}
         className={cn('shell-menu-link',active && 'active')} aria-current={active?'page':undefined} aria-label={item.label} onClick={onNavigate}>
         <Icon aria-hidden className="size-4 shrink-0" /><span>{item.label}</span>
       </Link>;

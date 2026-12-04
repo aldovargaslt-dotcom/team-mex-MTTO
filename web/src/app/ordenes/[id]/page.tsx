@@ -7,6 +7,7 @@ import { MaintenanceTypeBadge } from '@/components/MaintenanceTypeBadge';
 import { ReadStatus } from '@/components/ReadStatus';
 import { RoleGate } from '@/components/RoleGate';
 import { Dato, EstadoOrdenBadge, Vacio } from '@/components/core/CoreBits';
+import { RefaccionForm } from '@/components/core/RefaccionForm';
 import { ServicioForm } from '@/components/core/ServicioForm';
 import { useCapacidades } from '@/components/core/useCapacidades';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +16,7 @@ import { Field, FormAlert, PageHeader } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { HttpError } from '@/lib/api';
 import { EVENTO_ORDEN, coreApi, dinero, fecha, horas, hoy, type Catalogo, type LineaCosto, type OrdenDetalle } from '@/lib/core';
+import { cantidad } from '@/lib/core-inventario';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
@@ -148,7 +150,7 @@ function AccionesOrden({ o, onListo }: { o: OrdenDetalle; onListo: () => void })
 }
 
 function Costos({ o, sistemas, puedeAtribuir, onCambio }: { o: OrdenDetalle; sistemas: Catalogo[]; puedeAtribuir: boolean; onCambio: () => void }) {
-  const [agregando, setAgregando] = useState(false);
+  const [agregando, setAgregando] = useState<'servicio' | 'refaccion' | null>(null);
   const vigentes = o.lineas.filter((l) => !l.anulada);
   const anuladas = o.lineas.filter((l) => l.anulada);
   const conocidos = vigentes.filter((l) => l.netoCentavos != null);
@@ -161,11 +163,21 @@ function Costos({ o, sistemas, puedeAtribuir, onCambio }: { o: OrdenDetalle; sis
     <>
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 className="text-[15px] font-semibold text-navy">Costos</h2>
-        {editable && !agregando ? <Button variant="secondary" size="compact" onClick={() => setAgregando(true)}>Agregar servicio externo</Button> : null}
+        {editable && !agregando ? (
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button variant="secondary" size="compact" onClick={() => setAgregando('refaccion')}>Agregar refacción</Button>
+            <Button variant="secondary" size="compact" onClick={() => setAgregando('servicio')}>Agregar servicio externo</Button>
+          </div>
+        ) : null}
       </div>
-      {agregando ? (
+      {agregando === 'servicio' ? (
         <div className="mb-3 max-w-md">
-          <ServicioForm ordenId={o.id} sistemaOrden={o.sistemaId} sistemas={sistemas} fechaSugerida={fechaSugerida} onListo={() => { setAgregando(false); onCambio(); }} onCancelar={() => setAgregando(false)} />
+          <ServicioForm ordenId={o.id} sistemaOrden={o.sistemaId} sistemas={sistemas} fechaSugerida={fechaSugerida} onListo={() => { setAgregando(null); onCambio(); }} onCancelar={() => setAgregando(null)} />
+        </div>
+      ) : null}
+      {agregando === 'refaccion' ? (
+        <div className="mb-3 max-w-md">
+          <RefaccionForm ordenId={o.id} sistemas={sistemas} onListo={() => { setAgregando(null); onCambio(); }} onCancelar={() => setAgregando(null)} />
         </div>
       ) : null}
       {vigentes.length === 0 && !agregando ? <Vacio>Esta orden no tiene costos atribuidos.</Vacio> : null}
@@ -212,20 +224,29 @@ function Linea({ l, o, sistemas, editable, onCambio }: { l: LineaCosto; o: Orden
         <div>
           <p className={`font-medium ${l.anulada ? 'line-through' : ''}`}>{l.descripcion}</p>
           <p className="text-[12px] text-muted-foreground">
-            {l.tipo === 'REFACCION' ? `Refacción · ${l.cantidad ?? ''}` : `Servicio externo${l.proveedor ? ` · ${l.proveedor}` : ''}`} · {l.sistema} · {l.reconocidoEl}
+            {l.tipo === 'REFACCION' ? `Refacción · ${cantidad(l.cantidad, l.unidadMedida ?? undefined)}` : `Servicio externo${l.proveedor ? ` · ${l.proveedor}` : ''}`} · {l.sistema} · {l.reconocidoEl}
             {l.version > 1 ? ` · corregida (v${l.version})` : ''}
           </p>
           {l.anulada ? <p className="text-[12px]">Anulada: {l.motivoAnulacion}</p> : null}
+          {!l.anulada && l.tipo === 'REFACCION' && l.netoCentavos == null ? (
+            <p className="text-[12px] text-status-warning-fg">
+              Salió de una entrada sin costo. <Link href="/inventario/pendientes" className="underline">Complete el costo de la entrada</Link> y esta línea se llena sola.
+            </p>
+          ) : null}
         </div>
         <div className="text-[13px] tabular-nums sm:text-right">
           <p>Sin IVA <span className={pendiente(l.netoCentavos)}>{dinero(l.netoCentavos)}</span></p>
-          <p className="text-muted-foreground">IVA <span className={pendiente(l.impuestoCentavos)}>{dinero(l.impuestoCentavos)}</span> · Total {dinero(l.totalCentavos)}</p>
+          {l.tipo === 'REFACCION' ? (
+            <p className="text-muted-foreground">Costo promedio de inventario</p>
+          ) : (
+            <p className="text-muted-foreground">IVA <span className={pendiente(l.impuestoCentavos)}>{dinero(l.impuestoCentavos)}</span> · Total {dinero(l.totalCentavos)}</p>
+          )}
         </div>
       </div>
       <div className="mt-2 flex flex-wrap gap-2">
-        {editable && l.tipo === 'SERVICIO_EXTERNO' ? (
+        {editable ? (
           <>
-            <Button variant="secondary" size="compact" onClick={() => setModo('corregir')}>{l.netoCentavos == null || l.impuestoCentavos == null ? 'Completar' : 'Corregir'}</Button>
+            <Button variant="secondary" size="compact" onClick={() => setModo('corregir')}>{l.tipo === 'SERVICIO_EXTERNO' && (l.netoCentavos == null || l.impuestoCentavos == null) ? 'Completar' : 'Corregir'}</Button>
             <Button variant="secondary" size="compact" onClick={() => setModo(modo === 'anular' ? 'ver' : 'anular')}>Anular</Button>
           </>
         ) : null}
@@ -242,7 +263,10 @@ function Linea({ l, o, sistemas, editable, onCambio }: { l: LineaCosto; o: Orden
             );
           }}
         >
-          <p className="text-[13px]">La línea deja de contar en los reportes; se conserva en el historial.</p>
+          <p className="text-[13px]">
+            La línea deja de contar en los reportes; se conserva en el historial.
+            {l.tipo === 'REFACCION' ? ' La refacción regresa al inventario con su costo.' : ''}
+          </p>
           <Field label="Motivo" htmlFor={`anular-${l.id}`}>
             <Input id={`anular-${l.id}`} value={motivo} onChange={(e) => setMotivo(e.target.value)} maxLength={500} autoComplete="off" placeholder="Ej. Capturada dos veces" />
           </Field>

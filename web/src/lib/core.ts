@@ -64,6 +64,8 @@ export type LineaCosto = {
   id: string;
   tipo: 'REFACCION' | 'SERVICIO_EXTERNO';
   descripcion: string;
+  itemId: string | null;
+  unidadMedida: string | null;
   cantidad: number | null;
   proveedor: string | null;
   sistemaId: string;
@@ -77,7 +79,12 @@ export type LineaCosto = {
   motivoAnulacion: string | null;
 };
 
-export type Capacidad = 'ordenes.gestionar' | 'costos.atribuir' | 'unidades.administrar';
+export type Capacidad =
+  | 'ordenes.gestionar'
+  | 'costos.atribuir'
+  | 'unidades.administrar'
+  | 'inventario.catalogo'
+  | 'inventario.entradas';
 
 export type EventoOrden = {
   evento: 'ABIERTA' | 'REGISTRADA_RETROACTIVA' | 'CERRADA' | 'CANCELADA' | 'CORREGIDA';
