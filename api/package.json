@@ -31,7 +31,9 @@
     "inventory:migration:up": "node dist/db/run-inventory-migrations.js",
     "analysis:migration:inspect": "node dist/db/run-maintenance-analysis-migrations.js inspect",
     "analysis:migration:up": "node dist/db/run-maintenance-analysis-migrations.js up",
-    "analysis:migration:down": "node dist/db/run-maintenance-analysis-migrations.js down"
+    "analysis:migration:down": "node dist/db/run-maintenance-analysis-migrations.js down",
+    "core:migration:up": "node dist/db/core/run-core-migrations.js up",
+    "core:migration:down": "node dist/db/core/run-core-migrations.js down"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
