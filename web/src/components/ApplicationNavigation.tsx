@@ -41,6 +41,8 @@ export function applicationBottomNavigation(role: Role | null) {
   return applicationNavigation(role).filter((item) => destinations.includes(item.href));
 }
 export function navigationIsActive(pathname: string, href: string) {
+  // The Expediente is opened from Unidades (core registry, EWO-070).
+  if (href === '/unidades' && (pathname === '/expediente' || pathname.startsWith('/expediente/'))) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

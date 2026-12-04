@@ -25,6 +25,7 @@ import { SaludModule } from './salud/salud.module';
 import { VehicleDocumentsModule } from './vehicle-documents/vehicle-documents.module';
 import { UnitOperationModule } from './kernel/unit-operation.module';
 import { MaintenanceAnalysisModule } from './visitas/analysis/analysis.module';
+import { CoreModule } from './core/core.module';
 
 @Module({
   imports: [
@@ -54,6 +55,7 @@ import { MaintenanceAnalysisModule } from './visitas/analysis/analysis.module';
     VehicleDocumentsModule,
     SeedModule,
     MaintenanceAnalysisModule,
+    CoreModule,
   ],
   controllers: [HealthController],
   providers: [

@@ -1,6 +1,7 @@
 # Expediente de unidad
 
-Status: shaped 2026-12-03. Read-only version in slice 1.
+Status: read-only version built in slice 1, 2026-12-04. Screen `/expediente/<id>`; API
+`/mtto/unidades/<id>/expediente`.
 
 ## Problem
 
@@ -18,6 +19,8 @@ Supervisor and Admin.
 - Breakdown by Sistema and by Preventivo / Correctivo.
 - Timeline of órdenes, newest first; each opens the orden page.
 - Every number on the page must equal what the documented SQL views return.
+- The period is whole months (desde–hasta, at most 36); an orden belongs to the month it
+  opened in, in the sucursal's time zone. Default: the last 12 months.
 
 ## Data
 

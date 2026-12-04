@@ -1,6 +1,7 @@
 # Órdenes — maintenance work
 
-Status: shaped 2026-12-03. Read-only in slice 1, capture in slice 2.
+Status: read-only built in slice 1, 2026-12-04 (`/ordenes`, `/ordenes/<id>`; API `/mtto/ordenes`).
+Capture in slice 2.
 
 ## Problem
 
