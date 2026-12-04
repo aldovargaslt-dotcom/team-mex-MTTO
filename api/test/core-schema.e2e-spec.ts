@@ -113,6 +113,7 @@ describe('EWO-070 core schema (mtto)', () => {
       'CoreSchema1796342400001',
       'CoreCaptura1796342400002',
       'CoreInventario1796342400003',
+      'CoreReportes1796342400004',
     ]);
   });
 
@@ -395,7 +396,24 @@ describe('EWO-070 core schema (mtto)', () => {
     ]);
   });
 
+  it('reverts reportes: the cost views lose sucursal_id', async () => {
+    const columnas = async () =>
+      (
+        await db.query<{ n: number }[]>(
+          `SELECT count(*)::int AS n FROM information_schema.columns
+           WHERE table_schema = 'mtto' AND column_name = 'sucursal_id'
+             AND table_name IN ('v_costo_sistema_mes', 'v_costo_tipo_orden_mes', 'v_costos_pendientes')`,
+        )
+      )[0].n;
+    expect(await columnas()).toBe(3);
+    await db.undoLastMigration({ transaction: 'all' });
+    expect(await columnas()).toBe(0);
+    await db.runMigrations({ transaction: 'all' });
+    expect(await columnas()).toBe(3);
+  });
+
   it('reverts inventario while no movimiento exists', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     const [{ id: familia }] = await db.query<{ id: string }[]>(
       `INSERT INTO mtto.familia(nombre) VALUES ('Filtros') RETURNING id`,
     );
@@ -434,6 +452,7 @@ describe('EWO-070 core schema (mtto)', () => {
   });
 
   it('reverts captura while no orden carries history', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     await db.undoLastMigration({ transaction: 'all' });
     const unidad = await insertUnidad('FOTON', 'VU2625C');
     const [{ id }] = await db.query<{ id: string }[]>(
@@ -504,6 +523,7 @@ describe('EWO-070 core schema (mtto)', () => {
   });
 
   it('reverts on an empty core and refuses once it holds data', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     await db.undoLastMigration({ transaction: 'all' });
     await db.undoLastMigration({ transaction: 'all' });
     await insertUnidad('FOTON', 'VU2625C');
