@@ -6,7 +6,7 @@ import { RoleGate } from '@/components/RoleGate';
 import { Vacio } from '@/components/core/CoreBits';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert, PageHeader } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { HttpError } from '@/lib/api';
 import { coreApi, dinero, periodoPorDefecto } from '@/lib/core';
@@ -14,7 +14,6 @@ import { alineadaDerecha, celda, reportesApi, type ReporteInfo, type ReporteTabl
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
-const SELECT = 'h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]';
 
 /**
  * Reportes (docs/features/reportes/SHAPE.md): pick a report, period and
@@ -77,9 +76,9 @@ function Reportes() {
       {catalogo.data ? (
         <div className="mb-3 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:items-end">
           <Field label="Reporte" htmlFor="reporte">
-            <select id="reporte" className={SELECT} value={clave} onChange={(e) => setClave(e.target.value)}>
+            <NativeSelect id="reporte" className="lg:w-auto" value={clave} onChange={(e) => setClave(e.target.value)}>
               {catalogo.data.map((r) => <option key={r.clave} value={r.clave}>{r.titulo}</option>)}
-            </select>
+            </NativeSelect>
           </Field>
           {info?.conPeriodo ? (
             <div className="grid grid-cols-2 gap-2">
@@ -93,27 +92,27 @@ function Reportes() {
           ) : null}
           {info?.filtros.includes('unidad') ? (
             <Field label="Unidad" htmlFor="f-unidad">
-              <select id="f-unidad" className={SELECT} value={filtros.unidad} onChange={(e) => setFiltros((f) => ({ ...f, unidad: e.target.value }))}>
+              <NativeSelect id="f-unidad" className="lg:w-auto" value={filtros.unidad} onChange={(e) => setFiltros((f) => ({ ...f, unidad: e.target.value }))}>
                 <option value="">Todas</option>
                 {unidades.data?.map((u) => <option key={u.id} value={u.id}>{u.numeroInterno}</option>)}
-              </select>
+              </NativeSelect>
             </Field>
           ) : null}
           {info?.filtros.includes('tipo') ? (
             <Field label="Tipo" htmlFor="f-tipo">
-              <select id="f-tipo" className={SELECT} value={filtros.tipo} onChange={(e) => setFiltros((f) => ({ ...f, tipo: e.target.value }))}>
+              <NativeSelect id="f-tipo" className="lg:w-auto" value={filtros.tipo} onChange={(e) => setFiltros((f) => ({ ...f, tipo: e.target.value }))}>
                 <option value="">Preventivo y correctivo</option>
                 <option value="PREVENTIVO">Preventivo</option>
                 <option value="CORRECTIVO">Correctivo</option>
-              </select>
+              </NativeSelect>
             </Field>
           ) : null}
           {info?.filtros.includes('sistema') ? (
             <Field label="Sistema" htmlFor="f-sistema">
-              <select id="f-sistema" className={SELECT} value={filtros.sistema} onChange={(e) => setFiltros((f) => ({ ...f, sistema: e.target.value }))}>
+              <NativeSelect id="f-sistema" className="lg:w-auto" value={filtros.sistema} onChange={(e) => setFiltros((f) => ({ ...f, sistema: e.target.value }))}>
                 <option value="">Todos</option>
                 {catalogos.data?.sistemas.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-              </select>
+              </NativeSelect>
             </Field>
           ) : null}
         </div>

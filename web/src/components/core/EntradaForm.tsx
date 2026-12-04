@@ -4,14 +4,13 @@ import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { HttpError } from '@/lib/api';
 import { centavosDe, coreApi, dinero, paraInputFecha } from '@/lib/core';
 import { cantidad as mostrarCantidad, cantidadDe, inventarioApi } from '@/lib/core-inventario';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
-const SELECT = 'h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]';
 
 /**
  * Entrada de inventario: quantity and its cost without IVA. An unknown cost is
@@ -65,10 +64,10 @@ export function EntradaForm({ itemInicial }: { itemInicial?: string }) {
   return (
     <form onSubmit={enviar} className="flex max-w-md flex-col gap-3" noValidate>
       <Field label="Refacción" htmlFor="entrada-item">
-        <select id="entrada-item" className={SELECT} value={itemId} onChange={(e) => setItem(e.target.value)}>
+        <NativeSelect id="entrada-item" value={itemId} onChange={(e) => setItem(e.target.value)}>
           <option value="">{items.loading ? 'Cargando…' : 'Elija la refacción'}</option>
           {items.data?.map((i) => <option key={i.id} value={i.id}>{i.nombre}{i.sku ? ` (${i.sku})` : ''}</option>)}
-        </select>
+        </NativeSelect>
       </Field>
       {item ? (
         <p className="-mt-1 text-[12px] text-muted-foreground tabular-nums">
@@ -81,10 +80,10 @@ export function EntradaForm({ itemInicial }: { itemInicial?: string }) {
       <fieldset className="flex flex-col gap-1">
         <legend className="mb-1 text-[13px] font-medium">Costo sin IVA</legend>
         <div className="flex gap-2">
-          <select aria-label="Tipo de costo" className={SELECT} value={modo} onChange={(e) => setModo(e.target.value as 'unitario' | 'total')}>
+          <NativeSelect aria-label="Tipo de costo" value={modo} onChange={(e) => setModo(e.target.value as 'unitario' | 'total')}>
             <option value="unitario">Por unidad</option>
             <option value="total">Total de la entrada</option>
-          </select>
+          </NativeSelect>
           <Input aria-label="Costo sin IVA" inputMode="decimal" value={costo} onChange={(e) => setCosto(e.target.value)} placeholder="Pendiente" autoComplete="off" />
         </div>
         <p className="text-[12px] text-muted-foreground tabular-nums">

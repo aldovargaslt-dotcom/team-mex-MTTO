@@ -4,14 +4,13 @@ import { useRouter } from 'next/navigation';
 import { FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { HttpError } from '@/lib/api';
 import { coreApi } from '@/lib/core';
 import { UNIDADES_MEDIDA, inventarioApi, type ItemDetalle } from '@/lib/core-inventario';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
-const SELECT = 'h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]';
 
 /**
  * Register a refacción once, or correct it. Familia and proveedor are typed:
@@ -81,9 +80,9 @@ export function ItemForm({ item }: { item?: ItemDetalle }) {
           <Input id="item-sku" value={sku} onChange={(e) => setSku(e.target.value)} maxLength={100} autoComplete="off" />
         </Field>
         <Field label="Se cuenta por" htmlFor="item-unidad">
-          <select id="item-unidad" className={SELECT} value={unidad} onChange={(e) => setUnidad(e.target.value)}>
+          <NativeSelect id="item-unidad" value={unidad} onChange={(e) => setUnidad(e.target.value)}>
             {UNIDADES_MEDIDA.map((u) => <option key={u} value={u}>{u}</option>)}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
       <Field label="Proveedor habitual (opcional)" htmlFor="item-proveedor">

@@ -9,14 +9,13 @@ import { useCapacidades } from '@/components/core/useCapacidades';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { dinero } from '@/lib/core';
 import { cantidad, inventarioApi, type Existencia } from '@/lib/core-inventario';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
-const SELECT = 'h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]';
 
 /** Existencias: every refacción with its stock, value and weighted average cost. */
 export default function ExistenciasPage() {
@@ -52,15 +51,15 @@ export default function ExistenciasPage() {
       />
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
         <Input aria-label="Buscar" className="sm:w-64" placeholder="Buscar por nombre o código" value={q} onChange={(e) => setQ(e.target.value)} autoComplete="off" />
-        <select aria-label="Familia" className={SELECT} value={familia} onChange={(e) => setFamilia(e.target.value)}>
+        <NativeSelect aria-label="Familia" className="sm:w-auto" value={familia} onChange={(e) => setFamilia(e.target.value)}>
           <option value="">Todas las familias</option>
           {familias.data?.map((f) => <option key={f.id} value={f.id}>{f.nombre}</option>)}
-        </select>
-        <select aria-label="Estado" className={SELECT} value={estado} onChange={(e) => setEstado(e.target.value)}>
+        </NativeSelect>
+        <NativeSelect aria-label="Estado" className="sm:w-auto" value={estado} onChange={(e) => setEstado(e.target.value)}>
           <option value="activos">Activas</option>
           <option value="inactivos">Desactivadas</option>
           <option value="todos">Todas</option>
-        </select>
+        </NativeSelect>
         <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" className="size-4" checked={bajoMinimo} onChange={(e) => setBajoMinimo(e.target.checked)} />
           Solo stock bajo

@@ -3,14 +3,13 @@
 import { FormEvent, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { HttpError } from '@/lib/api';
 import { dinero, type Catalogo } from '@/lib/core';
 import { cantidad as mostrarCantidad, cantidadDe, inventarioApi } from '@/lib/core-inventario';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
 
-const SELECT = 'h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]';
 
 /**
  * Consume a refacción from Inventario on an orden. Its cost is the weighted
@@ -64,12 +63,12 @@ export function RefaccionForm({
     <form onSubmit={enviar} className="flex flex-col gap-3 rounded-md border border-border bg-card p-3" noValidate>
       <h3 className="text-[14px] font-semibold text-navy">Agregar refacción</h3>
       <Field label="Refacción" htmlFor="refaccion-item">
-        <select id="refaccion-item" className={SELECT} value={itemId} onChange={(e) => setItem(e.target.value)}>
+        <NativeSelect id="refaccion-item" value={itemId} onChange={(e) => setItem(e.target.value)}>
           <option value="">{items.loading ? 'Cargando…' : conExistencia.length ? 'Elija la refacción' : 'No hay refacciones con existencia'}</option>
           {conExistencia.map((i) => (
             <option key={i.id} value={i.id}>{i.nombre} · hay {mostrarCantidad(i.cantidad)}</option>
           ))}
-        </select>
+        </NativeSelect>
       </Field>
       {item ? (
         <p className="-mt-1 text-[12px] text-muted-foreground tabular-nums">
@@ -84,10 +83,10 @@ export function RefaccionForm({
           <Input id="refaccion-cantidad" inputMode="decimal" value={texto} onChange={(e) => setTexto(e.target.value)} autoComplete="off" />
         </Field>
         <Field label="Sistema" htmlFor="refaccion-sistema">
-          <select id="refaccion-sistema" className={SELECT} value={sistemaId} onChange={(e) => setSistema(e.target.value)}>
+          <NativeSelect id="refaccion-sistema" value={sistemaId} onChange={(e) => setSistema(e.target.value)}>
             <option value="">El de la orden</option>
             {sistemas.map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}
-          </select>
+          </NativeSelect>
         </Field>
       </div>
       <FormAlert>{error}</FormAlert>

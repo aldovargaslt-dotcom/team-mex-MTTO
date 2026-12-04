@@ -7,7 +7,7 @@ import { Vacio } from '@/components/core/CoreBits';
 import { useCapacidades } from '@/components/core/useCapacidades';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert, PageHeader } from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+import { Input, NativeSelect } from '@/components/ui/input';
 import { HttpError } from '@/lib/api';
 import { centavosDe, dinero, fecha } from '@/lib/core';
 import { cantidad, inventarioApi, type EntradaPendiente } from '@/lib/core-inventario';
@@ -84,10 +84,10 @@ function Pendiente({ e, puede, onListo }: { e: EntradaPendiente; puede: boolean;
         <form onSubmit={enviar} className="mt-2 flex max-w-md flex-col gap-2" noValidate>
           <Field label="Costo sin IVA" htmlFor={`costo-${e.id}`}>
             <div className="flex gap-2">
-              <select aria-label="Tipo de costo" className="h-11 rounded-md border border-input bg-background px-2 text-[14px] md:h-9 md:text-[13px]" value={modo} onChange={(x) => setModo(x.target.value as 'unitario' | 'total')}>
+              <NativeSelect aria-label="Tipo de costo" className="w-auto shrink-0" value={modo} onChange={(x) => setModo(x.target.value as 'unitario' | 'total')}>
                 <option value="unitario">Por unidad</option>
                 <option value="total">Total de la entrada</option>
-              </select>
+              </NativeSelect>
               <Input id={`costo-${e.id}`} inputMode="decimal" value={texto} onChange={(x) => setTexto(x.target.value)} autoComplete="off" />
             </div>
           </Field>
