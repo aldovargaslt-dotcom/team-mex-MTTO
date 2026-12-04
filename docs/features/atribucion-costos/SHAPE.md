@@ -1,6 +1,8 @@
 # Atribución de costos
 
-Status: shaped 2026-12-03. Built in slice 2.
+Status: servicios externos built in slice 2a ([EWO-071](../../engineering-work-orders/EWO-071.md)):
+add, complete, correct (versioned, with motivo), annul, history, `/ordenes/pendientes`.
+Refacción lines come in slice 2b with core Inventario.
 
 ## Problem
 

@@ -7,6 +7,7 @@ import { MaintenanceTypeBadge } from '@/components/MaintenanceTypeBadge';
 import { ReadStatus } from '@/components/ReadStatus';
 import { RoleGate } from '@/components/RoleGate';
 import { Dato, EstadoOrdenBadge, MontoConocido, Vacio } from '@/components/core/CoreBits';
+import { useCapacidades } from '@/components/core/useCapacidades';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Field, PageHeader } from '@/components/ui/field';
@@ -33,6 +34,7 @@ function ExpedienteVista() {
   const key = role && valido ? `${role}|${id}|${periodo.desde}|${periodo.hasta}` : null;
   const exp = useReadResource(key, () => coreApi.expediente({ role: role! }, id, periodo.desde, periodo.hasta), true);
   const e = exp.data;
+  const caps = useCapacidades();
 
   return (
     <section>
@@ -40,7 +42,14 @@ function ExpedienteVista() {
         kicker={<Link href="/unidades">Unidades</Link>}
         title={e ? e.unidad.numeroInterno : 'Expediente'}
         lede={e ? `${e.unidad.placas} · ${e.unidad.tipoUnidad} · ${e.unidad.sucursal}` : undefined}
-        actions={e && isAdmin ? <Button variant="outline" asChild><Link href={`/expediente/${id}/editar`}>Editar unidad</Link></Button> : null}
+        actions={
+          e ? (
+            <>
+              {caps.gestionaOrdenes ? <Button asChild><Link href={`/ordenes/nueva?unidad=${id}`}>Nueva orden</Link></Button> : null}
+              {isAdmin ? <Button variant="outline" asChild><Link href={`/expediente/${id}/editar`}>Editar unidad</Link></Button> : null}
+            </>
+          ) : null
+        }
       />
       {e && !e.unidad.activa ? <p className="mb-3"><Badge variant="muted">Dada de baja</Badge></p> : null}
       {e?.unidad.fotoUrl ? (

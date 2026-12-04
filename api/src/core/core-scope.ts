@@ -20,3 +20,14 @@ export function noEncontrada(what = 'La unidad'): never {
     message: `${what} no existe o no está en sus sucursales.`,
   });
 }
+
+type Consulta = <T>(sql: string, params?: unknown[]) => Promise<T>;
+
+/** Who did it: auth.users id (may be null for an unlinked actor) and display name. */
+export async function autor(query: Consulta, actor: TrustedActor) {
+  const [fila] = await query<{ id: string }[]>(
+    'SELECT id FROM auth.users WHERE subject = $1 LIMIT 1',
+    [actor.subject],
+  );
+  return { id: fila?.id ?? null, nombre: actor.displayName || actor.subject };
+}
