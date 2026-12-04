@@ -1,6 +1,7 @@
 import {
   REPORTES,
   aCsv,
+  graficaDe,
   reporte,
   valor,
   type Columna,
@@ -50,5 +51,111 @@ describe('reportes catálogo', () => {
       'Gratis,0.00,No',
       '',
     ]);
+  });
+  describe('graficaDe', () => {
+    const unidad = reporte('costo-unidad')!;
+    const fila = (
+      numero: string,
+      mes: string,
+      neto: number,
+      pendientes = 0,
+    ) => ({
+      mes,
+      numero_interno: numero,
+      neto_conocido_centavos: neto,
+      lineas_monto_pendiente: pendientes,
+    });
+
+    it('sums months per unidad, largest first, and never adds pending lines', () => {
+      const g = graficaDe(unidad, [
+        fila('A', '2026-01', 100),
+        fila('B', '2026-01', 500, 2),
+        fila('A', '2026-02', 300, 1),
+        fila('C', '2026-02', 0, 3),
+      ])!;
+      expect(g.valor.clave).toBe('neto_conocido_centavos');
+      expect(g.series).toEqual([]);
+      expect(g.barras).toEqual([
+        { categoria: 'B', valores: [500], pendientes: 2 },
+        { categoria: 'A', valores: [400], pendientes: 1 },
+        { categoria: 'C', valores: [0], pendientes: 3 },
+      ]);
+      expect(g.otras).toBe(0);
+    });
+
+    it('keeps the 10 largest and folds the rest into "Otras"', () => {
+      const filas = Array.from({ length: 14 }, (_, i) =>
+        fila(`U${String(i).padStart(2, '0')}`, '2026-01', (i + 1) * 100, 1),
+      );
+      const g = graficaDe(unidad, filas)!;
+      expect(g.barras).toHaveLength(11);
+      expect(g.barras[0]).toEqual({
+        categoria: 'U13',
+        valores: [1400],
+        pendientes: 1,
+      });
+      expect(g.barras[10]).toEqual({
+        categoria: 'Otras',
+        valores: [100 + 200 + 300 + 400],
+        pendientes: 4,
+      });
+      expect(g.otras).toBe(4);
+    });
+
+    it('splits preventivo and correctivo per month, in a fixed order', () => {
+      const tipo = reporte('costo-tipo')!;
+      const g = graficaDe(tipo, [
+        {
+          mes: '2026-02',
+          tipo_orden: 'CORRECTIVO',
+          neto_conocido_centavos: 50,
+          lineas_monto_pendiente: 0,
+        },
+        {
+          mes: '2026-01',
+          tipo_orden: 'CORRECTIVO',
+          neto_conocido_centavos: 70,
+          lineas_monto_pendiente: 1,
+        },
+        {
+          mes: '2026-01',
+          tipo_orden: 'PREVENTIVO',
+          neto_conocido_centavos: 30,
+          lineas_monto_pendiente: 0,
+        },
+      ])!;
+      expect(g.series).toEqual(['PREVENTIVO', 'CORRECTIVO']);
+      expect(g.barras).toEqual([
+        { categoria: '2026-01', valores: [30, 70], pendientes: 1 },
+        { categoria: '2026-02', valores: [0, 50], pendientes: 0 },
+      ]);
+      // Filtered to one tipo, its color stays: only the series present remain.
+      expect(
+        graficaDe(tipo, [
+          {
+            mes: '2026-01',
+            tipo_orden: 'CORRECTIVO',
+            neto_conocido_centavos: 9,
+            lineas_monto_pendiente: 0,
+          },
+          {
+            mes: '2026-02',
+            tipo_orden: 'CORRECTIVO',
+            neto_conocido_centavos: 4,
+            lineas_monto_pendiente: 0,
+          },
+        ])!.series,
+      ).toEqual(['CORRECTIVO']);
+    });
+
+    it('has no chart for tables that do not compare amounts, or for fewer than two bars', () => {
+      expect(
+        graficaDe(reporte('costo-lineas')!, [fila('A', '2026-01', 1)]),
+      ).toBeNull();
+      expect(graficaDe(unidad, [])).toBeNull();
+      expect(
+        graficaDe(unidad, [fila('A', '2026-01', 5), fila('A', '2026-02', 7)]),
+      ).toBeNull();
+    });
   });
 });

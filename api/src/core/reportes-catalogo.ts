@@ -20,6 +20,23 @@ export type Columna = { clave: string; etiqueta: string; tipo: TipoColumna };
 
 export type Filtro = 'unidad' | 'tipo' | 'sistema' | 'refaccion';
 
+/**
+ * A chart over the report's own rows (slice 4a). Only reports that compare
+ * amounts or hours have one; the value is always net or hours, never IVA.
+ */
+export type GraficaDef = {
+  /** Column whose values are the bars (unidad, sistema, month). */
+  categoria: string;
+  /** Numeric column summed per bar. */
+  valor: string;
+  /** Column splitting each bar into fixed series, in this order. */
+  serie?: { columna: string; valores: string[] };
+  /** Column counting lines with a pending amount; never added to a bar. */
+  pendientes?: string;
+  /** 'valor': largest first, top 10 + "Otras"; 'categoria': in order (months). */
+  orden: 'valor' | 'categoria';
+};
+
 export type Reporte = {
   clave: string;
   titulo: string;
@@ -39,6 +56,7 @@ export type Reporte = {
    * limited to the user's sucursales (same as the inventory screens).
    */
   sinSucursal?: boolean;
+  grafica?: GraficaDef;
 };
 
 const col = (
@@ -78,6 +96,12 @@ export const REPORTES: Reporte[] = [
     filtros: { unidad: 'unidad_id' },
     periodo: 'v.mes',
     orden: 'v.mes, v.numero_interno',
+    grafica: {
+      categoria: 'numero_interno',
+      valor: 'neto_conocido_centavos',
+      pendientes: 'lineas_monto_pendiente',
+      orden: 'valor',
+    },
   },
   {
     clave: 'costo-sistema',
@@ -94,6 +118,12 @@ export const REPORTES: Reporte[] = [
     filtros: { sistema: 'sistema_id' },
     periodo: 'v.mes',
     orden: 'v.mes, v.neto_conocido_centavos DESC, v.sistema',
+    grafica: {
+      categoria: 'sistema',
+      valor: 'neto_conocido_centavos',
+      pendientes: 'lineas_monto_pendiente',
+      orden: 'valor',
+    },
   },
   {
     clave: 'costo-tipo',
@@ -109,6 +139,13 @@ export const REPORTES: Reporte[] = [
     filtros: { tipo: 'tipo_orden' },
     periodo: 'v.mes',
     orden: 'v.mes, v.tipo_orden DESC',
+    grafica: {
+      categoria: 'mes',
+      valor: 'neto_conocido_centavos',
+      serie: { columna: 'tipo_orden', valores: ['PREVENTIVO', 'CORRECTIVO'] },
+      pendientes: 'lineas_monto_pendiente',
+      orden: 'categoria',
+    },
   },
   {
     clave: 'costo-lineas',
@@ -194,6 +231,11 @@ export const REPORTES: Reporte[] = [
     filtros: { unidad: 'unidad_id' },
     periodo: 'v.mes',
     orden: 'v.mes, v.numero_interno',
+    grafica: {
+      categoria: 'numero_interno',
+      valor: 'horas_fuera_servicio',
+      orden: 'valor',
+    },
   },
   {
     clave: 'movimientos-inventario',
@@ -228,6 +270,92 @@ export const REPORTES: Reporte[] = [
 
 export function reporte(clave: string): Reporte | undefined {
   return REPORTES.find((r) => r.clave === clave);
+}
+
+export type Fila = Record<string, string | number | boolean | null>;
+
+export type Grafica = {
+  categoria: Columna;
+  valor: Columna;
+  /** Series present in the rows, in the catalog's fixed order; [] = one series. */
+  series: string[];
+  barras: { categoria: string; valores: number[]; pendientes: number }[];
+  /** How many categories were folded into the last bar, "Otras" (0 = none). */
+  otras: number;
+};
+
+export const MAX_BARRAS = 10;
+
+/**
+ * The chart of a report, from the same rows as its table: sums the value per
+ * category (months add up), keeps the 10 largest plus "Otras", and carries
+ * how many lines are pending per bar. A pending line is counted, never added.
+ * No chart for fewer than two bars.
+ */
+export function graficaDe(r: Reporte, filas: Fila[]): Grafica | null {
+  const g = r.grafica;
+  if (!g || filas.length === 0) return null;
+  const columna = (clave: string) => r.columnas.find((c) => c.clave === clave)!;
+  const series = g.serie
+    ? g.serie.valores.filter((v) =>
+        filas.some((f) => f[g.serie!.columna] === v),
+      )
+    : [];
+  const ancho = Math.max(series.length, 1);
+  const porCategoria = new Map<
+    string,
+    { valores: number[]; pendientes: number }
+  >();
+  for (const f of filas) {
+    const categoria = f[g.categoria] === null ? '—' : String(f[g.categoria]);
+    const barra = porCategoria.get(categoria) ?? {
+      valores: Array<number>(ancho).fill(0),
+      pendientes: 0,
+    };
+    const i = g.serie ? series.indexOf(String(f[g.serie.columna])) : 0;
+    barra.valores[i] += Number(f[g.valor] ?? 0);
+    if (g.pendientes) barra.pendientes += Number(f[g.pendientes] ?? 0);
+    porCategoria.set(categoria, barra);
+  }
+  const total = (v: number[]) => v.reduce((a, b) => a + b, 0);
+  let barras = [...porCategoria].map(([categoria, b]) => ({
+    categoria,
+    ...b,
+  }));
+  let otras = 0;
+  if (g.orden === 'categoria')
+    barras.sort((a, b) => a.categoria.localeCompare(b.categoria));
+  else {
+    barras.sort(
+      (a, b) =>
+        total(b.valores) - total(a.valores) ||
+        a.categoria.localeCompare(b.categoria, 'es'),
+    );
+    if (barras.length > MAX_BARRAS + 1) {
+      const resto = barras.slice(MAX_BARRAS);
+      otras = resto.length;
+      barras = [
+        ...barras.slice(0, MAX_BARRAS),
+        {
+          categoria: 'Otras',
+          valores: resto.reduce(
+            (acc, b) => acc.map((v, i) => v + b.valores[i]),
+            Array<number>(ancho).fill(0),
+          ),
+          pendientes: resto.reduce((a, b) => a + b.pendientes, 0),
+        },
+      ];
+    }
+  }
+  // One bar compares nothing: the table and its total already say it.
+  if (barras.length * ancho < 2) return null;
+  return {
+    categoria: columna(g.categoria),
+    valor: columna(g.valor),
+    series,
+    barras,
+    otras,
+  };
 }
 
 /** The SELECT expression for a column, as text the client can trust. */

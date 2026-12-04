@@ -18,6 +18,17 @@ export type ReporteInfo = {
   columnas: Columna[];
 };
 
+/** A report's chart, built by the API from the table's rows (slice 4). */
+export type Grafica = {
+  categoria: Columna;
+  valor: Columna;
+  /** [] = one series; else the series present, in a fixed order. */
+  series: string[];
+  barras: { categoria: string; valores: number[]; pendientes: number }[];
+  /** Categories folded into the last bar, "Otras" (0 = none). */
+  otras: number;
+};
+
 export type ReporteTabla = {
   clave: string;
   titulo: string;
@@ -25,6 +36,7 @@ export type ReporteTabla = {
   columnas: Columna[];
   filas: Record<string, Valor>[];
   truncado: boolean;
+  grafica: Grafica | null;
 };
 
 type Role = { role: string };

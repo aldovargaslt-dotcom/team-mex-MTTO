@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation';
 import { ReadStatus } from '@/components/ReadStatus';
 import { RoleGate } from '@/components/RoleGate';
 import { Vacio } from '@/components/core/CoreBits';
+import { GraficaReporte } from '@/components/core/GraficaReporte';
 import { Button } from '@/components/ui/button';
 import { Field, FormAlert, PageHeader } from '@/components/ui/field';
 import { Input, NativeSelect } from '@/components/ui/input';
@@ -159,6 +160,7 @@ function Resultado({ t, info }: { t: ReporteTabla; info: ReporteInfo }) {
         {pendientes > 0 ? <span className="ml-1.5 text-status-warning-fg">+ {pendientes} línea{pendientes === 1 ? '' : 's'} con monto pendiente</span> : null}
         {t.truncado ? <span className="ml-1.5">· se muestran las primeras 20,000; acote el periodo</span> : null}
       </p>
+      {t.grafica ? <GraficaReporte g={t.grafica} /> : null}
       <Table>
         <TableHeader>
           <TableRow>

@@ -10,6 +10,7 @@ import { sucursalesDe } from './core-scope';
 import {
   REPORTES,
   aCsv,
+  graficaDe,
   reporte,
   seleccion,
   valor,
@@ -147,6 +148,7 @@ export class CoreReportesService {
       columnas: r.columnas,
       filas,
       truncado,
+      grafica: graficaDe(r, filas),
     };
   }
 

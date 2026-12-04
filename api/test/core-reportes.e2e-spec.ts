@@ -176,6 +176,20 @@ describe('Core reportes (mtto)', () => {
     ]);
     const pendientesSup = await tabla('sup', 'costos-pendientes', '');
     expect(pendientesSup.filas).toHaveLength(1);
+    // The chart is drawn from the same rows: net known amount, pending counted
+    // apart. One unidad is one bar, which compares nothing: no chart.
+    type ConGrafica = Tabla & { grafica: unknown };
+    expect((sup as ConGrafica).grafica).toBeNull();
+    expect((admin as ConGrafica).grafica).toEqual({
+      categoria: expect.objectContaining({ clave: 'numero_interno' }),
+      valor: expect.objectContaining({ clave: 'neto_conocido_centavos' }),
+      series: [],
+      barras: [
+        { categoria: 'SALT-1', valores: [999900], pendientes: 0 },
+        { categoria: 'FOTON', valores: [200000], pendientes: 1 },
+      ],
+      otras: 0,
+    });
     const sistema = await tabla('sup', 'costo-sistema');
     expect(sistema.filas).toEqual([
       expect.objectContaining({ sistema: 'Frenos', sucursal_id: 'monterrey' }),

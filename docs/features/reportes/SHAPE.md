@@ -61,3 +61,11 @@ address, so a refacción's page links to its movements.
 ## Out of scope
 
 Utilization percentages, trend analysis of causes, scheduled email reports.
+
+## Open questions
+
+- Single-series bars use `chart-1` (navy), per [DESIGN](../../DESIGN.md). The dataviz
+  palette check finds it very dark for a data color (lightness 0.19, low chroma). A
+  lighter series color in Figma (`chart/series`, for example a teal around `#00929F`,
+  which passes every check against the preventivo blue and the correctivo orange) would
+  read better. That is a Figma token decision for the owner.
