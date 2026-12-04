@@ -8,4 +8,4 @@ Template: [EWO-TEMPLATE.md](EWO-TEMPLATE.md).
 
 | ID | Title | Status |
 |---|---|---|
-| [EWO-070](EWO-070.md) | Core schema `mtto` (slice 1): tables, catalog seed, report views | Draft |
+| [EWO-070](EWO-070.md) | Core schema `mtto` (slice 1): tables, catalog seed, report views | Approved — production run pending |
