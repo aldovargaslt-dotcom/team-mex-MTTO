@@ -2,7 +2,7 @@
 
 Status: servicios externos built in slice 2a ([EWO-071](../../engineering-work-orders/EWO-071.md)):
 add, complete, correct (versioned, with motivo), annul, history, `/ordenes/pendientes`.
-Refacción lines come in slice 2b with core Inventario.
+Refacción lines built in slice 2b ([EWO-072](../../engineering-work-orders/EWO-072.md)).
 
 ## Problem
 
@@ -25,6 +25,12 @@ Supervisor attributes and completes amounts. The permission is a capability
 - Parts included in an external service invoice are counted once, inside the service.
 - An external service's cost is recognized on the date the work concluded.
 - Corrections keep history (who, when, why); lines are not silently overwritten.
+- A refacción line's amount comes from Inventario (weighted average, frozen). It is not
+  typed or corrected by hand; only its sistema and date are. Units from an entry
+  without cost make a pending line that fills itself when that entry's cost is
+  completed. Annulling a refacción line returns the part to stock.
+- Refacción lines carry IVA 0 once their amount is known: inventory is valued without
+  IVA and the IVA is paid at purchase, not at consumption.
 
 ## Data
 

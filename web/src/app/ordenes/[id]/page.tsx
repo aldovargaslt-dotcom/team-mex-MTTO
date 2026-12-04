@@ -237,7 +237,7 @@ function Linea({ l, o, sistemas, editable, onCambio }: { l: LineaCosto; o: Orden
         <div className="text-[13px] tabular-nums sm:text-right">
           <p>Sin IVA <span className={pendiente(l.netoCentavos)}>{dinero(l.netoCentavos)}</span></p>
           {l.tipo === 'REFACCION' ? (
-            <p className="text-muted-foreground">Costo promedio de inventario</p>
+            l.netoCentavos != null ? <p className="text-muted-foreground">Costo promedio de inventario</p> : null
           ) : (
             <p className="text-muted-foreground">IVA <span className={pendiente(l.impuestoCentavos)}>{dinero(l.impuestoCentavos)}</span> · Total {dinero(l.totalCentavos)}</p>
           )}

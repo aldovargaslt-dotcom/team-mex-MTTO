@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { prepareUiRelease } from '../src/db/prepare-ui-release';
 import { migrateUiRelease } from '../src/db/ui-release-migrations';
 import { postgresConnectionOptions } from '../src/db/postgres-options';
+import { CORE_MIGRATIONS } from '../src/db/core/core-migration-data-source';
 
 describe('UI production release pre-deploy', () => {
   let app: INestApplication;
@@ -96,7 +97,11 @@ describe('UI production release pre-deploy', () => {
       prepareUiRelease(productionEnv),
       migrateUiRelease(connection, flags),
     ]);
-    expect(results.map((result) => result.length).sort()).toEqual([0, 7]);
+    // 5 UI-release migrations plus the whole core track.
+    expect(results.map((result) => result.length).sort()).toEqual([
+      0,
+      5 + CORE_MIGRATIONS.length,
+    ]);
     expect(await db.query('SELECT * FROM inventario.cost_operations')).toEqual(
       [],
     );

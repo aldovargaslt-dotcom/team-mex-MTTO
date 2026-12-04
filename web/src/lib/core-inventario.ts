@@ -91,7 +91,7 @@ export function cantidad(n: number | null | undefined, unidad?: string): string 
   if (n == null) return '—';
   const texto = n.toLocaleString('es-MX', { maximumFractionDigits: 3 });
   if (!unidad) return texto;
-  return `${texto} ${unidad === 'pieza' ? (n === 1 ? 'pieza' : 'piezas') : unidad}`;
+  return `${texto} ${unidad === 'pieza' ? (Math.abs(n) === 1 ? 'pieza' : 'piezas') : unidad}`;
 }
 
 export const TIPO_MOVIMIENTO: Record<TipoMovimiento, string> = {
