@@ -52,14 +52,19 @@ Names are semantic, never literal colors. The generator must emit at least:
 ### Brand layer v1 — values (owner, 2026-12-03)
 
 Navy and orange come from the Team Mex website. The orange is checked against the
-logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`); confirm
-with an SVG of the logo if one turns up. Text-on-color pairs meet WCAG AA (4.5:1); input borders
-meet 3:1.
+logo (sampled from a PNG of it, 2026-12-03: orange `#E46825`, navy `#100F2F`). Text-on-color
+pairs meet WCAG AA (4.5:1); input borders meet 3:1.
+
+**Vector logo** (owner, 2026-12-04): source PDF and two SVG variants (Mensajería y
+Paquetería, Carga General) in [`design/brand/`](../design/brand/). Its fills are orange
+`#FF6600` and pure blue `#0000FF`. Owner decision, 2026-12-04: `brand-accent` follows the
+vector orange `#FF6600`; `primary` stays navy `#100F2F` (pure blue is too loud on screen and
+too close to Preventivo).
 
 | Token | Value | Use |
 |---|---|---|
 | `primary` / `primary-foreground` | `#100F2F` (logo navy) / `#FFFFFF` | Primary buttons, headings, shell, logo wordmark (18.6:1). Hover and tints derive from this hue |
-| `brand-accent` | `#E46825` (logo) | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
+| `brand-accent` | `#FF6600` (vector logo) | Brand only: logo, active-nav marker, header detail. **Never** buttons, badges or text |
 | `brand-accent-strong` | `#C2410C` | Orange when text sits on it (5.2:1), only if ever needed |
 | `background` / `surface` | `#F8F9FA` / `#FFFFFF` | Page / cards |
 | `border` | `#E2E8F0` | Card and divider edges (decorative) |

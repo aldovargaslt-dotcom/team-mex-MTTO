@@ -17,6 +17,8 @@ Admin creates and edits units. Supervisor reads and searches.
   today always `monterrey`).
 - Units are deactivated, never deleted; history stays.
 - A Unidad has one optional main photo.
+- Km (odómetro) is not kept on the Unidad; each orden records it at opening (owner,
+  2026-12-04, [EWO-070](../../engineering-work-orders/EWO-070.md)).
 
 ## Data
 
@@ -33,8 +35,3 @@ are seeded catalogs.
 ## Out of scope
 
 Drivers (choferes), yard position, trips, health score, readiness: frozen modules.
-
-## Open questions
-
-- Do we keep km (odómetro) on the Unidad or only on each orden? Recommendation: on
-  each orden, as reported at opening.

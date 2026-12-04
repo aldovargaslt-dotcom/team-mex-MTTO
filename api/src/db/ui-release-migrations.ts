@@ -1,6 +1,7 @@
 import { DataSource } from 'typeorm';
 import { createAlertMigrationDataSource } from './alert-migration-data-source';
 import { createOrdersMigrationDataSource } from './orders-migration-data-source';
+import { createCoreMigrationDataSource } from './core/core-migration-data-source';
 import { PostgresConnectionOptions } from './postgres-options';
 import { createInventoryCostMigrationDataSource } from './inventory-cost-migration-data-source';
 import { inventoryCostsEnabled } from '../inventario/cost-feature';
@@ -55,6 +56,8 @@ export async function migrateUiRelease(
     const migrations = [
       createAlertMigrationDataSource(connection),
       createOrdersMigrationDataSource(connection),
+      // EWO-070: additive `mtto` core schema (ADR-031), own ledger.
+      createCoreMigrationDataSource(connection),
     ];
     if (costing)
       migrations.push(createInventoryCostMigrationDataSource(connection));

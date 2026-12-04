@@ -21,6 +21,10 @@ Supervisor opens, closes and corrects órdenes. Admin reads all and can correct.
   registered as an orden that is created already closed, with its real dates.
 - The orden carries one main **Sistema**; "Sin desglose" is allowed.
 - Km at opening is captured when known.
+- **Tiempo fuera de servicio:** an orden counts as fuera de servicio while it is
+  abierta unless the Supervisor marks it "no detiene la unidad" (owner, 2026-12-04,
+  [EWO-070](../../engineering-work-orders/EWO-070.md)). Cancelled órdenes and their
+  costs do not count in reports.
 
 ## Data
 
@@ -38,9 +42,3 @@ a seeded catalog.
 ## Out of scope
 
 Signatures, photos checklist, CHECK inspections, mechanic assignment, Andon triggers.
-
-## Open questions
-
-- How is **Tiempo fuera de servicio** measured? Recommendation: an abierta orden counts
-  as fuera de servicio unless the Supervisor marks it "no detiene la unidad". Not yet
-  confirmed by the owner.

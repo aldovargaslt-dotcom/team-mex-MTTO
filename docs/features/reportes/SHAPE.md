@@ -24,7 +24,9 @@ Admin (all), Supervisor (read).
 ## Data
 
 SQL views over `unidad`, `orden`, `orden_costo`, `sistema`. Each view and column has
-a Spanish `COMMENT ON`.
+a Spanish `COMMENT ON`. Created in [EWO-070](../../engineering-work-orders/EWO-070.md):
+`v_costo_linea`, `v_costo_unidad_mes`, `v_costo_sistema_mes`, `v_costo_tipo_orden_mes`,
+`v_costos_pendientes`, `v_orden_duracion`, `v_tiempo_fuera_servicio_unidad_mes`.
 
 ## Screens
 

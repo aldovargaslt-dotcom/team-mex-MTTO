@@ -81,6 +81,8 @@ describe('UI production release pre-deploy', () => {
     await db.query(
       'DROP TABLE IF EXISTS public.orders_opening_schema_migrations',
     );
+    await db.query('DROP SCHEMA IF EXISTS mtto CASCADE');
+    await db.query('DROP TABLE IF EXISTS public.mtto_schema_migrations');
     await expect(
       db.query('SELECT critical_overdue_km FROM andon.umbrales LIMIT 1'),
     ).rejects.toMatchObject({ code: '42703' });
@@ -94,7 +96,7 @@ describe('UI production release pre-deploy', () => {
       prepareUiRelease(productionEnv),
       migrateUiRelease(connection, flags),
     ]);
-    expect(results.map((result) => result.length).sort()).toEqual([0, 5]);
+    expect(results.map((result) => result.length).sort()).toEqual([0, 6]);
     expect(await db.query('SELECT * FROM inventario.cost_operations')).toEqual(
       [],
     );
