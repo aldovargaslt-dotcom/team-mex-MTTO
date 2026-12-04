@@ -1,17 +1,17 @@
 export const MAINTENANCE_TYPES = {
   PREVENTIVE: {
     label: "Preventivo",
-    color: "#2F5BB8",
+    color: "var(--preventivo)",
     className: "maintenance-type--preventive",
   },
   CORRECTIVE: {
     label: "Correctivo",
-    color: "#C45D23",
+    color: "var(--correctivo)",
     className: "maintenance-type--corrective",
   },
   UNKNOWN: {
     label: "Sin clasificar",
-    color: "#737589",
+    color: "var(--muted-foreground)",
     className: "maintenance-type--unknown",
   },
 } as const;

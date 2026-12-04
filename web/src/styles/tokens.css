@@ -36,6 +36,11 @@
   --sidebar-accent: #f5f5f5;
   --sidebar-accent-foreground: #171717;
   --sidebar-border: #e5e5e5;
+  --chart-1: #8ec5ff;
+  --chart-2: #2b7fff;
+  --chart-3: #155dfc;
+  --chart-4: #1447e6;
+  --chart-5: #193cb8;
   --font-family-sans: 'Inter', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-family-heading: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', var(--font-family-sans);
   --font-family-mono: 'Geist Mono', 'Geist Mono Variable', ui-monospace, monospace;
