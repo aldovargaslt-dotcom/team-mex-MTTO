@@ -1,6 +1,8 @@
 # Screenshots
 
-Evidencia visual de cortes UI. Convención: [docs/design/SCREENSHOT_WORKFLOW.md](../archive/design/SCREENSHOT_WORKFLOW.md). Skill: `proof-ui`.
+Evidencia visual de cortes UI anteriores al reinicio de producto (2026-12-03). Las capturas nuevas no se commitean: el subagente `ui-reviewer` las toma (390 / 1440) y se adjuntan al PR; ver la skill [team-mex-ui](../../.agents/skills/team-mex-ui/SKILL.md).
+
+Convención histórica: [SCREENSHOT_WORKFLOW.md](../archive/design/SCREENSHOT_WORKFLOW.md).
 
 Nombrar `{corte}_{pantalla}_{estado}_{viewport}.png` (`d1440`, `d1280`, `d1024`, `m390`).
 

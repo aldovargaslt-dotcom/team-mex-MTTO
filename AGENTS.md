@@ -12,6 +12,7 @@ done and how much time and money it cost. Product reset 2026-12-03.
 | Vocabulary (Spanish domain terms) | [context/GLOSSARY.md](context/GLOSSARY.md) |
 | Decisions | [docs/adr/](docs/adr/README.md); core schema: [ADR-031](docs/adr/031-relational-core-schema.md) |
 | UI / design system (Figma → tokens → code) | [docs/DESIGN.md](docs/DESIGN.md) |
+| Plan or review a screen or component | skill [team-mex-ui](.agents/skills/team-mex-ui/SKILL.md); reviewer subagent `ui-reviewer` |
 | As-is architecture | [context/ARCHITECTURE.md](context/ARCHITECTURE.md) |
 | Run, seed, deploy | [README.md](README.md), [DEPLOY.md](DEPLOY.md) |
 | History (old PRDs, SPECs, EWOs, evidence, briefs) | [docs/archive/](docs/archive/README.md): history, **not rules** |
@@ -46,6 +47,7 @@ daily check, ABC / utilization. Their code stays on `main`; don't extend, refact
 - API: `cd api && npm test && npm run test:e2e` (or [script/verify.sh](script/verify.sh)).
   Don't run `lint --fix` in `api`.
 - Web: `cd web && npm run lint && npm run build`.
+- UI (slice 0 onward): `ui-reviewer` subagent review; every FAIL fixed or waived by the owner.
 - Local environment in one command: [script/dev-local.sh](script/dev-local.sh).
 - CI: [.github/workflows/verify.yml](.github/workflows/verify.yml); doc links:
   `python3 -I script/check-doc-links.py`.

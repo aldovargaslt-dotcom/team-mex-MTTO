@@ -34,4 +34,4 @@ Atajo: `script/verify.sh` desde la raíz (`cd` a `api`/`web`). Si no hay Postgre
 
 - `npm run lint` de `api` en CI (`--fix` muta). Warnings de ESLint type-safety preexistentes: no fallar el overlay por eso.
 - Playwright, husky, o un workspace npm inventado.
-- Tocar `web/` — eso es `proof-ui`.
+- Tocar `web/` — eso es la skill `team-mex-ui` y el subagente `ui-reviewer`.

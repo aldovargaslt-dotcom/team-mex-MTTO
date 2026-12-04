@@ -105,7 +105,7 @@ Outbox: `VisitaCerrada` written in the same transaction as visit close (ADR-001)
 
 - **Schema-per-module** and ports as seams (ADR-002).
 - **TDD bar** with stable test IDs C/O/I/A/N/S/F/H (ADR-004); characterization for pre-existing code.
-- **UI engineering system** in `docs/design/` (spec UX → `ui-implementer` → `proof-ui` screenshots → `ux-auditor`). Not Playwright.
+- **UI**: Figma → `design/tokens.json` → shadcn components ([DESIGN.md](../docs/DESIGN.md)). Criteria in the `team-mex-ui` skill (Plan before building, Review before done); the `ui-reviewer` subagent runs Review with Playwright screenshots.
 - **Cortes / briefs** in `docs/design-system/` + PR template: historical engineering slices. New execution artifacts are **Engineering Work Orders** (`EWO-xxx`), not a `work-orders/` folder and not the visit **WO**.
 - **Visual-only** cuts do not change `api/src`.
 

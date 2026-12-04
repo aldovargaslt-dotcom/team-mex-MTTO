@@ -6,7 +6,7 @@ import re, sys, glob, os
 DEFAULT = ["AGENTS.md", "docs/PRODUCT.md", "docs/DESIGN.md", "docs/archive/README.md",
            *glob.glob("docs/features/**/*.md", recursive=True), *glob.glob("docs/adr/*.md"),
            *glob.glob("docs/engineering-work-orders/*.md"), *glob.glob(".cursor/skills/*/SKILL.md"),
-           *glob.glob(".cursor/agents/*.md"), *glob.glob(".agents/skills/better-ui/SKILL.md")]
+           *glob.glob(".cursor/agents/*.md"), *glob.glob(".agents/skills/*/SKILL.md"), *glob.glob(".claude/agents/*.md")]
 files = sys.argv[1:] or DEFAULT
 link = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 bad = 0

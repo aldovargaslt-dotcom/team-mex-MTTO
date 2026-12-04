@@ -31,11 +31,11 @@
 - API unit: `cd api && npm test` — PASS / FAIL / SKIPPED; evidence link and reason if skipped.
 - API E2E: `cd api && npm run test:e2e` — PASS / FAIL / SKIPPED; evidence link and reason if skipped.
 - Web lint / build: report each command separately as PASS / FAIL / SKIPPED in the linked evidence record.
-- UI (si aplica): `docs/screenshots/…` — skill `proof-ui` (click-through, `d1440` / `m390` WO; no página estática)
+- UI (si aplica): capturas 390 / 1440 adjuntas al PR (skill `team-mex-ui`, modo Review; no se commitean)
 
 ## Visual QA
 
-<!-- Subagente `ux-auditor` (otro pase): OK / no OK + 3–5 hallazgos, o n/a si no hubo UI. -->
+<!-- Subagente `ui-reviewer`: OK / No OK + tabla de criterios y 3–5 FAIL principales, o n/a si no hubo UI. Cada FAIL corregido o dispensado por el propietario. -->
 
 ## Hold
 

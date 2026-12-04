@@ -105,6 +105,10 @@ Only what the Expediente and Órdenes need first:
 
 ## Principles
 
+How to apply them, and the review checklist: the
+[team-mex-ui](../.agents/skills/team-mex-ui/SKILL.md) skill.
+
+
 - Operation first: the current state and the next action are obvious.
 - Spanish UI copy using [glossary](../context/GLOSSARY.md) terms.
 - Phone-first for capture (Supervisor in the shop), desktop-first for reports (Admin).
