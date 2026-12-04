@@ -1,7 +1,10 @@
 # Reportes
 
-Status: built in slice 3 ([EWO-073](../../engineering-work-orders/EWO-073.md)), waiting
-for owner review. The SQL views started in slice 1. Analyst guide: [SQL.md](SQL.md).
+Status: built in slice 3 ([EWO-073](../../engineering-work-orders/EWO-073.md)); slice 4
+(owner, 2026-12-04) adds charts, the inventory movements report
+([EWO-074](../../engineering-work-orders/EWO-074.md)) and a read-only role for analysts
+([EWO-075](../../engineering-work-orders/EWO-075.md)). Waiting for owner review. Analyst
+guide: [SQL.md](SQL.md).
 
 ## Problem
 
@@ -22,8 +25,17 @@ Admin (all), Supervisor (read).
 - Comparisons use net amounts; tax and gross are shown apart; pending is never zero.
 - Every report exports to CSV (UTF-8, amounts in pesos, a pending amount is an empty
   cell, never 0).
-- A report shows only the user's sucursales: every view has `sucursal_id`.
+- A report shows only the user's sucursales: every view of órdenes and costs has
+  `sucursal_id`. Inventory is one warehouse with no sucursal, so the movements report
+  is not limited by sucursal (same as the inventory screens).
 - Period is month to month, at most 36 months; a table shows up to 20,000 rows.
+- **Charts** only on reports that compare amounts or hours: cost per unidad, cost per
+  sistema, preventivo vs correctivo, tiempo fuera de servicio. They draw the same rows
+  as the table, net amounts only, top 10 plus "Otras". Lines with a pending amount are
+  counted per bar and never drawn as $0.
+- **Analysts** read the views in SQL through the role `mtto_lector`: SELECT on every
+  `mtto` view, nothing on tables, no writes. It sees every sucursal. Logins are created
+  by the owner ([SQL.md](SQL.md#acceso-de-solo-lectura)); no password lives in the repo.
 
 ## Data
 
@@ -34,15 +46,17 @@ a Spanish `COMMENT ON`. Created in [EWO-070](../../engineering-work-orders/EWO-0
 EWO-073 adds `sucursal_id` to the three views that lacked it. The catalog of reports
 (view, columns, filters, period column) is `api/src/core/reportes-catalogo.ts`.
 
+EWO-074 adds `v_movimiento_inventario` (one row per inventory movement).
+
 Reports in the app: costo por unidad y mes · costo por sistema y mes · preventivo vs
 correctivo · detalle de costos · costos pendientes · órdenes y su duración · tiempo
-fuera de servicio.
+fuera de servicio · movimientos de inventario.
 
 ## Screens
 
-Reports page: pick report, period, filters (unidad, tipo, sistema), table + CSV
-export. Charts only where they help comparison: none built yet; the table plus CSV
-covers slice 3.
+Reports page: pick report, period, filters (unidad, tipo, sistema, refacción), chart
+where it helps, table + CSV export. The page opens on a report and filter given in its
+address, so a refacción's page links to its movements.
 
 ## Out of scope
 

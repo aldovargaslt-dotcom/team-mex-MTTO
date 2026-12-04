@@ -8,6 +8,7 @@
 export type TipoColumna =
   | 'texto'
   | 'entero'
+  | 'decimal'
   | 'centavos'
   | 'horas'
   | 'fecha'
@@ -17,7 +18,7 @@ export type TipoColumna =
 
 export type Columna = { clave: string; etiqueta: string; tipo: TipoColumna };
 
-export type Filtro = 'unidad' | 'tipo' | 'sistema';
+export type Filtro = 'unidad' | 'tipo' | 'sistema' | 'refaccion';
 
 export type Reporte = {
   clave: string;
@@ -33,6 +34,11 @@ export type Reporte = {
    */
   periodo: string | null;
   orden: string;
+  /**
+   * True for inventory: one warehouse, no sucursal, so the report is not
+   * limited to the user's sucursales (same as the inventory screens).
+   */
+  sinSucursal?: boolean;
 };
 
 const col = (
@@ -189,6 +195,35 @@ export const REPORTES: Reporte[] = [
     periodo: 'v.mes',
     orden: 'v.mes, v.numero_interno',
   },
+  {
+    clave: 'movimientos-inventario',
+    titulo: 'Movimientos de inventario',
+    descripcion:
+      'Cada entrada y salida de refacciones (kardex), con la orden y la unidad a la que fue. Un solo almacén: no se separa por sucursal.',
+    vista: 'v_movimiento_inventario',
+    columnas: [
+      col('ocurrido_at', 'Fecha', 'momento'),
+      col('refaccion', 'Refacción'),
+      col('sku', 'Código'),
+      col('tipo_movimiento', 'Movimiento'),
+      col('cantidad', 'Cantidad', 'decimal'),
+      col('unidad_medida', 'Unidad de medida'),
+      col('costo_unitario_centavos', 'Costo unitario sin IVA', 'centavos'),
+      col('valor_centavos', 'Valor sin IVA', 'centavos'),
+      col('costo_pendiente', 'Costo pendiente', 'si_no'),
+      col('folio', 'Orden', 'entero'),
+      col('numero_interno', 'Unidad'),
+      col('documento', 'Documento'),
+      col('proveedor', 'Proveedor'),
+      col('motivo', 'Motivo'),
+      col('creado_por_nombre', 'Registró'),
+      col('costo_completado_por_nombre', 'Completó el costo'),
+    ],
+    filtros: { refaccion: 'item_id', unidad: 'unidad_id' },
+    periodo: 'v.mes',
+    orden: 'v.ocurrido_at, v.movimiento_id',
+    sinSucursal: true,
+  },
 ];
 
 export function reporte(clave: string): Reporte | undefined {
@@ -216,7 +251,12 @@ export function valor(
   v: unknown,
 ): string | number | boolean | null {
   if (v === null || v === undefined) return null;
-  if (c.tipo === 'entero' || c.tipo === 'centavos' || c.tipo === 'horas')
+  if (
+    c.tipo === 'entero' ||
+    c.tipo === 'decimal' ||
+    c.tipo === 'centavos' ||
+    c.tipo === 'horas'
+  )
     return Number(v);
   if (c.tipo === 'si_no') return v === true || v === 't' || v === 'true';
   return typeof v === 'string' ? v : JSON.stringify(v);

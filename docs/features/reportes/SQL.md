@@ -14,7 +14,8 @@ of your client. The app's Reportes page reads these same views.
   count the pending lines in `lineas_monto_pendiente`. If that is above zero, the real
   cost is higher than the known one.
 - Cancelled órdenes and annulled cost lines are already excluded.
-- Months are the first day of the month (`2026-12-01`). Every view has `sucursal_id`.
+- Months are the first day of the month (`2026-12-01`). Every view of órdenes and
+  costs has `sucursal_id`. Inventory views have none: there is one warehouse.
 
 ## Views
 
@@ -29,6 +30,7 @@ of your client. The app's Reportes page reads these same views.
 | `mtto.v_tiempo_fuera_servicio_unidad_mes` | Hours out of service per unidad per month; overlapping órdenes count once. | unidad × month |
 | `mtto.v_existencias` | Stock, value and weighted average cost of each refacción. | one row per refacción |
 | `mtto.v_entradas_pendientes` | Inventory entries whose cost is still unknown. | one row per entry |
+| `mtto.v_movimiento_inventario` | Every inventory movement (kardex): entrada, salida a orden, salida por ajuste, devolución, with the orden and unidad. | one row per movement |
 
 ## Examples
 
@@ -81,3 +83,50 @@ FROM mtto.v_existencias
 WHERE activo
 ORDER BY bajo_minimo DESC, nombre;
 ```
+
+Movements of one refacción this month, and a check that they add up to its stock:
+
+```sql
+SELECT ocurrido_at, tipo_movimiento, cantidad, valor_centavos / 100.0 AS valor_mxn,
+       folio, numero_interno, motivo
+FROM mtto.v_movimiento_inventario
+WHERE refaccion = 'Filtro de aceite' AND mes = date_trunc('month', now())::date
+ORDER BY ocurrido_at;
+
+SELECT e.nombre, e.cantidad, sum(m.cantidad) AS suma_movimientos,
+       e.valor_centavos, sum(m.valor_centavos) AS suma_valor
+FROM mtto.v_existencias e
+JOIN mtto.v_movimiento_inventario m ON m.item_id = e.item_id
+GROUP BY e.item_id, e.nombre, e.cantidad, e.valor_centavos;
+```
+
+## Acceso de solo lectura
+
+Analysts connect with their own login that holds the role `mtto_lector`. It can read
+every view above and nothing else: no tables, no writes. It sees **every sucursal**, so
+give it only to people who may see all of them. The app never creates logins and no
+password lives in the repository ([EWO-075](../../engineering-work-orders/EWO-075.md)).
+
+The owner runs these as the database's main user (Railway: Postgres service, its
+connection details, then any SQL client):
+
+```sql
+-- Once, only if the release could not create the role
+-- (check: SELECT 1 FROM pg_roles WHERE rolname = 'mtto_lector';)
+CREATE ROLE mtto_lector NOLOGIN;
+SELECT mtto.conceder_lectura();   -- returns how many views it opened
+
+-- One login per analyst; choose a long password and send it privately.
+CREATE ROLE ana_lopez LOGIN PASSWORD '...' IN ROLE mtto_lector CONNECTION LIMIT 2;
+ALTER ROLE ana_lopez SET default_transaction_read_only = on;
+ALTER ROLE ana_lopez SET statement_timeout = '60s';
+ALTER ROLE ana_lopez SET search_path = mtto;
+
+-- Remove access
+REVOKE mtto_lector FROM ana_lopez;
+DROP ROLE ana_lopez;
+```
+
+The analyst connects with the same host, port and database as the app, using their own
+user. The timeout keeps a heavy query from slowing the app. New views are opened to
+`mtto_lector` by the migration that adds them.

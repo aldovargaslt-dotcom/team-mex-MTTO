@@ -221,6 +221,88 @@ describe('Core reportes (mtto)', () => {
       .expect(400);
   });
 
+  it('lists inventory movements for every sucursal, by refacción', async () => {
+    const nuevoItem = async (nombre: string) =>
+      (
+        await http()
+          .post('/mtto/inventario/items')
+          .set(as('admin'))
+          .send({ nombre, familia: 'Filtros' })
+          .expect(201)
+      ).body.id as string;
+    const filtro = await nuevoItem('Filtro de aire');
+    const otro = await nuevoItem('Balata');
+    for (const [itemId, cantidad, costoCentavos] of [
+      [filtro, 3, 45000],
+      [otro, 2, null],
+    ] as const)
+      await http()
+        .post('/mtto/inventario/entradas')
+        .set(as('admin'))
+        .send({ itemId, cantidad, costoCentavos })
+        .expect(201);
+    await http()
+      .post(`/mtto/inventario/items/${filtro}/salidas`)
+      .set(as('admin'))
+      .send({ cantidad: 1, motivo: 'Conteo físico' })
+      .expect(201);
+
+    // One warehouse: a Supervisor of one sucursal sees every movement.
+    const sup = await tabla('sup', 'movimientos-inventario');
+    const admin = await tabla('admin', 'movimientos-inventario');
+    expect(sup.filas).toHaveLength(3);
+    expect(admin.filas).toEqual(sup.filas);
+
+    const soloFiltro = await tabla(
+      'sup',
+      'movimientos-inventario',
+      `${periodo}&refaccion=${filtro}`,
+    );
+    expect(soloFiltro.filas).toEqual([
+      expect.objectContaining({
+        tipo_movimiento: 'ENTRADA',
+        cantidad: 3,
+        costo_unitario_centavos: 15000,
+        valor_centavos: 45000,
+      }),
+      expect.objectContaining({
+        tipo_movimiento: 'SALIDA_AJUSTE',
+        cantidad: -1,
+        valor_centavos: -15000,
+        motivo: 'Conteo físico',
+      }),
+    ]);
+    const pendiente = (
+      await tabla(
+        'sup',
+        'movimientos-inventario',
+        `${periodo}&refaccion=${otro}`,
+      )
+    ).filas[0];
+    expect(pendiente).toMatchObject({
+      costo_unitario_centavos: null,
+      valor_centavos: null,
+      costo_pendiente: true,
+    });
+    await http()
+      .get(`/mtto/reportes/costo-unidad?${periodo}&refaccion=${filtro}`)
+      .set(as('sup'))
+      .expect(400);
+    await http()
+      .get(`/mtto/reportes/movimientos-inventario?${periodo}&refaccion=x`)
+      .set(as('sup'))
+      .expect(400);
+    const csv = (
+      await http()
+        .get(
+          `/mtto/reportes/movimientos-inventario/csv?${periodo}&refaccion=${otro}`,
+        )
+        .set(as('sup'))
+        .expect(200)
+    ).text;
+    expect(csv).toContain(',2,pieza,,,Sí,');
+  });
+
   it('exports CSV with pesos and pending amounts as empty cells', async () => {
     const res = await http()
       .get(`/mtto/reportes/costo-lineas/csv?${periodo}`)

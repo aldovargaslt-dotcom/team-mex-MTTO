@@ -158,7 +158,11 @@ describe('Core inventario (mtto)', () => {
     const [r] = await db.query<{ ok: boolean }[]>(
       `SELECT s.cantidad = coalesce((SELECT sum(cantidad) FROM mtto.movimiento WHERE item_id = $1), 0)
           AND s.cantidad_sin_costo = coalesce((SELECT sum(pendiente_restante) FROM mtto.movimiento
-                                              WHERE item_id = $1), 0) AS ok
+                                              WHERE item_id = $1), 0)
+          AND s.cantidad = coalesce((SELECT sum(cantidad) FROM mtto.v_movimiento_inventario
+                                     WHERE item_id = $1), 0)
+          AND s.valor_centavos = coalesce((SELECT sum(valor_centavos) FROM mtto.v_movimiento_inventario
+                                           WHERE item_id = $1), 0) AS ok
        FROM mtto.stock s WHERE s.item_id = $1`,
       [itemId],
     );
@@ -417,6 +421,31 @@ describe('Core inventario (mtto)', () => {
       netoCentavos: null,
     });
     await cuadra(banda);
+
+    // The kardex view names every movement and points salidas to their orden.
+    const kardex = await db.query<
+      { tipo: string; cantidad: number; folio: number | null }[]
+    >(
+      `SELECT tipo_movimiento AS tipo, cantidad::float AS cantidad, folio
+       FROM mtto.v_movimiento_inventario WHERE item_id = $1`,
+      [banda],
+    );
+    expect(kardex).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ tipo: 'ENTRADA', cantidad: 2, folio: null }),
+        expect.objectContaining({ tipo: 'SALIDA_ORDEN', cantidad: -1 }),
+        expect.objectContaining({ tipo: 'DEVOLUCION', cantidad: 1 }),
+        expect.objectContaining({
+          tipo: 'SALIDA_AJUSTE',
+          cantidad: -0.5,
+          folio: null,
+        }),
+      ]),
+    );
+    expect(kardex).toHaveLength(4);
+    const folios = kardex.filter((k) => k.folio !== null).map((k) => k.folio);
+    expect(folios).toHaveLength(2);
+    expect(folios[0]).toBe(folios[1]);
   });
 
   it('refuses entradas on inactive items and with future dates', async () => {

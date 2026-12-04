@@ -40,6 +40,10 @@ export class ReporteFiltrosDto {
   @IsOptional()
   @Matches(/^[a-z0-9-]+$/, { message: 'Sistema inválido.' })
   sistema?: string;
+
+  @IsOptional()
+  @IsUUID('4', { message: 'Refacción inválida.' })
+  refaccion?: string;
 }
 
 const malo = (message: string) =>
@@ -76,8 +80,12 @@ export class CoreReportesService {
         code: 'NO_ENCONTRADA',
         message: 'Ese reporte no existe.',
       });
-    const params: unknown[] = [sucursalesDe(actor)];
-    const where = ['v.sucursal_id = ANY($1)'];
+    const params: unknown[] = [];
+    const where: string[] = [];
+    if (!r.sinSucursal) {
+      params.push(sucursalesDe(actor));
+      where.push('v.sucursal_id = ANY($1)');
+    }
     if (r.periodo) {
       if (!f.desde || !f.hasta)
         throw malo('Indique el periodo: mes inicial y mes final.');
@@ -91,9 +99,16 @@ export class CoreReportesService {
           `El periodo debe ir de un mes a otro igual o posterior, máximo ${MAX_MESES} meses.`,
         );
       params.push(`${f.desde}-01`, `${f.hasta}-01`);
-      where.push(`${r.periodo} BETWEEN $2::date AND $3::date`);
+      where.push(
+        `${r.periodo} BETWEEN $${params.length - 1}::date AND $${params.length}::date`,
+      );
     }
-    for (const filtro of ['unidad', 'tipo', 'sistema'] as Filtro[]) {
+    for (const filtro of [
+      'unidad',
+      'tipo',
+      'sistema',
+      'refaccion',
+    ] as Filtro[]) {
       const valorFiltro = f[filtro];
       if (!valorFiltro) continue;
       const columna = r.filtros[filtro];
@@ -104,7 +119,7 @@ export class CoreReportesService {
     const filas = await this.db.query<Record<string, unknown>[]>(
       `SELECT ${r.columnas.map(seleccion).join(', ')}
        FROM mtto.${r.vista} v
-       WHERE ${where.join(' AND ')}
+       WHERE ${where.length ? where.join(' AND ') : 'true'}
        ORDER BY ${r.orden}
        LIMIT ${MAX_FILAS + 1}`,
       params,

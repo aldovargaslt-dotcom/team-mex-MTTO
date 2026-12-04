@@ -12,3 +12,5 @@ Template: [EWO-TEMPLATE.md](EWO-TEMPLATE.md).
 | [EWO-071](EWO-071.md) | Captura de órdenes y servicios externos (slice 2a): capabilities, bitácora, versioned cost lines | Done |
 | [EWO-072](EWO-072.md) | Inventario en el núcleo y refacciones en la orden (slice 2b) | Ready for owner review |
 | [EWO-073](EWO-073.md) | Reportes sobre las vistas del núcleo (slice 3): `sucursal_id` en vistas, API, CSV, página | Ready for owner review |
+| [EWO-074](EWO-074.md) | Movimientos de inventario (kardex) en Reportes (slice 4b) | Ready for owner review |
+| [EWO-075](EWO-075.md) | Rol de solo lectura para analistas (slice 4c) | Ready for owner review |

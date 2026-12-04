@@ -48,8 +48,10 @@ Supervisor and Admin both manage the item catalog and register entries (owner,
 
 Existencias list (search, family, low stock), item page with movements and salida por
 ajuste, new / correct item, entry form (cost per unit or total), entries without cost.
+The movements of every refacción (kardex) are the report "Movimientos de inventario" in
+[Reportes](../reportes/SHAPE.md) (slice 4); the item page links to it.
 
 ## Out of scope
 
-Multi-warehouse, lots, purchase orders, kardex reports, reservations, positive
+Multi-warehouse, lots, purchase orders, reservations, positive
 adjustments, CSV import.

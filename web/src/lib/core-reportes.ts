@@ -3,9 +3,9 @@
 import { api, authenticatedFetch, HttpError } from './api';
 import { dinero } from './core';
 
-export type TipoColumna = 'texto' | 'entero' | 'centavos' | 'horas' | 'fecha' | 'mes' | 'momento' | 'si_no';
+export type TipoColumna = 'texto' | 'entero' | 'decimal' | 'centavos' | 'horas' | 'fecha' | 'mes' | 'momento' | 'si_no';
 export type Columna = { clave: string; etiqueta: string; tipo: TipoColumna };
-export type Filtro = 'unidad' | 'tipo' | 'sistema';
+export type Filtro = 'unidad' | 'tipo' | 'sistema' | 'refaccion';
 export type Valor = string | number | boolean | null;
 
 export type ReporteInfo = {
@@ -57,6 +57,10 @@ const TIPOS: Record<string, string> = {
   SERVICIO_EXTERNO: 'Servicio externo',
   ABIERTA: 'Abierta',
   CERRADA: 'Cerrada',
+  ENTRADA: 'Entrada',
+  SALIDA_ORDEN: 'Salida a orden',
+  SALIDA_AJUSTE: 'Salida por ajuste',
+  DEVOLUCION: 'Devolución',
 };
 
 /** A cell as people read it. A pending amount (null) shows as "Pendiente", never $0. */
@@ -69,6 +73,8 @@ export function celda(c: Columna, v: Valor): string {
       return `${(v as number).toLocaleString('es-MX', { maximumFractionDigits: 1 })} h`;
     case 'entero':
       return (v as number).toLocaleString('es-MX');
+    case 'decimal':
+      return (v as number).toLocaleString('es-MX', { maximumFractionDigits: 3 });
     case 'si_no':
       return v ? 'Sí' : 'No';
     case 'mes': {
@@ -81,5 +87,5 @@ export function celda(c: Columna, v: Valor): string {
 }
 
 export function alineadaDerecha(c: Columna): boolean {
-  return c.tipo === 'centavos' || c.tipo === 'entero' || c.tipo === 'horas';
+  return c.tipo === 'centavos' || c.tipo === 'entero' || c.tipo === 'decimal' || c.tipo === 'horas';
 }

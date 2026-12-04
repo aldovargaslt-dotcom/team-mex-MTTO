@@ -97,6 +97,20 @@ describe('EWO-070 core schema (mtto)', () => {
     if (db?.isInitialized) await db.destroy();
   });
 
+  /** Undo migrations until `name` is the last one applied. */
+  async function revertirHasta(name: string) {
+    const ultima = async () =>
+      (
+        await db.query<{ name: string }[]>(
+          'SELECT name FROM public.mtto_schema_migrations ORDER BY id DESC LIMIT 1',
+        )
+      )[0]?.name;
+    while ((await ultima()) !== name) {
+      if (!(await ultima())) throw new Error(`${name} is not applied`);
+      await db.undoLastMigration({ transaction: 'all' });
+    }
+  }
+
   beforeEach(async () => {
     await db.query('DROP SCHEMA IF EXISTS mtto CASCADE');
     await db.query('DROP TABLE IF EXISTS public.mtto_schema_migrations');
@@ -114,6 +128,8 @@ describe('EWO-070 core schema (mtto)', () => {
       'CoreCaptura1796342400002',
       'CoreInventario1796342400003',
       'CoreReportes1796342400004',
+      'CoreKardex1796342400005',
+      'CoreLector1796342400006',
     ]);
   });
 
@@ -154,7 +170,7 @@ describe('EWO-070 core schema (mtto)', () => {
        JOIN pg_namespace n ON n.oid = c.relnamespace
        WHERE n.nspname = 'mtto' AND c.relkind IN ('r', 'v')`,
     );
-    expect(relations).toBe(23);
+    expect(relations).toBe(24);
   });
 
   it('enforces foreign keys and orden state rules', async () => {
@@ -406,6 +422,7 @@ describe('EWO-070 core schema (mtto)', () => {
         )
       )[0].n;
     expect(await columnas()).toBe(3);
+    await revertirHasta('CoreReportes1796342400004');
     await db.undoLastMigration({ transaction: 'all' });
     expect(await columnas()).toBe(0);
     await db.runMigrations({ transaction: 'all' });
@@ -413,7 +430,7 @@ describe('EWO-070 core schema (mtto)', () => {
   });
 
   it('reverts inventario while no movimiento exists', async () => {
-    await db.undoLastMigration({ transaction: 'all' });
+    await revertirHasta('CoreInventario1796342400003');
     const [{ id: familia }] = await db.query<{ id: string }[]>(
       `INSERT INTO mtto.familia(nombre) VALUES ('Filtros') RETURNING id`,
     );
@@ -452,8 +469,7 @@ describe('EWO-070 core schema (mtto)', () => {
   });
 
   it('reverts captura while no orden carries history', async () => {
-    await db.undoLastMigration({ transaction: 'all' });
-    await db.undoLastMigration({ transaction: 'all' });
+    await revertirHasta('CoreCaptura1796342400002');
     const unidad = await insertUnidad('FOTON', 'VU2625C');
     const [{ id }] = await db.query<{ id: string }[]>(
       `INSERT INTO mtto.orden(unidad_id, tipo, sistema_id, abierta_at)
@@ -523,9 +539,7 @@ describe('EWO-070 core schema (mtto)', () => {
   });
 
   it('reverts on an empty core and refuses once it holds data', async () => {
-    await db.undoLastMigration({ transaction: 'all' });
-    await db.undoLastMigration({ transaction: 'all' });
-    await db.undoLastMigration({ transaction: 'all' });
+    await revertirHasta('CoreSchema1796342400001');
     await insertUnidad('FOTON', 'VU2625C');
     await expect(db.undoLastMigration({ transaction: 'all' })).rejects.toThrow(
       /FORWARD_RECOVERY_REQUIRED/,
@@ -536,5 +550,101 @@ describe('EWO-070 core schema (mtto)', () => {
       `SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = 'mtto') AS exists`,
     );
     expect(exists).toBe(false);
+  });
+  it('reverts kardex: the movements view goes away', async () => {
+    await revertirHasta('CoreKardex1796342400005');
+    await db.undoLastMigration({ transaction: 'all' });
+    const [{ n }] = await db.query<{ n: number }[]>(
+      `SELECT count(*)::int AS n FROM information_schema.views
+       WHERE table_schema = 'mtto' AND table_name = 'v_movimiento_inventario'`,
+    );
+    expect(n).toBe(0);
+  });
+
+  /** CI's user is a superuser; a plain user (maybe Railway's) cannot create roles. */
+  const puedeCrearRoles = async () =>
+    (
+      await db.query<{ ok: boolean }[]>(
+        'SELECT rolsuper OR rolcreaterole AS ok FROM pg_roles WHERE rolname = current_user',
+      )
+    )[0].ok;
+  const hayLector = async () =>
+    (
+      await db.query<{ n: number }[]>(
+        `SELECT count(*)::int AS n FROM pg_roles WHERE rolname = 'mtto_lector'`,
+      )
+    )[0].n === 1;
+
+  it('migrates without the role when the user cannot create roles', async () => {
+    if (await puedeCrearRoles()) {
+      expect(await hayLector()).toBe(true);
+      return;
+    }
+    // The release must not fail: the owner creates the role by hand later.
+    if (!(await hayLector())) {
+      const [{ n }] = await db.query<{ n: number }[]>(
+        'SELECT mtto.conceder_lectura() AS n',
+      );
+      expect(n).toBe(0);
+    }
+  });
+
+  it('lets mtto_lector read every view and nothing else', async () => {
+    if (!(await hayLector())) return; // covered by the case above
+    const nombres = async (tipo: 'VIEW' | 'BASE TABLE') =>
+      (
+        await db.query<{ n: string }[]>(
+          `SELECT table_name AS n FROM information_schema.tables
+           WHERE table_schema = 'mtto' AND table_type = $1`,
+          [tipo],
+        )
+      ).map((r) => r.n);
+    const vistas = await nombres('VIEW');
+    const tablas = await nombres('BASE TABLE');
+    expect(vistas).toHaveLength(10);
+    const q = db.createQueryRunner();
+    await q.connect();
+    try {
+      await q.query('SET ROLE mtto_lector');
+      for (const v of vistas) await q.query(`SELECT * FROM mtto.${v} LIMIT 1`);
+      for (const t of tablas)
+        await expect(
+          q.query(`SELECT 1 FROM mtto.${t} LIMIT 1`),
+        ).rejects.toThrow(/permission denied/);
+      await expect(q.query(`DELETE FROM mtto.unidad`)).rejects.toThrow(
+        /permission denied/,
+      );
+      await expect(q.query('SELECT mtto.conceder_lectura()')).rejects.toThrow(
+        /permission denied/,
+      );
+    } finally {
+      await q.query('RESET ROLE');
+      await q.release();
+    }
+  });
+
+  it('reverts the lector grants in this database and keeps the role', async () => {
+    if (!(await hayLector())) {
+      await revertirHasta('CoreLector1796342400006');
+      await db.undoLastMigration({ transaction: 'all' });
+      await db.runMigrations({ transaction: 'all' });
+      return;
+    }
+    const lee = async () =>
+      (
+        await db.query<{ ok: boolean }[]>(
+          `SELECT has_schema_privilege('mtto_lector', 'mtto', 'USAGE') AS ok`,
+        )
+      )[0].ok;
+    expect(await lee()).toBe(true);
+    await revertirHasta('CoreLector1796342400006');
+    await db.undoLastMigration({ transaction: 'all' });
+    expect(await lee()).toBe(false);
+    const [{ n }] = await db.query<{ n: number }[]>(
+      `SELECT count(*)::int AS n FROM pg_roles WHERE rolname = 'mtto_lector'`,
+    );
+    expect(n).toBe(1);
+    await db.runMigrations({ transaction: 'all' });
+    expect(await lee()).toBe(true);
   });
 });

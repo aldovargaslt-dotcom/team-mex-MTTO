@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { ReadStatus } from '@/components/ReadStatus';
 import { RoleGate } from '@/components/RoleGate';
 import { Vacio } from '@/components/core/CoreBits';
@@ -10,6 +11,7 @@ import { Input, NativeSelect } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { HttpError } from '@/lib/api';
 import { coreApi, dinero, periodoPorDefecto } from '@/lib/core';
+import { inventarioApi } from '@/lib/core-inventario';
 import { alineadaDerecha, celda, reportesApi, type ReporteInfo, type ReporteTabla } from '@/lib/core-reportes';
 import { useRole } from '@/lib/role';
 import { useReadResource } from '@/lib/use-read-resource';
@@ -23,7 +25,9 @@ import { useReadResource } from '@/lib/use-read-resource';
 export default function ReportesPage() {
   return (
     <RoleGate allow={['SUPERVISOR', 'ADMIN_DIRECTIVO']}>
-      <Reportes />
+      <Suspense fallback={null}>
+        <Reportes />
+      </Suspense>
     </RoleGate>
   );
 }
@@ -33,9 +37,12 @@ function Reportes() {
   const catalogo = useReadResource(role ? `${role}|reportes` : null, () => reportesApi.catalogo({ role: role! }));
   const catalogos = useReadResource(role, () => coreApi.catalogos({ role: role! }));
   const unidades = useReadResource(role, () => coreApi.unidades({ role: role! }, new URLSearchParams()));
-  const [clave, setClave] = useState('costo-unidad');
+  const refacciones = useReadResource(role ? `${role}|reportes-refacciones` : null, () => inventarioApi.items({ role: role! }, new URLSearchParams({ estado: 'todos' })));
+  // The address can open a report and filter, e.g. from a refacción's page.
+  const inicial = useSearchParams();
+  const [clave, setClave] = useState(inicial.get('reporte') ?? 'costo-unidad');
   const [periodo, setPeriodo] = useState(periodoPorDefecto);
-  const [filtros, setFiltros] = useState({ unidad: '', tipo: '', sistema: '' });
+  const [filtros, setFiltros] = useState({ unidad: '', tipo: '', sistema: '', refaccion: inicial.get('refaccion') ?? '' });
   const [descargando, setDescargando] = useState(false);
   const [error, setError] = useState('');
   const info = catalogo.data?.find((r) => r.clave === clave);
@@ -95,6 +102,14 @@ function Reportes() {
               <NativeSelect id="f-unidad" className="lg:w-auto" value={filtros.unidad} onChange={(e) => setFiltros((f) => ({ ...f, unidad: e.target.value }))}>
                 <option value="">Todas</option>
                 {unidades.data?.map((u) => <option key={u.id} value={u.id}>{u.numeroInterno}</option>)}
+              </NativeSelect>
+            </Field>
+          ) : null}
+          {info?.filtros.includes('refaccion') ? (
+            <Field label="Refacción" htmlFor="f-refaccion">
+              <NativeSelect id="f-refaccion" className="lg:w-auto" value={filtros.refaccion} onChange={(e) => setFiltros((f) => ({ ...f, refaccion: e.target.value }))}>
+                <option value="">Todas</option>
+                {refacciones.data?.map((r) => <option key={r.id} value={r.id}>{r.nombre}{r.sku ? ` · ${r.sku}` : ''}</option>)}
               </NativeSelect>
             </Field>
           ) : null}

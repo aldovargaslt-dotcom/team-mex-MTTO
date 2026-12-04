@@ -67,7 +67,12 @@ export default function RefaccionPage() {
               <Button variant="secondary" size="compact" className="mb-4" onClick={() => setAjustando(true)}>Salida por ajuste</Button>
             )
           ) : null}
-          <h2 className="mb-2 mt-2 text-[15px] font-semibold text-navy">Movimientos</h2>
+          <div className="mb-2 mt-2 flex items-baseline justify-between gap-3">
+            <h2 className="text-[15px] font-semibold text-navy">Movimientos</h2>
+            <Link href={`/reportes?reporte=movimientos-inventario&refaccion=${i.id}`} className="text-[13px] underline underline-offset-4">
+              Ver en Reportes y descargar
+            </Link>
+          </div>
           {i.movimientos.length === 0 ? <Vacio>Sin movimientos. Registre una entrada para sumar existencia.</Vacio> : (
             <ul className="flex flex-col gap-2">
               {i.movimientos.map((m) => <MovimientoFila key={m.id} m={m} unidad={i.unidadMedida} />)}
@@ -80,7 +85,7 @@ export default function RefaccionPage() {
 }
 
 function MovimientoFila({ m, unidad }: { m: Movimiento; unidad: string }) {
-  const titulo = m.reversion ? 'Regresó de una orden' : TIPO_MOVIMIENTO[m.tipo];
+  const titulo = m.reversion ? 'Devolución' : TIPO_MOVIMIENTO[m.tipo];
   return (
     <li className="flex flex-col gap-1 rounded-md border border-border bg-card p-3 text-[13px] sm:flex-row sm:items-start sm:justify-between">
       <div>

@@ -96,6 +96,6 @@ export function cantidad(n: number | null | undefined, unidad?: string): string 
 
 export const TIPO_MOVIMIENTO: Record<TipoMovimiento, string> = {
   ENTRADA: 'Entrada',
-  CONSUMO: 'Consumo',
-  AJUSTE: 'Ajuste',
+  CONSUMO: 'Salida a orden',
+  AJUSTE: 'Salida por ajuste',
 };
