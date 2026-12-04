@@ -77,6 +77,10 @@ quantities, dates in tables) uses `font-variant-numeric: tabular-nums`.
 Shape: radius 8px on buttons and inputs, 12px on cards; cards use a 1px `border`
 edge instead of heavy shadows.
 
+Charts use shadcn's `ChartContainer` (`web/src/components/ui/chart.tsx`) over Recharts. Series
+colors come from tokens: `preventivo` / `correctivo` for maintenance type, `chart-1…5` (Figma
+`chart/*`) for everything else. Never pass hex values to a chart.
+
 The existing literal-color guard (`script/check-token-usage.sh`) stays: components use
 tokens only.
 

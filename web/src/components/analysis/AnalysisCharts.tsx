@@ -1,15 +1,14 @@
 "use client";
+import * as React from "react";
 import { useState } from "react";
-import {
-  BarChart,
-  Bar,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
+import { BarChart, Bar, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Button } from "@/components/ui/button";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
 import {
   cents,
   type Monthly,
@@ -35,41 +34,49 @@ const TYPE_SERIES = [
   },
 ] as const;
 const CONCEPT_SERIES = [
-  { key: "partsCents", label: "Refacciones", color: "#68748A" },
-  { key: "servicesCents", label: "Servicios externos", color: "#3D5054" },
+  { key: "partsCents", label: "Refacciones", color: "var(--chart-2)" },
+  {
+    key: "servicesCents",
+    label: "Servicios externos",
+    color: "var(--chart-4)",
+  },
 ] as const;
 type Series = { key: string; label: string; color: string };
 type ChartRow = Monthly & { raw: Monthly };
-function CostTooltip({
-  active,
-  payload,
-  series,
+const SYSTEM_LABELS: Record<string, string> = {
+  A: "Motor",
+  B: "Frenos",
+  C: "Suspensión",
+  D: "Llantas",
+  E: "Carrocería",
+};
+function chartConfig(series: readonly Series[]): ChartConfig {
+  return Object.fromEntries(
+    series.map((s) => [s.key, { label: s.label, color: s.color }]),
+  );
+}
+function TooltipRow({
+  color,
+  label,
+  value,
 }: {
-  active?: boolean;
-  payload?: readonly { payload?: ChartRow }[];
-  series: readonly Series[];
+  color?: string;
+  label: React.ReactNode;
+  value: React.ReactNode;
 }) {
-  const row = payload?.[0]?.payload?.raw;
-  if (!active || !row) return null;
-  const values = row as unknown as Record<string, string>;
   return (
-    <div className="analysis-chart-tooltip">
-      <strong>
-        {row.month}
-        {row.partial ? " · periodo parcial" : ""}
-      </strong>
-      <dl>
-        {series.map((s) => (
-          <div key={s.key}>
-            <dt>
-              <i style={{ background: s.color }} />
-              {s.label}
-            </dt>
-            <dd>{cents(values[s.key])}</dd>
-          </div>
-        ))}
-      </dl>
-      {row.pending > 0 && <p>{row.pending} registros pendientes de costear</p>}
+    <div className="flex w-full items-center gap-2">
+      {color && (
+        <span
+          className="size-2.5 shrink-0 rounded-[2px]"
+          style={{ background: color }}
+          aria-hidden
+        />
+      )}
+      <span className="text-muted-foreground">{label}</span>
+      <span className="ml-auto font-medium tabular-nums text-foreground">
+        {value}
+      </span>
     </div>
   );
 }
@@ -151,53 +158,87 @@ export function MonthlyCostChart({
         )}
       </div>
       {visible.length ? (
-        <div className="analysis-chart-canvas">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              stackOffset="sign"
-              data={chartRows}
-              margin={{ top: 16, right: 8, bottom: 0, left: 0 }}
-              accessibilityLayer
-            >
-              <CartesianGrid vertical={false} stroke="#e4e5ec" />
-              <XAxis
-                dataKey="axisLabel"
-                tickLine={false}
-                axisLine={false}
-                tick={{ fontSize: 12, fill: "#5c5f73" }}
-              />
-              <YAxis
-                width={54}
-                tickLine={false}
-                axisLine={false}
-                tick={{ fontSize: 12, fill: "#5c5f73" }}
-                tickFormatter={(v: number) =>
-                  new Intl.NumberFormat("es-MX", {
-                    notation: "compact",
-                    maximumFractionDigits: 1,
-                  }).format(v)
-                }
-              />
-              <Tooltip
-                content={<CostTooltip series={visible} />}
-                cursor={{ fill: "#f0f0f4" }}
-              />
-              {visible.map((s) => (
-                <Bar
-                  key={s.key}
-                  dataKey={s.key}
-                  name={s.label}
-                  stackId="known"
-                  fill={s.color}
-                  maxBarSize={48}
-                  isAnimationActive={false}
-                  onClick={select}
-                  style={{ cursor: "pointer" }}
+        <ChartContainer
+          config={chartConfig(series)}
+          className="analysis-chart-canvas aspect-auto"
+        >
+          <BarChart
+            stackOffset="sign"
+            data={chartRows}
+            margin={{ top: 16, right: 8, bottom: 0, left: 0 }}
+            accessibilityLayer
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="axisLabel"
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 12 }}
+            />
+            <YAxis
+              width={54}
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 12 }}
+              tickFormatter={(v: number) =>
+                new Intl.NumberFormat("es-MX", {
+                  notation: "compact",
+                  maximumFractionDigits: 1,
+                }).format(v)
+              }
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  className="min-w-56"
+                  labelFormatter={(_, payload) => {
+                    const row = (payload?.[0]?.payload as ChartRow | undefined)
+                      ?.raw;
+                    if (!row) return null;
+                    return (
+                      <>
+                        <span className="text-foreground">
+                          {row.month}
+                          {row.partial ? " · periodo parcial" : ""}
+                        </span>
+                        {row.pending > 0 && (
+                          <span className="block font-normal text-warning">
+                            {row.pending} registros pendientes de costear
+                          </span>
+                        )}
+                      </>
+                    );
+                  }}
+                  formatter={(_, __, item) => {
+                    const key = String(item.dataKey);
+                    const row = (item.payload as ChartRow)
+                      .raw as unknown as Record<string, string>;
+                    const s = series.find((x) => x.key === key);
+                    return (
+                      <TooltipRow
+                        color={s?.color}
+                        label={s?.label ?? key}
+                        value={cents(row[key])}
+                      />
+                    );
+                  }}
                 />
-              ))}
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+              }
+            />
+            {visible.map((s) => (
+              <Bar
+                key={s.key}
+                dataKey={s.key}
+                stackId="known"
+                fill={`var(--color-${s.key})`}
+                maxBarSize={48}
+                isAnimationActive={false}
+                onClick={select}
+                style={{ cursor: "pointer" }}
+              />
+            ))}
+          </BarChart>
+        </ChartContainer>
       ) : (
         <p className="analysis-empty">
           Activa una serie para mostrar la gráfica.
@@ -314,69 +355,86 @@ export function SystemFrequencyChart({
         </div>
       </div>
       {data.some((x) => x.value !== 0) ? (
-        <div className="analysis-chart-canvas">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart
-              layout="vertical"
-              data={data}
-              margin={{ top: 8, right: 16, bottom: 0, left: 0 }}
-              accessibilityLayer
-            >
-              <CartesianGrid horizontal={false} stroke="#e4e5ec" />
-              <XAxis
-                type="number"
-                tickLine={false}
-                axisLine={false}
-                allowDecimals={mode !== "frequency"}
-                tick={{ fontSize: 12, fill: "#5c5f73" }}
-              />
-              <YAxis
-                type="category"
-                dataKey="system"
-                width={86}
-                tickFormatter={(system: string) =>
-                  ({
-                    A: "Motor",
-                    B: "Frenos",
-                    C: "Suspensión",
-                    D: "Llantas",
-                    E: "Carrocería",
-                  })[system] ?? system
-                }
-                tickLine={false}
-                axisLine={false}
-                tick={{ fontSize: 12, fill: "#5c5f73" }}
-              />
-              <Tooltip
-                cursor={{ fill: "#f0f0f4" }}
-                content={({ active, payload }) => {
-                  const row = payload?.[0]?.payload as Frequency | undefined;
-                  return active && row ? (
-                    <div className="analysis-chart-tooltip">
-                      <strong>{row.label}</strong>
-                      <p>
-                        {mode === "frequency"
-                          ? `${row.count} intervenciones`
-                          : `${cents(row.netCents)} sin IVA`}
-                      </p>
-                      {row.pending > 0 && (
-                        <p>{row.pending} costos pendientes</p>
-                      )}
-                    </div>
-                  ) : null;
-                }}
-              />
-              <Bar
-                dataKey="value"
-                fill="#68748A"
-                maxBarSize={26}
-                isAnimationActive={false}
-                onClick={select}
-                style={{ cursor: "pointer" }}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
+        <ChartContainer
+          config={{
+            value: {
+              label: mode === "frequency" ? "Intervenciones" : "Costo sin IVA",
+              color: "var(--chart-3)",
+            },
+          }}
+          className="analysis-chart-canvas aspect-auto"
+        >
+          <BarChart
+            layout="vertical"
+            data={data}
+            margin={{ top: 8, right: 16, bottom: 0, left: 0 }}
+            accessibilityLayer
+          >
+            <CartesianGrid horizontal={false} />
+            <XAxis
+              type="number"
+              tickLine={false}
+              axisLine={false}
+              allowDecimals={mode !== "frequency"}
+              tick={{ fontSize: 12 }}
+            />
+            <YAxis
+              type="category"
+              dataKey="system"
+              width={86}
+              tickFormatter={(system: string) =>
+                SYSTEM_LABELS[system] ?? system
+              }
+              tickLine={false}
+              axisLine={false}
+              tick={{ fontSize: 12 }}
+            />
+            <ChartTooltip
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(_, payload) => {
+                    const row = payload?.[0]?.payload as Frequency | undefined;
+                    if (!row) return null;
+                    return (
+                      <>
+                        <span className="text-foreground">{row.label}</span>
+                        {row.pending > 0 && (
+                          <span className="block font-normal text-warning">
+                            {row.pending} costos pendientes
+                          </span>
+                        )}
+                      </>
+                    );
+                  }}
+                  formatter={(_, __, item) => {
+                    const row = item.payload as Frequency;
+                    return (
+                      <TooltipRow
+                        color="var(--color-value)"
+                        label={
+                          mode === "frequency"
+                            ? "Intervenciones"
+                            : "Costo sin IVA"
+                        }
+                        value={
+                          mode === "frequency" ? row.count : cents(row.netCents)
+                        }
+                      />
+                    );
+                  }}
+                />
+              }
+            />
+            <Bar
+              dataKey="value"
+              fill="var(--color-value)"
+              maxBarSize={26}
+              isAnimationActive={false}
+              onClick={select}
+              style={{ cursor: "pointer" }}
+            />
+          </BarChart>
+        </ChartContainer>
       ) : (
         <p className="analysis-empty">
           No hay{" "}

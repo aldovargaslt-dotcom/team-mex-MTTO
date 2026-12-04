@@ -229,46 +229,12 @@ button.analysis-link {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
-.analysis-chart-legend i,
-.analysis-chart-tooltip i {
+.analysis-chart-legend i {
   display: inline-block;
   height: 9px;
   width: 9px;
   border-radius: 2px;
   flex: 0 0 9px;
-}
-.analysis-chart-tooltip {
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--white);
-  font-size: 12px;
-  color: var(--text);
-  max-width: 280px;
-}
-.analysis-chart-tooltip strong {
-  color: var(--navy);
-}
-.analysis-chart-tooltip dl {
-  margin-top: 6px;
-}
-.analysis-chart-tooltip dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 4px;
-}
-.analysis-chart-tooltip dt {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-.analysis-chart-tooltip dd {
-  font-variant-numeric: tabular-nums;
-}
-.analysis-chart-tooltip p {
-  color: var(--warning-fg);
-  margin-top: 6px;
 }
 .analysis-segmented {
   display: inline-flex;
