@@ -1,12 +1,13 @@
 import {
   BadRequestException,
   ConflictException,
-  ForbiddenException,
   Injectable,
 } from '@nestjs/common';
 import { DataSource, EntityManager, QueryFailedError } from 'typeorm';
 import { TrustedActor } from '../auth/trusted-actor';
-import { Capacidad } from '../db/core/migrations/1796342400002-CoreCaptura';
+import { AgregarRefaccionDto } from './core-inventario.dto';
+import { retirar, revertir } from './inventario-libro';
+import { milesimas } from './inventario-reglas';
 import {
   AgregarServicioDto,
   AnularCostoDto,
@@ -16,7 +17,14 @@ import {
   CorregirOrdenDto,
   CrearOrdenDto,
 } from './core-captura.dto';
-import { autor, noEncontrada, sucursalesDe } from './core-scope';
+import {
+  Capacidad,
+  autor,
+  capacidadesDe,
+  exigirCapacidad,
+  noEncontrada,
+  sucursalesDe,
+} from './core-scope';
 
 type OrdenFila = {
   id: string;
@@ -30,6 +38,7 @@ type CostoFila = {
   id: string;
   orden_id: string;
   tipo: 'REFACCION' | 'SERVICIO_EXTERNO';
+  movimiento_id: string | null;
   version: number;
   anulada_at: Date | null;
   estado_orden: string;
@@ -57,20 +66,12 @@ const malo = (code: string, message: string) =>
 export class CoreCapturaService {
   constructor(private readonly db: DataSource) {}
 
-  async capacidades(rol: string): Promise<Capacidad[]> {
-    const filas = await this.db.query<{ capacidad: Capacidad }[]>(
-      'SELECT capacidad FROM mtto.rol_capacidad WHERE rol = $1 ORDER BY capacidad',
-      [rol],
-    );
-    return filas.map((f) => f.capacidad);
+  capacidades(rol: string): Promise<Capacidad[]> {
+    return capacidadesDe(this.db.query.bind(this.db), rol);
   }
 
-  async exigir(rol: string, capacidad: Capacidad) {
-    if (!(await this.capacidades(rol)).includes(capacidad))
-      throw new ForbiddenException({
-        code: 'SIN_CAPACIDAD',
-        message: 'Su rol no tiene permiso para esta acción.',
-      });
+  exigir(rol: string, capacidad: Capacidad) {
+    return exigirCapacidad(this.db.query.bind(this.db), rol, capacidad);
   }
 
   // ---- Órdenes -------------------------------------------------------------
@@ -177,6 +178,17 @@ export class CoreCapturaService {
         throw new ConflictException({
           code: 'ORDEN_CANCELADA',
           message: 'La orden ya está cancelada.',
+        });
+      const [{ refacciones }] = await m.query<{ refacciones: number }[]>(
+        `SELECT count(*)::int AS refacciones FROM mtto.orden_costo
+         WHERE orden_id = $1 AND tipo = 'REFACCION' AND anulada_at IS NULL`,
+        [id],
+      );
+      if (refacciones > 0)
+        throw new ConflictException({
+          code: 'ORDEN_CON_REFACCIONES',
+          message:
+            'La orden tiene refacciones consumidas. Anúlelas primero para que regresen al inventario.',
         });
       await m.query(
         `UPDATE mtto.orden SET estado = 'CANCELADA', cancelada_at = now(),
@@ -328,6 +340,72 @@ export class CoreCapturaService {
     });
   }
 
+  /**
+   * Consumes a refacción from Inventario on an orden. Units with a known cost
+   * leave at the weighted average; units from an entrada without cost become a
+   * separate pending line, completed when that entrada's cost is.
+   */
+  async agregarRefaccion(
+    actor: TrustedActor,
+    rol: string,
+    ordenId: string,
+    dto: AgregarRefaccionDto,
+  ) {
+    await this.exigir(rol, 'costos.atribuir');
+    const cantidad = milesimas(dto.cantidad);
+    if (!cantidad || cantidad <= 0)
+      throw malo('CANTIDAD_INVALIDA', 'La cantidad admite hasta 3 decimales.');
+    return this.db.transaction(async (m) => {
+      const orden = await this.ordenBloqueada(m, actor, ordenId);
+      if (orden.estado === 'CANCELADA')
+        throw new ConflictException({
+          code: 'ORDEN_CANCELADA',
+          message: 'No se agregan costos a una orden cancelada.',
+        });
+      const quien = await autor(m.query.bind(m), actor);
+      const piezas = await retirar(m, {
+        itemId: dto.itemId,
+        cantidad,
+        tipo: 'CONSUMO',
+        motivo: null,
+        quien,
+      });
+      const reconocido = await fechaLocal(m, { ...orden, cerrada_at: null });
+      const lineas: { id: string; version: number; pendiente: boolean }[] = [];
+      for (const p of piezas) {
+        const [{ id }] = await escribir(() =>
+          m.query<{ id: string }[]>(
+            `INSERT INTO mtto.orden_costo(orden_id, tipo, sistema_id, item_id, movimiento_id,
+               cantidad, neto_centavos, impuesto_centavos, reconocido_el, creado_por)
+             VALUES ($1, 'REFACCION', $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
+            [
+              ordenId,
+              dto.sistemaId ?? null,
+              dto.itemId,
+              p.movimientoId,
+              p.cantidad / 1000,
+              p.costo,
+              p.costo === null ? null : 0,
+              reconocido,
+              quien.id,
+            ],
+          ),
+        );
+        await m.query(
+          `INSERT INTO mtto.orden_costo_version(orden_costo_id, version, sistema_id,
+             proveedor_id, concepto, cantidad, neto_centavos, impuesto_centavos,
+             reconocido_el, hecho_por, hecho_por_nombre)
+           SELECT id, 1, sistema_id, proveedor_id, concepto, cantidad, neto_centavos,
+                  impuesto_centavos, reconocido_el, $2, $3
+           FROM mtto.orden_costo WHERE id = $1`,
+          [id, quien.id, quien.nombre],
+        );
+        lineas.push({ id, version: 1, pendiente: p.costo === null });
+      }
+      return { lineas };
+    });
+  }
+
   async corregirCosto(
     actor: TrustedActor,
     rol: string,
@@ -350,6 +428,14 @@ export class CoreCapturaService {
         throw malo(
           'LINEA_DE_REFACCION',
           'El concepto y el proveedor solo aplican a servicios externos.',
+        );
+      if (
+        c.tipo === 'REFACCION' &&
+        (dto.netoCentavos !== undefined || dto.impuestoCentavos !== undefined)
+      )
+        throw malo(
+          'MONTO_DE_INVENTARIO',
+          'El costo de una refacción viene del inventario. Si falta, complete el costo de su entrada.',
         );
       const proveedorId =
         dto.proveedor === undefined
@@ -396,8 +482,10 @@ export class CoreCapturaService {
   ) {
     await this.exigir(rol, 'costos.atribuir');
     return this.db.transaction(async (m) => {
-      await this.costoBloqueado(m, actor, id, dto.version);
+      const c = await this.costoBloqueado(m, actor, id, dto.version);
       const quien = await autor(m.query.bind(m), actor);
+      if (c.tipo === 'REFACCION' && c.movimiento_id)
+        await revertir(m, c.movimiento_id, dto.motivo, quien);
       await m.query(
         `UPDATE mtto.orden_costo SET anulada_at = now(), anulada_por = $2,
            motivo_anulacion = $3, actualizado_at = now()
@@ -509,7 +597,7 @@ export class CoreCapturaService {
     version: number,
   ): Promise<CostoFila> {
     const [c] = await m.query<CostoFila[]>(
-      `SELECT c.id, c.orden_id, c.tipo, c.version, c.anulada_at, o.estado AS estado_orden,
+      `SELECT c.id, c.orden_id, c.tipo, c.movimiento_id, c.version, c.anulada_at, o.estado AS estado_orden,
               c.sistema_id, c.proveedor_id, c.concepto, c.cantidad::text AS cantidad,
               c.neto_centavos::text AS neto_centavos,
               c.impuesto_centavos::text AS impuesto_centavos,

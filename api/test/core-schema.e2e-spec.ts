@@ -112,6 +112,7 @@ describe('EWO-070 core schema (mtto)', () => {
     expect(rows.map((r) => r.name)).toEqual([
       'CoreSchema1796342400001',
       'CoreCaptura1796342400002',
+      'CoreInventario1796342400003',
     ]);
   });
 
@@ -152,7 +153,7 @@ describe('EWO-070 core schema (mtto)', () => {
        JOIN pg_namespace n ON n.oid = c.relnamespace
        WHERE n.nspname = 'mtto' AND c.relkind IN ('r', 'v')`,
     );
-    expect(relations).toBe(21);
+    expect(relations).toBe(23);
   });
 
   it('enforces foreign keys and orden state rules', async () => {
@@ -394,7 +395,46 @@ describe('EWO-070 core schema (mtto)', () => {
     ]);
   });
 
+  it('reverts inventario while no movimiento exists', async () => {
+    const [{ id: familia }] = await db.query<{ id: string }[]>(
+      `INSERT INTO mtto.familia(nombre) VALUES ('Filtros') RETURNING id`,
+    );
+    const [{ id: item }] = await db.query<{ id: string }[]>(
+      `INSERT INTO mtto.item(nombre, familia_id) VALUES ('Filtro', $1) RETURNING id`,
+      [familia],
+    );
+    await expect(
+      db.query(
+        `INSERT INTO mtto.movimiento(item_id, tipo, cantidad, ocurrido_at)
+         VALUES ($1, 'ENTRADA', 1, now())`,
+        [item],
+      ),
+    ).rejects.toThrow(/movimiento_pendiente_restante/);
+    await db.query(
+      `INSERT INTO mtto.movimiento(item_id, tipo, cantidad, pendiente_restante, ocurrido_at)
+       VALUES ($1, 'ENTRADA', 1, 1, now())`,
+      [item],
+    );
+    await expect(db.undoLastMigration({ transaction: 'all' })).rejects.toThrow(
+      /FORWARD_RECOVERY_REQUIRED/,
+    );
+    await db.query(
+      'ALTER TABLE mtto.movimiento DISABLE TRIGGER movimiento_inmutable',
+    );
+    await db.query('DELETE FROM mtto.movimiento');
+    await db.undoLastMigration({ transaction: 'all' });
+    const [{ col }] = await db.query<{ col: number }[]>(
+      `SELECT count(*)::int AS col FROM information_schema.columns
+       WHERE table_schema = 'mtto' AND table_name = 'movimiento' AND column_name = 'pendiente_restante'`,
+    );
+    expect(col).toBe(0);
+    const caps = await db.query<unknown[]>('SELECT * FROM mtto.rol_capacidad');
+    expect(caps).toHaveLength(5);
+    await db.runMigrations({ transaction: 'all' });
+  });
+
   it('reverts captura while no orden carries history', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     const unidad = await insertUnidad('FOTON', 'VU2625C');
     const [{ id }] = await db.query<{ id: string }[]>(
       `INSERT INTO mtto.orden(unidad_id, tipo, sistema_id, abierta_at)
@@ -460,10 +500,11 @@ describe('EWO-070 core schema (mtto)', () => {
     const caps = await db.query<{ rol: string; capacidad: string }[]>(
       'SELECT rol, capacidad FROM mtto.rol_capacidad ORDER BY 1, 2',
     );
-    expect(caps).toHaveLength(5);
+    expect(caps).toHaveLength(9);
   });
 
   it('reverts on an empty core and refuses once it holds data', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     await db.undoLastMigration({ transaction: 'all' });
     await insertUnidad('FOTON', 'VU2625C');
     await expect(db.undoLastMigration({ transaction: 'all' })).rejects.toThrow(

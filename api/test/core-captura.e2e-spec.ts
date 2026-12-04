@@ -123,7 +123,12 @@ describe('Core captura (mtto)', () => {
       .get('/mtto/mis-capacidades')
       .set(as('sup'))
       .expect(200);
-    expect(sup.body).toEqual(['costos.atribuir', 'ordenes.gestionar']);
+    expect(sup.body).toEqual([
+      'costos.atribuir',
+      'inventario.catalogo',
+      'inventario.entradas',
+      'ordenes.gestionar',
+    ]);
     const admin = await http()
       .get('/mtto/mis-capacidades')
       .set(as('admin'))

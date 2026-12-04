@@ -31,3 +31,34 @@ export async function autor(query: Consulta, actor: TrustedActor) {
   );
   return { id: fila?.id ?? null, nombre: actor.displayName || actor.subject };
 }
+
+/** Capabilities a role can hold in mtto.rol_capacidad (EWO-071, EWO-072). */
+export type Capacidad =
+  | 'ordenes.gestionar'
+  | 'costos.atribuir'
+  | 'unidades.administrar'
+  | 'inventario.catalogo'
+  | 'inventario.entradas';
+
+export async function capacidadesDe(
+  query: Consulta,
+  rol: string,
+): Promise<Capacidad[]> {
+  const filas = await query<{ capacidad: Capacidad }[]>(
+    'SELECT capacidad FROM mtto.rol_capacidad WHERE rol = $1 ORDER BY capacidad',
+    [rol],
+  );
+  return filas.map((f) => f.capacidad);
+}
+
+export async function exigirCapacidad(
+  query: Consulta,
+  rol: string,
+  capacidad: Capacidad,
+) {
+  if (!(await capacidadesDe(query, rol)).includes(capacidad))
+    throw new ForbiddenException({
+      code: 'SIN_CAPACIDAD',
+      message: 'Su rol no tiene permiso para esta acción.',
+    });
+}

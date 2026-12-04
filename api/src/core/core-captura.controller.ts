@@ -27,6 +27,7 @@ import {
   CrearOrdenDto,
 } from './core-captura.dto';
 import { CoreCapturaService } from './core-captura.service';
+import { AgregarRefaccionDto } from './core-inventario.dto';
 
 /**
  * Capture over schema `mtto` (EWO-071). The route roles only admit the core
@@ -102,6 +103,16 @@ export class CoreCapturaController {
     @CurrentUserParam() user: CurrentUser,
   ) {
     return this.captura.agregarServicio(actor, user.rol, id, dto);
+  }
+
+  @Post('ordenes/:id/refacciones')
+  agregarRefaccion(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: AgregarRefaccionDto,
+    @Actor() actor: TrustedActor,
+    @CurrentUserParam() user: CurrentUser,
+  ) {
+    return this.captura.agregarRefaccion(actor, user.rol, id, dto);
   }
 
   @Get('costos/pendientes')

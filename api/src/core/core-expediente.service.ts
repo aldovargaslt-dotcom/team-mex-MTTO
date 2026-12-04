@@ -225,6 +225,7 @@ export class CoreExpedienteService {
     if (!orden) noEncontrada('La orden');
     const lineas = await this.db.query<Record<string, unknown>[]>(
       `SELECT c.id, c.tipo, coalesce(c.concepto, i.nombre) AS descripcion,
+              c.item_id AS "itemId", i.unidad_medida AS "unidadMedida",
               c.cantidad::float AS cantidad, p.nombre AS proveedor,
               coalesce(c.sistema_id, o.sistema_id) AS "sistemaId", s.nombre AS sistema,
               c.reconocido_el::text AS "reconocidoEl",
