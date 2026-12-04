@@ -27,8 +27,8 @@ Supervisor attributes and completes amounts. The permission is a capability
 ## Data
 
 `orden_costo` (cost line), `proveedor`; refacción lines reference Inventario
-`item` and its movement. Migrated from `visita_piezas`, `inventario.cost_operations`,
-`maintenance_external_services`, `maintenance_service_cost_lines`.
+`item` and its movement. Replaces `visita_piezas`, `inventario.cost_operations`,
+`maintenance_external_services`, `maintenance_service_cost_lines`; no data is migrated.
 
 ## Screens
 

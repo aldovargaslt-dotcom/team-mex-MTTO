@@ -1,6 +1,6 @@
 # Unidades — the registry
 
-Status: shaped 2026-12-03. Built in slice 1 (migration from the current `unidades`).
+Status: shaped 2026-12-03. Built in slice 1 (starts empty; units are entered by Admin).
 
 ## Problem
 
@@ -20,8 +20,9 @@ Admin creates and edits units. Supervisor reads and searches.
 
 ## Data
 
-`sucursal`, `tipo_unidad`, `unidad`. Migrated from `unidades`, `tipos_vehiculo`,
-`facilities`, `vehicle_facilities`.
+`sucursal`, `tipo_unidad`, `unidad`. Replaces `unidades`, `tipos_vehiculo`,
+`facilities`, `vehicle_facilities`; no data is migrated. `sucursal` and `tipo_unidad`
+are seeded catalogs.
 
 ## Screens
 

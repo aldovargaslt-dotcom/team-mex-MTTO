@@ -55,7 +55,7 @@ Each feature has a one-page shape. A shape is the source of truth for that featu
 | Slice | Content |
 |---|---|
 | 0 | Design system from Figma: tokens + the 6–8 components the Expediente needs ([DESIGN](DESIGN.md)). |
-| 1 | Core schema, migration of Monterrey data, read-only Expediente. |
+| 1 | Core schema (starts empty, catalogs seeded; no data migration), read-only Expediente. |
 | 2 | Supervisor cost attribution screen. |
 | 3 | Reportes with CSV export and documented SQL views. |
 

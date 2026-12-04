@@ -22,9 +22,10 @@ Supervisor receives parts and consumes them on órdenes. Admin manages the catal
 
 ## Data
 
-`familia`, `item`, `proveedor`, `stock`, `movimiento`. Migrated from the current
+`familia`, `item`, `proveedor`, `stock`, `movimiento`. Replaces the current
 `inventario` schema (`items`, `familias`, `proveedores`, `stock`, `movimientos`,
-`valuation_state`, `cost_operations`).
+`valuation_state`, `cost_operations`); no data is migrated. Items and opening stock
+are entered again.
 
 ## Screens
 
