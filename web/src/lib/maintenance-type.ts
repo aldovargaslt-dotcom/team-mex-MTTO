@@ -16,7 +16,7 @@ export const MAINTENANCE_TYPES = {
   },
 } as const;
 export function maintenanceType(value: string | null | undefined) {
-  return value === "PREVENTIVE" || value === "PREDICTIVO"
+  return value === "PREVENTIVE" || value === "PREDICTIVO" || value === "PREVENTIVO"
     ? MAINTENANCE_TYPES.PREVENTIVE
     : value === "CORRECTIVE" || value === "CORRECTIVO"
       ? MAINTENANCE_TYPES.CORRECTIVE

@@ -1,6 +1,7 @@
 # Unidades — the registry
 
-Status: shaped 2026-12-03. Built in slice 1 (starts empty; units are entered by Admin).
+Status: built in slice 1, 2026-12-04 (starts empty; units are entered by Admin). Screens: `/unidades`,
+`/unidades/nueva`, `/expediente/<id>/editar`; API `/mtto/unidades`.
 
 ## Problem
 
@@ -17,6 +18,7 @@ Admin creates and edits units. Supervisor reads and searches.
   today always `monterrey`).
 - Units are deactivated, never deleted; history stays.
 - A Unidad has one optional main photo.
+- Everyone sees and edits only the units of their own sucursales.
 - Km (odómetro) is not kept on the Unidad; each orden records it at opening (owner,
   2026-12-04, [EWO-070](../../engineering-work-orders/EWO-070.md)).
 
