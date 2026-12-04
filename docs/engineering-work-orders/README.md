@@ -11,3 +11,4 @@ Template: [EWO-TEMPLATE.md](EWO-TEMPLATE.md).
 | [EWO-070](EWO-070.md) | Core schema `mtto` (slice 1): tables, catalog seed, report views | Done |
 | [EWO-071](EWO-071.md) | Captura de órdenes y servicios externos (slice 2a): capabilities, bitácora, versioned cost lines | Done |
 | [EWO-072](EWO-072.md) | Inventario en el núcleo y refacciones en la orden (slice 2b) | Ready for owner review |
+| [EWO-073](EWO-073.md) | Reportes sobre las vistas del núcleo (slice 3): `sucursal_id` en vistas, API, CSV, página | Ready for owner review |
