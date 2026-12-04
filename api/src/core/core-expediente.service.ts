@@ -229,14 +229,16 @@ export class CoreExpedienteService {
               coalesce(c.sistema_id, o.sistema_id) AS "sistemaId", s.nombre AS sistema,
               c.reconocido_el::text AS "reconocidoEl",
               c.neto_centavos::text AS neto, c.impuesto_centavos::text AS impuesto,
-              c.total_centavos::text AS total
+              c.total_centavos::text AS total, c.version,
+              (c.anulada_at IS NOT NULL) AS anulada,
+              c.motivo_anulacion AS "motivoAnulacion"
        FROM mtto.orden_costo c
        JOIN mtto.orden o ON o.id = c.orden_id
        JOIN mtto.sistema s ON s.id = coalesce(c.sistema_id, o.sistema_id)
        LEFT JOIN mtto.item i ON i.id = c.item_id
        LEFT JOIN mtto.proveedor p ON p.id = c.proveedor_id
        WHERE c.orden_id = $1
-       ORDER BY c.reconocido_el, c.creado_at`,
+       ORDER BY (c.anulada_at IS NOT NULL), c.reconocido_el, c.creado_at`,
       [id],
     );
     const num = (v: unknown) => (v === null ? null : Number(v));

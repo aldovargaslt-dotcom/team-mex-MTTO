@@ -7,6 +7,8 @@ import { MaintenanceTypeBadge } from '@/components/MaintenanceTypeBadge';
 import { ReadStatus } from '@/components/ReadStatus';
 import { RoleGate } from '@/components/RoleGate';
 import { EstadoOrdenBadge, Vacio } from '@/components/core/CoreBits';
+import { useCapacidades } from '@/components/core/useCapacidades';
+import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/field';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { coreApi, fecha, horas } from '@/lib/core';
@@ -15,7 +17,7 @@ import { useReadResource } from '@/lib/use-read-resource';
 
 const SELECT = 'h-9 rounded-md border border-input bg-background px-2 text-[13px]';
 
-/** Órdenes list, read-only in slice 1 (docs/features/ordenes/SHAPE.md). Open first. */
+/** Órdenes list (docs/features/ordenes/SHAPE.md). Open first. */
 export default function OrdenesPage() {
   return (
     <RoleGate allow={['SUPERVISOR', 'ADMIN_DIRECTIVO']}>
@@ -35,10 +37,20 @@ function OrdenesLista() {
   const unidades = useReadResource(role, () => coreApi.unidades({ role: role! }, new URLSearchParams()));
   const set = (k: keyof typeof filtros) => (e: React.ChangeEvent<HTMLSelectElement>) => setFiltros((f) => ({ ...f, [k]: e.target.value }));
   const filtrando = Object.values(filtros).some(Boolean);
+  const caps = useCapacidades();
 
   return (
     <section>
-      <PageHeader title="Órdenes" lede="Primero las abiertas. Cada orden muestra su duración y sus costos." />
+      <PageHeader
+        title="Órdenes"
+        lede="Primero las abiertas. Cada orden muestra su duración y sus costos."
+        actions={
+          <>
+            <Button variant="secondary" asChild><Link href="/ordenes/pendientes">Costos pendientes</Link></Button>
+            {caps.gestionaOrdenes ? <Button asChild><Link href={`/ordenes/nueva${filtros.unidad ? `?unidad=${filtros.unidad}` : ''}`}>Nueva orden</Link></Button> : null}
+          </>
+        }
+      />
       <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <select aria-label="Unidad" className={SELECT} value={filtros.unidad} onChange={set('unidad')}>
           <option value="">Todas las unidades</option>

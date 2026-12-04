@@ -5,9 +5,13 @@ import {
   postgresConnectionOptions,
 } from '../postgres-options';
 import { CoreSchema1796342400001 } from './migrations/1796342400001-CoreSchema';
+import { CoreCaptura1796342400002 } from './migrations/1796342400002-CoreCaptura';
 
 /** EWO-070 / ADR-031 §5: the one migration track for the `mtto` core schema. */
-export const CORE_MIGRATIONS = [CoreSchema1796342400001];
+export const CORE_MIGRATIONS = [
+  CoreSchema1796342400001,
+  CoreCaptura1796342400002, // EWO-071
+];
 
 export function createCoreMigrationDataSource(
   connection?: PostgresConnectionOptions,

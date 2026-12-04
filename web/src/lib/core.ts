@@ -72,6 +72,56 @@ export type LineaCosto = {
   netoCentavos: number | null;
   impuestoCentavos: number | null;
   totalCentavos: number | null;
+  version: number;
+  anulada: boolean;
+  motivoAnulacion: string | null;
+};
+
+export type Capacidad = 'ordenes.gestionar' | 'costos.atribuir' | 'unidades.administrar';
+
+export type EventoOrden = {
+  evento: 'ABIERTA' | 'REGISTRADA_RETROACTIVA' | 'CERRADA' | 'CANCELADA' | 'CORREGIDA';
+  detalle: string | null;
+  hechoPor: string;
+  hechoAt: string;
+};
+
+export type VersionCosto = {
+  version: number;
+  concepto: string | null;
+  proveedor: string | null;
+  sistemaId: string | null;
+  netoCentavos: number | null;
+  impuestoCentavos: number | null;
+  reconocidoEl: string;
+  motivo: string | null;
+  hechoPor: string;
+  hechoAt: string;
+};
+
+export type HistorialCosto = {
+  id: string;
+  version: number;
+  anuladaAt: string | null;
+  motivoAnulacion: string | null;
+  versiones: VersionCosto[];
+};
+
+export type CostoPendiente = {
+  id: string;
+  ordenId: string;
+  folio: number;
+  unidadId: string;
+  numeroInterno: string;
+  sistema: string;
+  tipo: 'REFACCION' | 'SERVICIO_EXTERNO';
+  descripcion: string;
+  proveedor: string | null;
+  reconocidoEl: string;
+  netoCentavos: number | null;
+  montoPendiente: boolean;
+  impuestoPendiente: boolean;
+  version: number;
 };
 
 export type OrdenDetalle = OrdenListada & {
@@ -100,6 +150,68 @@ export const coreApi = {
   ordenes: (o: Role, q: URLSearchParams) =>
     api<OrdenListada[]>(`/mtto/ordenes?${q.toString()}`, o),
   orden: (o: Role, id: string) => api<OrdenDetalle>(`/mtto/ordenes/${id}`, o),
+
+  // Capture (EWO-071)
+  capacidades: (o: Role) => api<Capacidad[]>('/mtto/mis-capacidades', o),
+  crearOrden: (o: Role, body: Record<string, unknown>) => enviar<{ id: string }>(o, 'POST', '/mtto/ordenes', body),
+  corregirOrden: (o: Role, id: string, body: Record<string, unknown>) => enviar<{ id: string }>(o, 'PATCH', `/mtto/ordenes/${id}`, body),
+  cerrarOrden: (o: Role, id: string, body: Record<string, unknown> = {}) => enviar<{ id: string }>(o, 'POST', `/mtto/ordenes/${id}/cerrar`, body),
+  cancelarOrden: (o: Role, id: string, motivo: string) => enviar<{ id: string }>(o, 'POST', `/mtto/ordenes/${id}/cancelar`, { motivo }),
+  eventos: (o: Role, id: string) => api<EventoOrden[]>(`/mtto/ordenes/${id}/eventos`, o),
+  agregarServicio: (o: Role, ordenId: string, body: Record<string, unknown>) =>
+    enviar<{ id: string; version: number }>(o, 'POST', `/mtto/ordenes/${ordenId}/servicios`, body),
+  corregirCosto: (o: Role, id: string, body: Record<string, unknown>) =>
+    enviar<{ id: string; version: number }>(o, 'PATCH', `/mtto/costos/${id}`, body),
+  anularCosto: (o: Role, id: string, version: number, motivo: string) =>
+    enviar<{ id: string }>(o, 'POST', `/mtto/costos/${id}/anular`, { version, motivo }),
+  historial: (o: Role, id: string) => api<HistorialCosto>(`/mtto/costos/${id}/historial`, o),
+  pendientes: (o: Role) => api<CostoPendiente[]>('/mtto/costos/pendientes', o),
+  proveedores: (o: Role, q: string) =>
+    api<Catalogo[]>(`/mtto/proveedores?q=${encodeURIComponent(q)}`, o),
+};
+
+function enviar<T>(o: Role, method: string, path: string, body: unknown) {
+  return api<T>(path, { ...o, method, body: JSON.stringify(body) });
+}
+
+/**
+ * Pesos typed by a person → integer cents. Empty is `null` (pending, never 0);
+ * `undefined` means the text is not a valid amount.
+ */
+export function centavosDe(texto: string): number | null | undefined {
+  const limpio = texto.replace(/[\s$,]/g, '');
+  if (!limpio) return null;
+  if (!/^\d+(\.\d{1,2})?$/.test(limpio)) return undefined;
+  return Math.round(Number(limpio) * 100);
+}
+
+/** Cents → editable pesos text ("1234.50"); null → empty (pending). */
+export function pesosDe(centavos: number | null | undefined): string {
+  return centavos == null ? '' : (centavos / 100).toFixed(2);
+}
+
+/** IVA 16 % of a net amount in cents, rounded to the cent. */
+export function iva16(netoCentavos: number): number {
+  return Math.round(netoCentavos * 0.16);
+}
+
+/** Date-time for an <input type="datetime-local"> in the device's time zone. */
+export function paraInputFecha(d: Date = new Date()): string {
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
+/** Today as AAAA-MM-DD in Mexico City. */
+export function hoy(): string {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+}
+
+export const EVENTO_ORDEN: Record<EventoOrden['evento'], string> = {
+  ABIERTA: 'Abrió la orden',
+  REGISTRADA_RETROACTIVA: 'Registró la orden ya cerrada',
+  CERRADA: 'Cerró la orden',
+  CANCELADA: 'Canceló la orden',
+  CORREGIDA: 'Corrigió la orden',
 };
 
 const MXN = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });

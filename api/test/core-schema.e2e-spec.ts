@@ -103,13 +103,16 @@ describe('EWO-070 core schema (mtto)', () => {
     await db.runMigrations({ transaction: 'all' });
   });
 
-  it('runs with synchronize off and records one migration, idempotently', async () => {
+  it('runs with synchronize off and records the core migrations, idempotently', async () => {
     expect(db.options.synchronize).toBe(false);
     expect(await db.runMigrations({ transaction: 'all' })).toEqual([]);
     const rows = await db.query<{ name: string }[]>(
       'SELECT name FROM public.mtto_schema_migrations',
     );
-    expect(rows.map((r) => r.name)).toEqual(['CoreSchema1796342400001']);
+    expect(rows.map((r) => r.name)).toEqual([
+      'CoreSchema1796342400001',
+      'CoreCaptura1796342400002',
+    ]);
   });
 
   it('seeds the catalogs and nothing else', async () => {
@@ -149,7 +152,7 @@ describe('EWO-070 core schema (mtto)', () => {
        JOIN pg_namespace n ON n.oid = c.relnamespace
        WHERE n.nspname = 'mtto' AND c.relkind IN ('r', 'v')`,
     );
-    expect(relations).toBe(18);
+    expect(relations).toBe(21);
   });
 
   it('enforces foreign keys and orden state rules', async () => {
@@ -391,7 +394,77 @@ describe('EWO-070 core schema (mtto)', () => {
     ]);
   });
 
+  it('reverts captura while no orden carries history', async () => {
+    const unidad = await insertUnidad('FOTON', 'VU2625C');
+    const [{ id }] = await db.query<{ id: string }[]>(
+      `INSERT INTO mtto.orden(unidad_id, tipo, sistema_id, abierta_at)
+       VALUES ($1, 'CORRECTIVO', 'frenos', now()) RETURNING id`,
+      [unidad],
+    );
+    await db.query(
+      `INSERT INTO mtto.orden_evento(orden_id, evento, hecho_por_nombre)
+       VALUES ($1, 'ABIERTA', 'Prueba')`,
+      [id],
+    );
+    await expect(db.undoLastMigration({ transaction: 'all' })).rejects.toThrow(
+      /FORWARD_RECOVERY_REQUIRED/,
+    );
+    await db.query('DELETE FROM mtto.orden_evento');
+    await db.undoLastMigration({ transaction: 'all' });
+    const [{ col }] = await db.query<{ col: number }[]>(
+      `SELECT count(*)::int AS col FROM information_schema.columns
+       WHERE table_schema = 'mtto' AND table_name = 'orden_costo' AND column_name = 'version'`,
+    );
+    expect(col).toBe(0);
+    await db.query('DELETE FROM mtto.orden');
+    await db.query('DELETE FROM mtto.unidad');
+    await db.runMigrations({ transaction: 'all' });
+  });
+
+  it('versions cost lines and leaves annulled lines out of reports', async () => {
+    const unidad = await insertUnidad('FOTON', 'VU2625C');
+    const [{ id: orden }] = await db.query<{ id: string }[]>(
+      `INSERT INTO mtto.orden(unidad_id, tipo, sistema_id, abierta_at)
+       VALUES ($1, 'CORRECTIVO', 'frenos', now()) RETURNING id`,
+      [unidad],
+    );
+    const [{ id: linea }] = await db.query<{ id: string }[]>(
+      `INSERT INTO mtto.orden_costo(orden_id, tipo, concepto, neto_centavos, reconocido_el)
+       VALUES ($1, 'SERVICIO_EXTERNO', 'Taller', 1000, current_date) RETURNING id`,
+      [orden],
+    );
+    await expect(
+      db.query(
+        `INSERT INTO mtto.orden_costo_version(orden_costo_id, version, reconocido_el, hecho_por_nombre)
+         VALUES ($1, 2, current_date, 'X')`,
+        [linea],
+      ),
+    ).rejects.toThrow(/correccion_con_motivo/);
+    await expect(
+      db.query('UPDATE mtto.orden_costo SET anulada_at = now() WHERE id = $1', [
+        linea,
+      ]),
+    ).rejects.toThrow(/anulacion_con_motivo/);
+    const vivas = async () =>
+      (
+        await db.query<{ n: number }[]>(
+          'SELECT count(*)::int AS n FROM mtto.v_costo_linea',
+        )
+      )[0].n;
+    expect(await vivas()).toBe(1);
+    await db.query(
+      `UPDATE mtto.orden_costo SET anulada_at = now(), motivo_anulacion = 'Duplicada' WHERE id = $1`,
+      [linea],
+    );
+    expect(await vivas()).toBe(0);
+    const caps = await db.query<{ rol: string; capacidad: string }[]>(
+      'SELECT rol, capacidad FROM mtto.rol_capacidad ORDER BY 1, 2',
+    );
+    expect(caps).toHaveLength(5);
+  });
+
   it('reverts on an empty core and refuses once it holds data', async () => {
+    await db.undoLastMigration({ transaction: 'all' });
     await insertUnidad('FOTON', 'VU2625C');
     await expect(db.undoLastMigration({ transaction: 'all' })).rejects.toThrow(
       /FORWARD_RECOVERY_REQUIRED/,

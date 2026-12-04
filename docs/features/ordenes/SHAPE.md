@@ -1,7 +1,8 @@
 # Órdenes — maintenance work
 
 Status: read-only built in slice 1, 2026-12-04 (`/ordenes`, `/ordenes/<id>`; API `/mtto/ordenes`).
-Capture in slice 2.
+Capture built in slice 2a ([EWO-071](../../engineering-work-orders/EWO-071.md)):
+`/ordenes/nueva`, `/ordenes/<id>/editar`, close / cancel on the orden page, bitácora.
 
 ## Problem
 
