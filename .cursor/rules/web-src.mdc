@@ -8,6 +8,7 @@ alwaysApply: false
 
 Leer, no recopiar: [DESIGN.md](docs/DESIGN.md) (Figma es la fuente; valores y componentes de slice 0), [ADR-003](docs/adr/003-shadcn-tailwind.md).
 
+- Tarea nueva o cambiada: flujo en `docs/features/<feature>/FLOWS.md` con la skill [team-mex-ux](.agents/skills/team-mex-ux/SKILL.md), antes de diseñar pantallas.
 - Pantalla o componente nuevo (slice 0 en adelante): skill [team-mex-ui](.agents/skills/team-mex-ui/SKILL.md), modo **Plan** antes de codificar; sin frame de Figma, el propietario aprueba el plan.
 - Antes de dar por terminada UI: subagente `ui-reviewer` (modo **Review**, capturas 390 / 1440). Cada FAIL se corrige o el propietario lo dispensa.
 - Pantallas legacy y módulos congelados ([PRODUCT](docs/PRODUCT.md#frozen)): sin trabajo visual nuevo.

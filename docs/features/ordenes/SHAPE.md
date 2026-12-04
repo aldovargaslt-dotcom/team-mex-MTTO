@@ -13,6 +13,15 @@ time (Duración de orden) and money (every cost hangs on an orden).
 
 Supervisor opens, closes and corrects órdenes. Admin reads all and can correct.
 
+## Tasks
+
+Flows: [FLOWS](FLOWS.md).
+
+- Abrir una orden — Supervisor — the orden is open and the unit counts as fuera de servicio.
+- Registrar trabajo ya hecho — Supervisor / Admin — a closed orden with its real dates.
+- Cerrar una orden — Supervisor — closed, with its Duración de orden.
+- Cancelar una orden — Supervisor / Admin — out of reports, motivo in the bitácora.
+
 ## Rules
 
 - An orden belongs to exactly one Unidad and has a type: **Preventivo** or

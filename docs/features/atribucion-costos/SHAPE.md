@@ -14,6 +14,13 @@ attributed to the orden (and so the unit) that caused it, with its amount.
 Supervisor attributes and completes amounts. The permission is a capability
 (`costos.atribuir`) so it can be granted to a Mecánico later.
 
+## Tasks
+
+Flows: [FLOWS](FLOWS.md).
+
+- Registrar un servicio externo — Supervisor — the line is on the orden, known or pending.
+- Completar costos pendientes — Supervisor — the line is no longer pending.
+
 ## Rules
 
 - A **cost line** belongs to one orden and is either a **refacción** (an inventory

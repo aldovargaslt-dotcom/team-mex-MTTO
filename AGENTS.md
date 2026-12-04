@@ -12,6 +12,7 @@ done and how much time and money it cost. Product reset 2026-12-03.
 | Vocabulary (Spanish domain terms) | [context/GLOSSARY.md](context/GLOSSARY.md) |
 | Decisions | [docs/adr/](docs/adr/README.md); core schema: [ADR-031](docs/adr/031-relational-core-schema.md) |
 | UI / design system (Figma → tokens → code) | [docs/DESIGN.md](docs/DESIGN.md) |
+| Tasks and flows per role, usability tests | skill [team-mex-ux](.agents/skills/team-mex-ux/SKILL.md); what we know about users: [context/USERS.md](context/USERS.md) |
 | Plan or review a screen or component | skill [team-mex-ui](.agents/skills/team-mex-ui/SKILL.md); reviewer subagent `ui-reviewer` |
 | As-is architecture | [context/ARCHITECTURE.md](context/ARCHITECTURE.md) |
 | Run, seed, deploy | [README.md](README.md), [DEPLOY.md](DEPLOY.md) |

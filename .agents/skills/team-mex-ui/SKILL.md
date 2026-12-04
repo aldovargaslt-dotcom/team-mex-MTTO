@@ -26,7 +26,9 @@ Two modes. **Plan** before writing UI code; **Review** before calling UI work do
 
 ## Plan
 
-1. Read the feature `SHAPE.md`, the role (Supervisor / Admin) and the device it serves.
+1. Read the feature `SHAPE.md` and its `FLOWS.md` (written with `team-mex-ux`; if the
+   task is new or changed and has no flow, write it first). The flow sets the role, the
+   device and the steps this screen serves.
 2. If the owner gave a Figma frame, read it (Figma connector, or screenshots + exported
    tokens) and map it to code. Otherwise draft the plan below and **wait for the owner's
    OK before building**.
@@ -119,6 +121,6 @@ Two modes. **Plan** before writing UI code; **Review** before calling UI work do
 - Every data view has its loading, empty and error state.
 
 ### Supporting checklists
-For finer points, [better-ui](../../../.agents/skills/better-ui/SKILL.md) (surfaces, icons, motion) and
-[ux-heuristics](../../../.agents/skills/ux-heuristics/SKILL.md) (usability). Where they disagree with
-DESIGN.md, DESIGN.md wins.
+For finer points of surfaces, icons and motion:
+[better-ui](../../../.agents/skills/better-ui/SKILL.md). Where it disagrees with DESIGN.md,
+DESIGN.md wins. Usability across screens belongs to `team-mex-ux`.
