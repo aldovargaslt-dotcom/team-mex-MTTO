@@ -41,9 +41,10 @@ has never been cheaper than now.
    [glossary rule](../../context/GLOSSARY.md)).
 7. Permissions are capability-based (for example `costos.atribuir`), granted to roles,
    so a Mecánico role can receive attribution later without code changes.
-8. Existing production data (units, orders, parts consumption, external services) is
-   migrated into the core schema by a tested, re-runnable script. The old tables stay
-   read-only until the migration is verified, then are retired.
+8. **No data migration** (owner, 2026-12-04). The core schema starts empty except for
+   seeded catalogs (sucursal, tipo de unidad, sistema). Monterrey units, órdenes and
+   costs are entered again through the app. The old tables are left untouched: frozen
+   modules keep reading them until those modules are retired.
 
 ## Alternatives Considered
 
@@ -70,19 +71,21 @@ Rejected: it throws away deploy, auth and Monterrey data for no benefit over B.
 ### Negative / Trade-offs
 
 - Module boundaries inside the core are enforced by code organization, not schemas.
-- A data migration from production is required and must be verified before cut-over.
+- Monterrey history from before the core goes live is not in the core; it is re-entered
+  as needed (retroactive órdenes) or stays only in the old tables.
 - Frozen modules still use ADR-002-style opaque references to the old unit table
   until they are retired or re-pointed.
 
 ## Risks
 
 - There is no production backup ([DEPLOY](../../DEPLOY.md)); take one before the
-  cut-over migration.
+  first core schema migration runs in production, even though it only adds a schema.
 - Auth/users (`auth` schema) stays as is; the core references users by id only.
 
 ## Follow-up
 
-- Slice 1 designs the concrete tables and the migration from the current entities
+- Slice 1 designs the concrete tables and the catalog seed. The current entities
   (`unidades`, `tipos_vehiculo`, `facilities`, `vehicle_facilities`, `visitas` +
   `visita_*`, `inventario.*`, `maintenance_external_services`,
-  `maintenance_service_cost_lines`).
+  `maintenance_service_cost_lines`) are reference for the design only; no data is
+  copied.

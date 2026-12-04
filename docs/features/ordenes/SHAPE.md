@@ -24,8 +24,9 @@ Supervisor opens, closes and corrects órdenes. Admin reads all and can correct.
 
 ## Data
 
-`orden`, `sistema` (catalog). Migrated from `visitas` and `visita_trabajos`
-(`work_order_type`, `opened_at`, `completed_at`/`cerrado_at`, `cancelled_at`).
+`orden`, `sistema` (catalog). Replaces `visitas` and `visita_trabajos`; no
+data is migrated (past work is entered as retroactive órdenes if needed). `sistema` is
+a seeded catalog.
 
 ## Screens
 
@@ -43,6 +44,3 @@ Signatures, photos checklist, CHECK inspections, mechanic assignment, Andon trig
 - How is **Tiempo fuera de servicio** measured? Recommendation: an abierta orden counts
   as fuera de servicio unless the Supervisor marks it "no detiene la unidad". Not yet
   confirmed by the owner.
-
-- Do we migrate visit photos and signatures, or leave them in the old tables as
-  archive? Recommendation: keep in old tables, link from the orden page.
